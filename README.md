@@ -167,6 +167,33 @@ just an allowlist (the distinction cost me a debugging session - see the
 changelog). It has no shell, no network and no path
 outside its own run directory. It can edit exactly one file.
 
+## The baseline solution and the advanced solution
+
+**Baseline solution — `b1`.** One direct prompt: the page, its axe-core report,
+"fix the accessibility problems", return the corrected document. Same model, same
+scanner output, same scorer as the agent. This is not a strawman — it is what a
+competent developer actually does today with a chat window open.
+
+**Advanced solution — `final`.** An agent with the scanner as a tool, a WCAG
+remediation skill, independent verification behind four harm gates, cross-case
+memory of techniques and dead ends, and a reviewer subagent for the judgement a
+scanner cannot make.
+
+**Where the improvement is, honestly.** Not on the primary metric. The baseline
+scores **100%** there, and claiming a gain on a saturated measure would be noise
+dressed as a finding. The advanced solution improves on three of the axes that
+matter more for this task:
+
+| Axis | What the advanced solution adds |
+|---|---|
+| **Reliability** | On its first page the agent reached a *perfect* 23-violations-to-zero by converting three call-to-action buttons into inert `<span>`s. The harm gate rejected it, the agent repaired the regression, and the second verification passed with the buttons intact and violations still at zero ([trajectory](trajectories/final/01-saas-landing.md)). **The baseline has no mechanism that could catch this** — it returns a document and stops. Its 100% is unverified by construction. |
+| **Coverage** | axe-core sees roughly a third of real barriers. The agent is told the scanner is a floor, not a ceiling, and is measured on 16 deterministic checks for defects axe cannot detect — the axis on which the two baselines already differ by nearly half. |
+| **Engineering quality** | Independent verification the agent cannot talk past; a sandboxed tool surface; resumable runs that survive provider limits; and falsification tests for the measurement itself (`selftest`, `beyond --originals`). |
+
+The single most important difference is not the score. It is that **the advanced
+solution produces a result you can check, and the baseline produces one you have
+to trust.**
+
 ## The metric
 
 **Primary metric: usable fix rate** - the share of a page's failing elements that
@@ -514,17 +541,33 @@ report generator and the trajectory renderer.
 
 ## Responsible use
 
-- **A human still signs it off.** Curbcut produces a diff and a report, not a
-  deployment. Captions, keyboard interaction and screen-reader behaviour are named
-  in the report as requiring a human pass, because no scanner decides them.
-- **No personal or scraped data.** The corpus is synthetic and written for this
-  project. No credentials are in this repository; authentication is your own
-  Claude Code login or `ANTHROPIC_API_KEY` from the environment.
-- **The agent is sandboxed.** No shell, no network, one writable file.
-- **Automated accessibility work has a ceiling.** Scanners catch a minority of real
-  barriers. Curbcut is explicitly a tool for clearing the mechanical backlog so
-  that human effort goes where judgement is actually required. It is not a
-  compliance guarantee and the report says so.
+- **Nothing consequential happens without a person.** Curbcut never edits the page
+  you gave it. It copies that page into a per-run directory, edits the copy, and
+  produces a diff and a report. Nothing is deployed, committed, published or sent
+  anywhere. The final action — merging the change — is taken by a human who has
+  read the diff, and the report exists to make that review possible.
+- **The agent is sandboxed by construction.** It is given an explicit `tools` list,
+  not merely an allowlist: no shell, no network, and exactly one writable file
+  inside its own run directory. `Bash`, `WebFetch` and `WebSearch` are denied
+  outright, and `setting_sources=None` stops local machine configuration leaking
+  into a run.
+- **A qualified human reviewer is part of the design, not a disclaimer.** The
+  report names what no scanner can decide — caption accuracy, keyboard
+  interaction, screen-reader behaviour, whether alt text is actually *useful* —
+  and marks those as requiring a person. Accessibility work affects real users;
+  the tool clears the mechanical backlog so human judgement goes where it counts.
+- **No personal or scraped data.** All twelve corpus pages are synthetic and
+  written for this project. No credential has ever been in this repository;
+  authentication is your own `ANTHROPIC_API_KEY` or `claude login`.
+- **Automated accessibility work has a ceiling, and this project measures its own.**
+  axe-core reports roughly a third of real barriers, which is why a second
+  measurement axis exists. Neither axis is a compliance guarantee, and the report
+  says so on its face.
+
+## Submission map
+
+Every requirement, deliverable and rule mapped to the evidence that satisfies it —
+including the gaps — is in [docs/submission-checklist.md](docs/submission-checklist.md).
 
 ## Reproduction
 

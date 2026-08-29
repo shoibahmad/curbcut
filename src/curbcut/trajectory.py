@@ -129,8 +129,23 @@ def render(config: str, case_id: str, full: bool = False) -> str:
             pending = None
 
         elif kind == "assistant_text":
-            text = _clip(event.get("text", ""), 100_000 if full else 900)
-            if text:
+            text = _clip(event.get("text", ""), 100_000 if full else 1400)
+            if not text:
+                continue
+            # Attribute the block to whichever agent produced it. Trajectories
+            # captured before this field existed fall back to the remediator.
+            from_reviewer = (
+                event.get("agent") == "fix-reviewer"
+                or bool(event.get("parent_tool_use_id"))
+            )
+            if from_reviewer:
+                out += [
+                    "#### The `fix-reviewer` subagent reported back",
+                    "",
+                    "> " + text.replace("\n", "\n> "),
+                    "",
+                ]
+            else:
                 out += ["> " + text.replace("\n", "\n> "), ""]
 
         elif kind == "exception":

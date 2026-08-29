@@ -481,8 +481,19 @@ async def remediate_case(
             if isinstance(message, AssistantMessage):
                 for block in message.content:
                     if isinstance(block, TextBlock) and block.text.strip():
-                        summary_text.append(block.text)
-                        traj.add("assistant_text", text=block.text)
+                        # parent_tool_use_id is set when the text came from a
+                        # subagent rather than the remediator itself. Without it
+                        # the reviewer's verdict is indistinguishable from the
+                        # remediator's own narration in the trajectory.
+                        parent = getattr(message, "parent_tool_use_id", None)
+                        if parent is None:
+                            summary_text.append(block.text)
+                        traj.add(
+                            "assistant_text",
+                            text=block.text,
+                            agent="fix-reviewer" if parent else "remediator",
+                            parent_tool_use_id=parent,
+                        )
                     elif isinstance(block, ToolUseBlock):
                         traj.add("tool_use", tool=block.name, input=block.input)
             elif isinstance(message, UserMessage):
