@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What we learned migrating 400 dashboards - Northwind Blog</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#333333;background:#fff;line-height:1.7}
+  .wrap{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+  .kicker{font-family:-apple-system,Segoe UI,sans-serif;font-size:12px;letter-spacing:.1em;
+          text-transform:uppercase;color:#767676;margin:0 0 12px}
+  h1{font-size:38px;line-height:1.2;margin:0 0 14px;letter-spacing:-0.01em}
+  .byline{font-family:-apple-system,Segoe UI,sans-serif;font-size:14px;color:#767676;margin:0 0 32px}
+  p{font-size:18px;margin:0 0 22px}
+  a{color:#4a4a4a;text-decoration:underline}
+  figure{margin:32px 0}
+  figure img{width:100%;border-radius:8px;background:#eef2f6;display:block}
+  figcaption{font-family:-apple-system,Segoe UI,sans-serif;font-size:13px;color:#767676;margin-top:9px}
+  h2{font-size:25px;margin:38px 0 14px;letter-spacing:-0.01em}
+  blockquote{margin:28px 0;padding:4px 0 4px 20px;border-left:3px solid #e6e8eb;
+             font-style:italic;color:#5b6672}
+  .embed{margin:32px 0}
+  .share{font-family:-apple-system,Segoe UI,sans-serif;display:flex;gap:12px;align-items:center;
+         margin-top:44px;padding-top:22px;border-top:1px solid #e6e8eb;font-size:14px;color:#767676}
+  .share a{display:inline-block;padding:6px 12px;border:1px solid #e6e8eb;border-radius:6px;color:#5b6672;text-decoration:none}
+</style>
+</head>
+<body>
+<article class="wrap">
+  <p class="kicker">Engineering</p>
+  <h1>What we learned migrating 400 dashboards to a new query engine</h1>
+  <p class="byline">Priya Raman &middot; 12 March 2026 &middot; 9 min read</p>
+
+  <p>Two years ago every dashboard we served ran through a single Postgres read replica. It worked
+  until it did not. This is the story of how we moved 400 customer-facing dashboards onto a
+  columnar engine without a maintenance window, and the three assumptions that turned out to be
+  wrong along the way.</p>
+
+  <figure>
+    <img src="query-latency.png" width="672" height="300" alt="Line chart comparing P95 query latency before and after the migration, showing a marked drop across all tenants.">
+    <figcaption>P95 query latency before and after the migration, measured across all tenants.</figcaption>
+  </figure>
+
+  <h2>Assumption one: the slow queries were the problem</h2>
+
+  <p>We started where everyone starts, with the <a href="#slow-log">slow query log</a>. The queries at
+  the top of that list were genuinely awful, and we spent three weeks rewriting them. Latency barely
+  moved. The real cost was in the long tail: forty thousand small queries an hour, each one cheap
+  and each one holding a connection.</p>
+
+  <blockquote>The dashboard that times out is rarely the dashboard running the expensive query.</blockquote>
+
+  <p>Once we started measuring connection wait time rather than query time, the picture changed
+  completely. Our <a href="#instrumentation">instrumentation post</a> covers the exact metrics we
+  added, and why the default pooler dashboards hid this from us for so long.</p>
+
+  <h2>Assumption two: we could migrate tenant by tenant</h2>
+
+  <p>The plan was to move one tenant at a time, smallest first. That works when tenants are
+  independent. Ours were not, because shared reference tables meant a tenant on the new engine still
+  read dimension data written by the old one. We ended up building a dual-write layer, which is
+  described in <a href="#dual-write">the follow-up piece</a>.</p>
+
+  <figure>
+    <img src="architecture.png" width="672" height="280" alt="Diagram of the dual-write architecture topology used during the six-week cutover.">
+    <figcaption>The dual-write topology we ran for six weeks during the cutover.</figcaption>
+  </figure>
+
+  <h2>Assumption three: the rollback would be easy</h2>
+
+  <p>It was not. We had tested rollback with a hundred dashboards and a day of data. At four hundred
+  dashboards and six weeks of accumulated writes, the rollback path needed eleven hours. We never
+  used it, but discovering that in a drill rather than an incident was worth every hour we spent.</p>
+
+  <div class="embed">
+    <iframe src="about:blank" width="100%" height="220" style="border:1px solid #e6e8eb;border-radius:8px" title="Embedded supplementary content"></iframe>
+  </div>
+
+  <p>If you are planning something similar, the short version is this: measure the thing your users
+  actually wait on, assume your tenants are coupled until you have proven otherwise, and rehearse
+  the rollback at full scale.</p>
+
+  <div class="share">
+    <span>Share this article</span>
+    <a href="#share-x">Post</a>
+    <a href="#share-in">LinkedIn</a>
+    <a href="#copy">Copy link</a>
+  </div>
+</article>
+</body>
+</html>

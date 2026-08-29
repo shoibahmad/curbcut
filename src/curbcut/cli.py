@@ -366,6 +366,14 @@ def main(argv: list[str] | None = None) -> None:
         "selftest", help="prove the harm gates fire on deliberately bad fixes"
     )
 
+    p_beyond = sub.add_parser(
+        "beyond", help="score a config on the defects axe-core cannot detect"
+    )
+    p_beyond.add_argument("config", nargs="?", default=None)
+    p_beyond.add_argument(
+        "--originals", action="store_true",
+        help="check the unfixed pages, proving no check is vacuous")
+
     p_rescore = sub.add_parser(
         "rescore", help="recompute scores from stored artefacts, no model calls"
     )
@@ -399,6 +407,18 @@ def main(argv: list[str] | None = None) -> None:
         from .selftest import run_selftest
 
         raise SystemExit(1 if run_selftest() else 0)
+    elif args.command == "beyond":
+        from .beyond import score_config, score_originals
+
+        if args.originals:
+            score_originals()
+        elif args.config:
+            score_config(args.config)
+        else:
+            for name in CONFIGS:
+                if (RESULTS_DIR / name / "summary.json").exists():
+                    print(f"=== {name} ===")
+                    score_config(name)
     elif args.command == "rescore":
         targets = [args.config] if args.config else list(CONFIGS)
         for name in targets:

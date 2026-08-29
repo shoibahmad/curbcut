@@ -177,14 +177,48 @@ Violation-reduction alone is a metric you can win by vandalism: delete the page
 and you resolve 100% of its violations. Pairing it with harm gates measures the
 thing the developer actually wants, which is a diff they can merge.
 
-Reported alongside it: raw resolution rate (before gating), corpus-wide violation
-counts, severity-weighted resolution, pages passing all gates, mean visual drift,
-cost per page and wall time per page.
+**What a good result looks like, defined before running:** clear 90% of failing
+elements on a typical page, break nothing on any page, and cost less than the
+fifteen to forty minutes the same work takes by hand.
 
-**What a good result looks like, defined before running:** for this to be worth a
-developer's time it must clear 90% of failing elements on a typical page, break
-nothing on any page, and cost less than the fifteen to forty minutes the same work
-takes by hand.
+### Then the baseline saturated it
+
+The fair baseline clears **100%** of the axe-visible violations on all twelve
+pages with no harm done, for about fourteen cents a page. One prompt, no agent, no
+verification.
+
+That is the honest headline, and it is not the result I expected. On this corpus
+the machine-detectable half of the problem is simply not hard enough to separate a
+single prompt from an agent, and any improvement I claimed on that axis would be
+noise dressed up as a finding.
+
+So the interesting question moved. **axe-core reports roughly a third of real WCAG
+barriers.** Everything a developer is actually stuck with lives in the other
+two-thirds, and it is invisible to the instrument. Each page in the corpus
+therefore also carries at least one seeded defect that axe is silent about:
+
+| Page | Defect axe cannot see | Criterion |
+|---|---|---|
+| `08-usage-table` | column headers are styled `<td>`, not `<th scope="col">` | 1.3.1 |
+| `11-support-faq` | accordion headers cannot be reached from a keyboard | 2.1.1 |
+| `06-product-detail` | colour swatches carry no name | 1.4.1 |
+| `05-dashboard-widgets` | the chart's alt text carries none of its content | 1.1.1 |
+| `01`, `10` | a `<button>` nested inside an `<a>` | 4.1.2 |
+| `07-webinar-replay` | the replay video has no captions track | 1.2.2 |
+| `12-checkout-summary` | radios with no radiogroup; quantity buttons named `+` and `-` | 1.3.1, 4.1.2 |
+| `09-login-page` | the error alert is never announced | 4.1.3 |
+| `02`, `03` | error text not tied to its field; `aria-labelledby` pointing at nothing | 3.3.1, 4.1.2 |
+
+**Second metric: beyond-scanner defects repaired.** Sixteen deterministic DOM
+assertions, no LLM judge and no rubric. Every one is verified to **fail on the
+untouched page** before it is allowed to score anything - `curbcut beyond
+--originals` prints that proof, and it is the same discipline as `selftest`.
+
+This axis produced the finding the project is actually about, and it appears in
+the baselines before the agent enters at all: **handing the model the scan report
+raises axe-visible resolution to 100% and cuts everything else nearly in half.**
+`b0`, which never sees the report, repairs 16/16 invisible defects. `b1`, which
+gets the report, repairs 9/16 - it fixes the list and stops looking.
 
 ## The corpus
 
@@ -233,33 +267,27 @@ over the gap.
 
 ### Headline comparison
 
-Same twelve pages, same model (`claude-sonnet-5`), same scorer. `b0` is the fair baseline: it receives the identical axe-core report the agent gets, in a single prompt, and cannot check its own work.
+_The `final` configuration has not completed all twelve pages, so no headline comparison is shown. Partial runs are excluded rather than averaged over the gap._
 
-| Metric | Simple baseline (`b0`) | Agent (`final`) | Change |
-|---|---:|---:|---:|
-| **Usable fix rate** (primary) | 91.2% | 91.2% | +0.0pp |
-| Failing elements remaining | 19 of 219 | 19 of 219 | +0 |
-| Severity-weighted resolution | 93.2% | 93.2% | +0.0pp |
-| Pages passing all harm gates | 12/12 | 12/12 | +0 |
-| Mean visual drift | 0.52% | 0.52% | +0.00pp |
-| Machine time per page | 26s | 26s | +0s |
-| Cost per page | $0.212 | $0.212 | $+0.000 |
+### The second axis: defects the scanner cannot see
 
-**Human time per page** is the number that pays for the other rows. Doing this work by hand on a page of this size is 15-40 minutes of a developer's attention. Both rows above replace that with review time: reading a diff and a report, which is 2-5 minutes when the gates pass. The difference between them is that the agent's diff arrives with evidence that nothing was lost.
+axe-core saturates on this corpus, so violation count alone stops separating a thorough fixer from a literal one. Each page also carries at least one deliberately seeded defect that axe is silent about: a table whose headers are styled rather than marked up, an accordion no keyboard can reach, a colour swatch with no name, a chart whose alt text says nothing. 16 deterministic DOM assertions across the 12 pages, **each verified to fail on the original page** (`curbcut beyond --originals`).
+
+| Config | axe-visible (usable fix rate) | Beyond-scanner defects repaired |
+|---|---:|---:|
+| `b0` | 91.2% | **16/16** (100.0%) |
+| `b1` | 100.0% | **9/16** (56.2%) |
 
 ### The ladder, measured
 
 | Stage | Config | What it adds | Usable fix rate | Raw resolution | Gates passed | $/page |
 |---|---|---|---:|---:|---:|---:|
 | Baseline | `b0` | One direct prompt: the page, and 'fix the accessibility problems'. No scanner output. | **91.2%** | 91.2% | 12/12 | $0.212 |
+| Baseline | `b1` | One direct prompt plus the axe-core report pasted in. What a developer does today. | **100.0%** | 100.0% | 12/12 | $0.142 |
 
 ### What the memory actually accumulated
 
-Over the twelve pages the agent recorded **39 techniques** across 18 rules: 38 that passed verification and **1 recorded dead end(s)**. 0 were reinforced on more than one page.
-
-The dead ends are the interesting half:
-
-- **`image-alt`** — DEAD END: do not convert nested <button> inside <a class="card"> to a plain non-interactive <span> to dodge the invalid-nesting issue — verify_fix affordances_preserved gate flags this as lost control affordance (the button had a real label like "Browse connec
+Over the twelve pages the agent recorded **6 techniques** across 6 rules: 6 that passed verification and **0 recorded dead end(s)**. 0 were reinforced on more than one page.
 
 <!-- RESULTS:END -->
 

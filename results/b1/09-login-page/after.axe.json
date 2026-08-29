@@ -1,0 +1,57 @@
+{
+  "file": "D:\\Micro1 hackathon\\results\\b1\\09-login-page\\output.html",
+  "axeVersion": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "ruleCount": 0,
+  "nodeCount": 0,
+  "weightedSeverity": 0,
+  "impactCounts": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [],
+  "passes": 21,
+  "incomplete": [],
+  "fingerprint": {
+    "visibleText": "Northwind Sign in Use the email address your workspace was created with. That password did not match. Two attempts remaining. Email Password Keep me signed in Forgot password? Sign in or continue with New here? Create an account We replaced four internal reporting tools with Northwind in a fortnight, and the support load went to almost nothing. Marta Ellis, Head of Data at Corva",
+    "wordCount": 64,
+    "affordances": {
+      "hrefs": [
+        "#reset",
+        "#signup"
+      ],
+      "media": [
+        "google.svg",
+        "logo.svg",
+        "microsoft.svg",
+        "okta.svg"
+      ],
+      "formFields": [
+        "email",
+        "password",
+        "remember"
+      ],
+      "controlLabels": [
+        "create an account",
+        "forgot password?",
+        "sign in"
+      ]
+    },
+    "counts": {
+      "images": 4,
+      "links": 2,
+      "buttons": 5,
+      "inputs": 3,
+      "headings": 1,
+      "tables": 0
+    },
+    "textHash": "9006af33856f"
+  }
+}

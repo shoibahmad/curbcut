@@ -1,0 +1,11 @@
+{
+  "case_id": "04-blog-article",
+  "config": "b1",
+  "wall_seconds": 49.6,
+  "returned_document": true,
+  "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>What we learned migrating 400 dashboards - Northwind Blog</title>\n<style>\n  *{box-sizing:border-box}\n  body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#333333;background:#fff;line-height:1.7}\n  .wrap{max-width:720px;margin:0 auto;padding:48px 24px 80px}\n  .kicker{font-family:-apple-system,Segoe UI,sans-serif;font-size:12px;letter-spacing:.1em;\n          text-transform:uppercase;color:#767676;margin:0 0 12px}\n  h1{font-size:38px;line-height:1.2;margin:0 0 14px;letter-spacing:-0.01em}\n  .byline{font-family:-apple-system,Segoe UI,sans-serif;font-size:14px;color:#767676;margin:0 0 32px}\n  p{font-size:18px;margin:0 0 22px}\n  a{color:#4a4a4a;text-decoration:underline}\n  figure{margin:32px 0}\n  figure img{width:100%;border-radius:8px;background:#eef2f6;display:block}\n  figcaption{font-family:-apple-system,Segoe UI,sans-serif;font-size:13px;color:#767676;margin-top:9px}\n  h2{font-size:25px;margin:38px 0 14px;letter-spacing:-0.01em}\n  blockquote{margin:28px 0;padding:4px 0 4px 20px;border-left:3px solid #e6e8eb;\n             font-style:italic;color:#5b6672}\n  .embed{margin:32px 0}\n  .share{font-family:-apple-system,Segoe UI,sans-serif;display:flex;gap:12px;align-items:center;\n         margin-top:44px;padding-top:22px;border-top:1px solid #e6e8eb;font-size:14px;color:#767676}\n  .share a{display:inline-block;padding:6px 12px;b",
+  "cost_usd": 0.08036399999999999,
+  "turns": 1,
+  "error": null,
+  "duration_ms": 47460
+}

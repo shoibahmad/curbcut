@@ -1,0 +1,43 @@
+{
+  "file": "D:\\Micro1 hackathon\\results\\b1\\05-dashboard-widgets\\output.html",
+  "axeVersion": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "ruleCount": 0,
+  "nodeCount": 0,
+  "weightedSeverity": 0,
+  "impactCounts": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [],
+  "passes": 23,
+  "incomplete": [],
+  "fingerprint": {
+    "visibleText": "Revenue overview Last 30 days Quarter Year NET REVENUE $482,190 +12.4% vs prior period NEW ACCOUNTS 318 +4.1% vs prior period CHURNED MRR $21,440 -2.8% vs prior period AVG CONTRACT $1,516 +0.9% vs prior period Revenue by segment Enterprise Mid-market Self-serve Quarterly target $482,190 of the $710,000 quarterly target, with 34 days remaining.",
+    "wordCount": 53,
+    "affordances": {
+      "hrefs": [],
+      "media": [
+        "revenue-chart.png"
+      ],
+      "formFields": [],
+      "controlLabels": []
+    },
+    "counts": {
+      "images": 1,
+      "links": 0,
+      "buttons": 4,
+      "inputs": 0,
+      "headings": 3,
+      "tables": 0
+    },
+    "textHash": "65d2c46eddf9"
+  }
+}

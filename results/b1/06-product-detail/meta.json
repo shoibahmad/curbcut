@@ -1,0 +1,11 @@
+{
+  "case_id": "06-product-detail",
+  "config": "b1",
+  "wall_seconds": 71.8,
+  "returned_document": true,
+  "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Aldergrove Field Jacket - Ternwood Supply</title>\n<style>\n  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2124;background:#fff}\n  .wrap{max-width:1040px;margin:0 auto;padding:28px 24px 72px}\n  .crumbs{font-size:13px;color:#666666;margin-bottom:24px;display:flex;gap:8px;align-items:center}\n  .crumbs a{color:#666666;text-decoration:none}\n  .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:48px}\n  .gallery{display:grid;grid-template-columns:64px 1fr;gap:12px}\n  .thumbs{display:flex;flex-direction:column;gap:10px}\n  .thumbs img{width:64px;height:78px;border:1px solid #e6e6e6;border-radius:6px;background:#f2f2f0;object-fit:cover}\n  .hero{width:100%;height:520px;border-radius:10px;background:#f2f2f0;border:1px solid #e6e6e6}\n  h1{font-size:29px;margin:0 0 8px;letter-spacing:-0.01em}\n  .rating{font-size:13px;color:#666666;margin:0 0 18px}\n  .price{font-size:24px;font-weight:700;margin:0 0 4px}\n  .was{font-size:15px;color:#666666;text-decoration:line-through;margin:0 0 20px}\n  .swatches{display:flex;gap:10px;margin:0 0 22px}\n  .sw{width:30px;height:30px;border-radius:50%;border:1px solid #ddd;cursor:pointer}\n  .row{margin-bottom:16px}\n  .lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}\n  select,input[type=number]{padding:10px 12px;border:1px solid #d8d8d6;borde",
+  "cost_usd": 0.11149300000000001,
+  "turns": 1,
+  "error": null,
+  "duration_ms": 68707
+}

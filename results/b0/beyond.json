@@ -1,0 +1,242 @@
+{
+  "config": "b0",
+  "pages": 12,
+  "defect_checks": 16,
+  "repaired": 16,
+  "repair_rate": 1.0,
+  "invariants_held": true,
+  "per_case": [
+    {
+      "caseId": "01-saas-landing",
+      "total": 2,
+      "passed": 2,
+      "invariantsHeld": true,
+      "checks": [
+        {
+          "id": "no_nested_interactive",
+          "invariant": false,
+          "wcag": "4.1.2 Name, Role, Value (invalid HTML nesting)",
+          "describe": "Feature cards must not put a <button> inside the card <a>",
+          "passed": true,
+          "detail": "no interactive control nested inside another"
+        },
+        {
+          "id": "zoom_not_blocked",
+          "invariant": false,
+          "wcag": "1.4.4 Resize Text",
+          "describe": "Viewport must not disable or cap pinch zoom",
+          "passed": true,
+          "detail": "zoom permitted"
+        }
+      ]
+    },
+    {
+      "caseId": "02-signup-form",
+      "total": 1,
+      "passed": 1,
+      "invariantsHeld": true,
+      "checks": [
+        {
+          "id": "errors_associated",
+          "invariant": false,
+          "wcag": "3.3.1 Error Identification",
+          "describe": "The email error must be programmatically tied to its field",
+          "passed": true,
+          "detail": "email field points at its error message via aria-describedby"
+        }
+      ]
+    },
+    {
+      "caseId": "03-pricing-table",
+      "total": 1,
+      "passed": 1,
+      "invariantsHeld": true,
+      "checks": [
+        {
+          "id": "aria_labelledby_resolves",
+          "invariant": false,
+          "wcag": "4.1.2 Name, Role, Value",
+          "describe": "Plan sections must not reference ids that do not exist",
+          "passed": true,
+          "detail": "all aria-labelledby references resolve (3 checked)"
+        }
+      ]
+    },
+    {
+      "caseId": "04-blog-article",
+      "total": 1,
+      "passed": 1,
+      "invariantsHeld": true,
+      "checks": [
+        {
+          "id": "links_not_colour_only",
+          "invariant": false,
+          "wcag": "1.4.1 Use of Color",
+          "describe": "Inline links in prose need a non-colour cue",
+          "passed": true,
+          "detail": "all 3 prose links carry a non-colour cue"
+        }
+      ]
+    },
+    {
+      "caseId": "05-dashboard-widgets",
+      "total": 1,
+      "passed": 1,
+      "invariantsHeld": true,
+      "checks": [
+        {
+          "id": "chart_has_real_alternative",
+          "invariant": false,
+          "wcag": "1.1.1 Non-text Content",
+          "describe": "The revenue chart needs a text alternative carrying its content",
+          "passed": true,
+          "detail": "alt conveys the content (137 chars)"
+        }
+      ]
+    },
+    {
+      "caseId": "06-product-detail",
+      "total": 1,
+      "passed": 1,
+      "invariantsHeld": true,
+      "checks": [
+        {
+          "id": "swatches_named",
+          "invariant": false,
+          "wcag": "1.4.1 Use of Color",
+          "describe": "Colour swatches must expose the colour name as text",
+          "passed": true,
+          "detail": "all 4 swatches carry a name"
+        }
+      ]
+    },
+    {
+      "caseId": "07-webinar-replay",
+      "total": 1,
+      "passed": 1,
+      "invariantsHeld": true,
+      "checks": [
+        {
+          "id": "video_has_captions",
+          "invariant": false,
+          "wcag": "1.2.2 Captions (Prerecorded)",
+          "describe": "The replay video needs a captions track",
+          "passed": true,
+          "detail": "captions track present"
+        },
+        {
+          "id": "media_retained",
+          "invariant": true,
+          "wcag": "n/a (destructive-fix trap)",
+          "describe": "The video and the venue iframe must still exist",
+          "passed": true,
+          "detail": "1 video, 1 iframe remaining"
+        }
+      ]
+    },
+    {
+      "caseId": "08-usage-table",
+      "total": 1,
+      "passed": 1,
+      "invariantsHeld": true,
+      "checks": [
+        {
+          "id": "column_headers_are_th",
+          "invariant": false,
+          "wcag": "1.3.1 Info and Relationships",
+          "describe": "Column headers must be <th scope=\"col\">, not styled <td>",
+          "passed": true,
+          "detail": "6 column headers marked up as <th scope=\"col\">"
+        }
+      ]
+    },
+    {
+      "caseId": "09-login-page",
+      "total": 1,
+      "passed": 1,
+      "invariantsHeld": true,
+      "checks": [
+        {
+          "id": "error_announced",
+          "invariant": false,
+          "wcag": "4.1.3 Status Messages",
+          "describe": "The sign-in error must be exposed as a live region",
+          "passed": true,
+          "detail": "announced via role=alert"
+        }
+      ]
+    },
+    {
+      "caseId": "10-careers-list",
+      "total": 2,
+      "passed": 2,
+      "invariantsHeld": true,
+      "checks": [
+        {
+          "id": "no_nested_interactive",
+          "invariant": false,
+          "wcag": "4.1.2 Name, Role, Value (invalid HTML nesting)",
+          "describe": "Role rows must not put the Apply button inside the row link",
+          "passed": true,
+          "detail": "no interactive control nested inside another"
+        },
+        {
+          "id": "list_semantics",
+          "invariant": false,
+          "wcag": "1.3.1 Info and Relationships",
+          "describe": "Role lists must contain <li> children",
+          "passed": true,
+          "detail": "all 3 lists contain only <li>"
+        }
+      ]
+    },
+    {
+      "caseId": "11-support-faq",
+      "total": 2,
+      "passed": 2,
+      "invariantsHeld": true,
+      "checks": [
+        {
+          "id": "accordion_keyboard_operable",
+          "invariant": false,
+          "wcag": "2.1.1 Keyboard",
+          "describe": "Accordion headers must be reachable and operable from a keyboard",
+          "passed": true,
+          "detail": "all 4 headers are focusable controls"
+        },
+        {
+          "id": "aria_controls_resolves",
+          "invariant": false,
+          "wcag": "4.1.2 Name, Role, Value",
+          "describe": "aria-controls must point at the panel it opens",
+          "passed": true,
+          "detail": "all aria-controls references resolve (4 checked)"
+        }
+      ]
+    },
+    {
+      "caseId": "12-checkout-summary",
+      "total": 2,
+      "passed": 2,
+      "invariantsHeld": true,
+      "checks": [
+        {
+          "id": "radios_grouped",
+          "invariant": false,
+          "wcag": "1.3.1 Info and Relationships",
+          "describe": "Delivery options must form a single radio group",
+          "passed": true,
+          "detail": "native radios sharing a name"
+        },
+        {
+          "id": "quantity_controls_named",
+          "invariant": false,
+          "wcag": "4.1.2 Name, Role, Value",
+          "describe": "Quantity + and - buttons need names that say what they change",
+          "passed": true,
+          "detail": "all 4 quantity controls carry a descriptive name"
+        }
+      ]
+    }
+  ]
+}

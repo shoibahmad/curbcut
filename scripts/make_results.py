@@ -51,6 +51,9 @@ def load(name: str) -> dict | None:
     if agg.get("cases", 0) < 12:
         print(f"  skipping {name}: only {agg.get('cases')} of 12 pages", file=sys.stderr)
         return None
+    beyond_path = RESULTS / name / "beyond.json"
+    if beyond_path.exists():
+        payload["beyond"] = json.loads(beyond_path.read_text(encoding="utf-8"))
     return payload
 
 
@@ -69,17 +72,34 @@ def build() -> str:
     # ---- headline comparison, in the format the brief suggests ----------------
     base_key = "b1" if "b1" in runs else next(iter(runs))
     base = runs[base_key]["aggregate"]
-    final = runs["final"]["aggregate"] if "final" in runs else base
+    has_final = "final" in runs
+    final = runs["final"]["aggregate"] if has_final else None
 
     def delta(a: float, b: float, unit: str = "pp") -> str:
         d = (b - a) * 100 if unit == "pp" else b - a
         sign = "+" if d >= 0 else ""
         return f"{sign}{d:.1f}{'pp' if unit == 'pp' else ''}"
 
-    base_time = base["wall_seconds"] / max(1, base["cases"])
-    final_time = final["wall_seconds"] / max(1, final["cases"])
+    def per_page_seconds(payload: dict) -> float:
+        # The aggregate wall clock is zero for a run whose pages were all reused
+        # from an earlier session. The per-case records still hold real timings.
+        times = [m.get("wall_seconds") or 0 for m in payload["meta"]]
+        return sum(times) / max(1, len(times))
 
-    out += [
+    base_time = per_page_seconds(runs[base_key])
+    final_time = per_page_seconds(runs["final"]) if has_final else 0.0
+
+    if not has_final:
+        out += [
+            "### Headline comparison",
+            "",
+            "_The `final` configuration has not completed all twelve pages, so no "
+            "headline comparison is shown. Partial runs are excluded rather than "
+            "averaged over the gap._",
+            "",
+        ]
+    else:
+        out += [
         "### Headline comparison",
         "",
         f"Same twelve pages, same model (`claude-sonnet-5`), same scorer. "
@@ -114,7 +134,35 @@ def build() -> str:
         "a report, which is 2-5 minutes when the gates pass. The difference between "
         "them is that the agent's diff arrives with evidence that nothing was lost.",
         "",
-    ]
+        ]
+
+    # ---- the second axis -----------------------------------------------------
+    have_beyond = {k: v for k, v in runs.items() if v.get("beyond")}
+    if have_beyond:
+        out += [
+            "### The second axis: defects the scanner cannot see",
+            "",
+            "axe-core saturates on this corpus, so violation count alone stops "
+            "separating a thorough fixer from a literal one. Each page also carries at "
+            "least one deliberately seeded defect that axe is silent about: a table "
+            "whose headers are styled rather than marked up, an accordion no keyboard "
+            "can reach, a colour swatch with no name, a chart whose alt text says "
+            "nothing. 16 deterministic DOM assertions across the 12 pages, **each "
+            "verified to fail on the original page** (`curbcut beyond --originals`).",
+            "",
+            "| Config | axe-visible (usable fix rate) | Beyond-scanner defects repaired |",
+            "|---|---:|---:|",
+        ]
+        for name in LADDER:
+            if name not in have_beyond:
+                continue
+            agg = have_beyond[name]["aggregate"]
+            b = have_beyond[name]["beyond"]
+            out.append(
+                f"| `{name}` | {pct(agg['usable_fix_rate'])} | "
+                f"**{b['repaired']}/{b['defect_checks']}** ({pct(b['repair_rate'])}) |"
+            )
+        out.append("")
 
     # ---- the ladder ----------------------------------------------------------
     out += [
