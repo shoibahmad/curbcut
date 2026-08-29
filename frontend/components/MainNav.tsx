@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { href: "/", label: "Workbench" },
+  { href: "/workflow", label: "How it works" },
   { href: "/evidence", label: "Evidence" },
+  { href: "/readme", label: "README" },
 ];
 
 export function MainNav() {

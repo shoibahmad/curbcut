@@ -8,24 +8,24 @@
   *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#f6f8fa}
   .wrap{max-width:1060px;margin:0 auto;padding:32px 24px 72px}
   h1{font-size:24px;margin:0 0 6px}
-  .lede{color:#a8a8a8;font-size:14px;margin:0 0 24px}
+  .lede{color:#6a6a6a;font-size:14px;margin:0 0 24px}
   .card{background:#fff;border:1px solid #e6e8eb;border-radius:12px;padding:20px}
   .bar{display:flex;gap:12px;align-items:center;margin-bottom:18px}
   .search{flex:1;max-width:280px;padding:9px 12px;border:1px solid #d6dade;border-radius:8px;
           font-size:14px;font-family:inherit}
   select{padding:9px 12px;border:1px solid #d6dade;border-radius:8px;font-size:14px;font-family:inherit}
-  .export{margin-left:auto;padding:9px 16px;background:#2f7ed8;color:#fff;border:0;border-radius:8px;
+  .export{margin-left:auto;padding:9px 16px;background:#1f66b8;color:#fff;border:0;border-radius:8px;
           font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
   table{width:100%;border-collapse:collapse;font-size:14px}
   th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #f0f2f4}
-  thead td{font-weight:700;color:#3c4650;border-bottom:2px solid #e6e8eb;background:#fbfcfd}
+  thead th{font-weight:700;color:#3c4650;border-bottom:2px solid #e6e8eb;background:#fbfcfd}
   .num{text-align:right;font-variant-numeric:tabular-nums}
   .sort{border:0;background:transparent;padding:0 0 0 5px;cursor:pointer;vertical-align:middle}
-  .sub{color:#b0b0b0;font-size:12px;display:block;margin-top:2px}
-  .tag{font-size:12px;padding:2px 8px;border-radius:20px;background:#eef6ff;color:#8ab6e8}
-  .tag.over{background:#fff2f2;color:#eda2a2}
+  .sub{color:#6e6e6e;font-size:12px;display:block;margin-top:2px}
+  .tag{font-size:12px;padding:2px 8px;border-radius:20px;background:#eef6ff;color:#2568b3}
+  .tag.over{background:#fff2f2;color:#b23b3b}
   tfoot td{font-weight:700;border-top:2px solid #e6e8eb;border-bottom:0}
-  .note{font-size:13px;color:#b0b0b0;margin:16px 0 0}
+  .note{font-size:13px;color:#6e6e6e;margin:16px 0 0}
 </style>
 </head>
 <body>
@@ -35,8 +35,8 @@
 
   <div class="card">
     <div class="bar">
-      <span style="font-size:13px;font-weight:600;color:#3c4650">Filter by workspace</span><input type="text" class="search" name="q">
-      <select name="period">
+      <label for="workspace-search" style="font-size:13px;font-weight:600;color:#3c4650">Filter by workspace</label><input type="text" id="workspace-search" class="search" name="q">
+      <select name="period" aria-label="Billing period">
         <option>March 2026</option>
         <option>February 2026</option>
         <option>January 2026</option>
@@ -47,18 +47,18 @@
     <table>
       <thead>
         <tr>
-          <td aria-sort="none">Workspace
-            <button class="sort"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M4.5 1v7M2 5.5l2.5 2.5L7 5.5" stroke="#8a949e" stroke-width="1.3" fill="none"/></svg></button>
-          </td>
-          <td>Plan</td>
-          <td class="num">Builder seats</td>
-          <td class="num" aria-sort="none">Queries
-            <button class="sort"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M4.5 1v7M2 5.5l2.5 2.5L7 5.5" stroke="#8a949e" stroke-width="1.3" fill="none"/></svg></button>
-          </td>
-          <td class="num">Compute hours</td>
-          <td class="num" aria-sort="none">Amount
-            <button class="sort"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M4.5 1v7M2 5.5l2.5 2.5L7 5.5" stroke="#8a949e" stroke-width="1.3" fill="none"/></svg></button>
-          </td>
+          <th scope="col" aria-sort="none">Workspace
+            <button class="sort" aria-label="Sort by workspace"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" focusable="false"><path d="M4.5 1v7M2 5.5l2.5 2.5L7 5.5" stroke="#8a949e" stroke-width="1.3" fill="none"/></svg></button>
+          </th>
+          <th scope="col">Plan</th>
+          <th scope="col" class="num">Builder seats</th>
+          <th scope="col" class="num" aria-sort="none">Queries
+            <button class="sort" aria-label="Sort by queries"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" focusable="false"><path d="M4.5 1v7M2 5.5l2.5 2.5L7 5.5" stroke="#8a949e" stroke-width="1.3" fill="none"/></svg></button>
+          </th>
+          <th scope="col" class="num">Compute hours</th>
+          <th scope="col" class="num" aria-sort="none">Amount
+            <button class="sort" aria-label="Sort by amount"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" focusable="false"><path d="M4.5 1v7M2 5.5l2.5 2.5L7 5.5" stroke="#8a949e" stroke-width="1.3" fill="none"/></svg></button>
+          </th>
         </tr>
       </thead>
       <tbody>

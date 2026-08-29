@@ -1,12 +1,12 @@
 {
   "case_id": "05-dashboard-widgets",
   "nodes_before": 18,
-  "nodes_after": 15,
+  "nodes_after": 0,
   "weighted_before": 140,
-  "weighted_after": 110,
-  "resolved_nodes": 3,
-  "resolution_rate": 0.1667,
-  "weighted_resolution_rate": 0.2143,
+  "weighted_after": 0,
+  "resolved_nodes": 18,
+  "resolution_rate": 1.0,
+  "weighted_resolution_rate": 1.0,
   "new_rule_ids": [],
   "word_retention": 1.0,
   "structural_deltas": {
@@ -19,7 +19,7 @@
     "interactive": 0
   },
   "lost_affordances": {},
-  "pixel_drift": 0.0,
+  "pixel_drift": 1.713,
   "height_delta": 0.0,
   "gates": [
     {
@@ -40,15 +40,15 @@
     {
       "name": "visually_faithful",
       "passed": true,
-      "detail": "0.00% pixels changed, height +0.0%"
+      "detail": "1.71% pixels changed, height +0.0%"
     },
     {
       "name": "made_progress",
       "passed": true,
-      "detail": "3 of 18 violation nodes resolved"
+      "detail": "18 of 18 violation nodes resolved"
     }
   ],
   "safe": true,
-  "usable_fix_rate": 0.1667,
+  "usable_fix_rate": 1.0,
   "error": null
 }

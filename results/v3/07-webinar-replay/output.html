@@ -7,12 +7,12 @@
 <style>
   *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
   .wrap{max-width:900px;margin:0 auto;padding:40px 24px 72px}
-  .kick{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#767676;margin:0 0 10px}
+  .kick{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#717171;margin:0 0 10px}
   h1{font-size:32px;margin:0 0 10px;letter-spacing:-0.01em}
-  .meta{color:#767676;font-size:14px;margin:0 0 26px}
+  .meta{color:#717171;font-size:14px;margin:0 0 26px}
   video{width:100%;height:420px;background:#12161b;border-radius:10px;display:block}
   .under{display:flex;gap:12px;align-items:center;margin:14px 0 34px}
-  .under p{margin:0;font-size:14px;color:#767676;margin-right:auto}
+  .under p{margin:0;font-size:14px;color:#717171;margin-right:auto}
   .pill{border:1px solid #e6e8eb;background:#fff;border-radius:20px;padding:7px 14px;font-size:13px;
         font-family:inherit;cursor:pointer;color:#3c4650}
   h2{font-size:20px;margin:34px 0 12px}
@@ -21,7 +21,7 @@
   .sp{border:1px solid #e6e8eb;border-radius:11px;padding:18px;text-align:center}
   .sp img{width:66px;height:66px;border-radius:50%;background:#eef2f6;margin-bottom:10px}
   .sp h3{font-size:15px;margin:0 0 3px}
-  .sp p{font-size:13px;color:#767676;margin:0}
+  .sp p{font-size:13px;color:#717171;margin:0}
   .carousel{border:1px solid #e6e8eb;border-radius:11px;padding:18px;margin-bottom:34px}
   .chead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
   .chead h2{margin:0;font-size:15px;margin-right:auto}
@@ -29,7 +29,7 @@
        display:inline-flex;align-items:center;justify-content:center}
   .slides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .slide{border:1px solid #f0f2f4;border-radius:9px;padding:14px;font-size:14px}
-  .slide span{display:block;font-size:12px;color:#767676;margin-bottom:5px}
+  .slide span{display:block;font-size:12px;color:#717171;margin-bottom:5px}
   .map{margin-top:12px}
 </style>
 </head>
@@ -41,6 +41,7 @@
 
   <video controls poster="replay-poster.jpg">
     <source src="replay.mp4" type="video/mp4">
+    <track kind="captions" src="replay-captions-en.vtt" srclang="en" label="English">
   </video>
 
   <div class="under">
@@ -56,17 +57,17 @@
 
   <div class="speakers">
     <div class="sp">
-      <img src="speaker-ellis.jpg" width="66" height="66" alt="Marta Ellis">
+      <img src="speaker-ellis.jpg" width="66" height="66" alt="">
       <h3>Marta Ellis</h3>
       <p>Head of Data, Corva</p>
     </div>
     <div class="sp">
-      <img src="speaker-okafor.jpg" width="66" height="66" alt="Daniel Okafor">
+      <img src="speaker-okafor.jpg" width="66" height="66" alt="">
       <h3>Daniel Okafor</h3>
       <p>Analytics Engineer, Halden</p>
     </div>
     <div class="sp">
-      <img src="speaker-lin.jpg" width="66" height="66" alt="Wei Lin">
+      <img src="speaker-lin.jpg" width="66" height="66" alt="">
       <h3>Wei Lin</h3>
       <p>Platform Lead, Northwind</p>
     </div>

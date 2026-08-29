@@ -1,13 +1,13 @@
 {
   "case_id": "09-login-page",
   "config": "v3",
-  "wall_seconds": 17.6,
-  "verify_calls": 0,
+  "wall_seconds": 135.0,
+  "verify_calls": 1,
   "scan_calls": 0,
   "memory_writes": 0,
-  "summary": "You've hit your session limit \u00b7 resets 1:50am (Asia/Kolkata)",
-  "cost_usd": 0,
-  "turns": 1,
-  "error": "ResultError: Claude Code returned an error result: You've hit your session limit \u00b7 resets 1:50am (Asia/Kolkata) (exit code: 1)",
-  "duration_ms": 837
+  "summary": "Now let's verify with the harm-gate tool.\n\nAll 18 violations resolved, all harm gates pass. Here's the summary.\n\n## Summary\n\n**Fixed all 18 violations across 5 rules, 0 remaining.**\n\n**`image-alt` / `button-name` (icon buttons):**\n- Brand logo (`logo.svg`): `alt=\"\"` \u2014 decorative, since \"Northwind\" text sits right next to it.\n- SSO provider images (`google.svg`, `microsoft.svg`, `okta.svg`): added `alt=\"Continue with Google/Microsoft/Okta\"` on the `<img>` inside each button. This fixes both the missing alt text and the button's missing accessible name in one move, since the image *is* the button's only content and now conveys the action, not just the logo.\n- Password `.peek` toggle: added `aria-label=\"Show password\"` to the button, and `focusable=\"false\"` alongside the existing `aria-hidden=\"true\"` on its inner SVG so the icon isn't double-announced.\n\n**`label`:**\n- The `<span class=\"lbl\">Email</span>` and `<span class=\"lbl\">Password</span>` are now real `<label>` elements, connected via `for`/`id` to `#email` and `#password`. Visually identical (same class), but now programmatically associated and click-to-focus works.\n\n**`autocomplete-valid`:**\n- Email field's `autocomplete=\"user-name\"` (not a valid token) changed to `autocomplete=\"username\"`, which pairs correctly with the password field's existing `autocomplete=\"current-password\"` for sign-in forms.\n\n**`color-contrast`** (7 elements, all failed against white or their actual background, not against black):\n- `.lede` and `.foot`: `#a6a6a6` \u2192 `#6b6b6b` (5.3:1)\n- `.alert`: `#eb9a9a` \u2192 `#b42318` on its `#fdf1f1` background (5.95:1), same red hue\n- `.between a` (Forgot password?): `#9fbfe4` \u2192 `#2f6fb0` (5.2:1), stays in the brand blue family\n- `.go` button: background `#2f7ed8` \u2192 `#2a71c4` so white text clears 4.5:1 (4.9:1); text stayed white\n- `.or` divider: `#b8b8b8` \u2192 `#6b6b6b`\n- `.who` (testimonial byline) on the `#eef4fb` panel: `#8fa6c0` \u2192 `#4a6a8a` (5.1:1), same slate-blue hue\n\nNothing was deleted or restructured \u2014 same elements, same visible copy (64/64 words retained), 0.19% pixel diff (just the recolored text/button), no new rule failures. All three \"3 more\" contrast elements the truncated report didn't list (`.or`, `.foot`, `.who`) were found by inspecting the CSS and fixed as well.\n\nNothing was left unfixed.",
+  "cost_usd": 0.3100924,
+  "turns": 11,
+  "error": null,
+  "duration_ms": 131155
 }

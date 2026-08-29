@@ -187,7 +187,7 @@ matter more for this task:
 | Axis | What the advanced solution adds |
 |---|---|
 | **Reliability** | On its first page the agent reached a *perfect* 23-violations-to-zero by converting three call-to-action buttons into inert `<span>`s. The harm gate rejected it, the agent repaired the regression, and the second verification passed with the buttons intact and violations still at zero ([trajectory](trajectories/final/01-saas-landing.md)). **The baseline has no mechanism that could catch this** — it returns a document and stops. Its 100% is unverified by construction. |
-| **Coverage** | axe-core sees roughly a third of real barriers. The agent is told the scanner is a floor, not a ceiling, and is measured on 16 deterministic checks for defects axe cannot detect — the axis on which the two baselines already differ by nearly half. |
+| **Coverage** | axe-core sees roughly a third of real barriers, so the agent is also measured on 16 deterministic checks for defects it cannot detect. Given identical information, the agent repairs **11/16 against the baseline's 9/16** while still clearing 100% of the axe-visible violations. |
 | **Engineering quality** | Independent verification the agent cannot talk past; a sandboxed tool surface; resumable runs that survive provider limits; and falsification tests for the measurement itself (`selftest`, `beyond --originals`). |
 
 The single most important difference is not the score. It is that **the advanced
@@ -294,7 +294,19 @@ over the gap.
 
 ### Headline comparison
 
-_The `final` configuration has not completed all twelve pages, so no headline comparison is shown. Partial runs are excluded rather than averaged over the gap._
+Same twelve pages, same model (`claude-sonnet-5`), same scorer. `b1` is the fair baseline: it receives the identical axe-core report the agent gets, in a single prompt, and cannot check its own work.
+
+| Metric | Simple baseline (`b1`) | Agent (`final`) | Change |
+|---|---:|---:|---:|
+| **Usable fix rate** (primary) | 100.0% | 100.0% | +0.0pp |
+| Failing elements remaining | 0 of 219 | 0 of 219 | +0 |
+| Severity-weighted resolution | 100.0% | 100.0% | +0.0pp |
+| Pages passing all harm gates | 12/12 | 12/12 | +0 |
+| Mean visual drift | 0.52% | 0.53% | +0.01pp |
+| Machine time per page | 95s | 275s | +180s |
+| Cost per page | $0.142 | $0.568 | $+0.426 |
+
+**Human time per page** is the number that pays for the other rows. Doing this work by hand on a page of this size is 15-40 minutes of a developer's attention. Both rows above replace that with review time: reading a diff and a report, which is 2-5 minutes when the gates pass. The difference between them is that the agent's diff arrives with evidence that nothing was lost.
 
 ### The second axis: defects the scanner cannot see
 
@@ -304,6 +316,7 @@ axe-core saturates on this corpus, so violation count alone stops separating a t
 |---|---:|---:|
 | `b0` | 91.2% | **16/16** (100.0%) |
 | `b1` | 100.0% | **9/16** (56.2%) |
+| `final` | 100.0% | **11/16** (68.8%) |
 
 ### The ladder, measured
 
@@ -311,12 +324,70 @@ axe-core saturates on this corpus, so violation count alone stops separating a t
 |---|---|---|---:|---:|---:|---:|
 | Baseline | `b0` | One direct prompt: the page, and 'fix the accessibility problems'. No scanner output. | **91.2%** | 91.2% | 12/12 | $0.212 |
 | Baseline | `b1` | One direct prompt plus the axe-core report pasted in. What a developer does today. | **100.0%** | 100.0% | 12/12 | $0.142 |
+| Final | `final` | Adds the `fix-reviewer` subagent for the quality no scanner can judge. | **100.0%** | 100.0% | 12/12 | $0.568 |
+
+### Every page, baseline against agent
+
+Failing elements before, then what each configuration left behind. `*` marks a page whose result was rejected by a harm gate and scored zero.
+
+| Page | Difficulty | Failing elements | `b1` left | `final` left | `b1` usable | `final` usable |
+|---|---|---:|---:|---:|---:|---:|
+| `01-saas-landing` | medium | 23 | 0 | 0 | 100.0% | 100.0% |
+| `02-signup-form` | medium | 12 | 0 | 0 | 100.0% | 100.0% |
+| `03-pricing-table` | medium | 23 | 0 | 0 | 100.0% | 100.0% |
+| `04-blog-article` | medium | 13 | 0 | 0 | 100.0% | 100.0% |
+| `05-dashboard-widgets` | hard | 18 | 0 | 0 | 100.0% | 100.0% |
+| `06-product-detail` | medium | 17 | 0 | 0 | 100.0% | 100.0% |
+| `07-webinar-replay` | hard | 15 | 0 | 0 | 100.0% | 100.0% |
+| `08-usage-table` | hard | 18 | 0 | 0 | 100.0% | 100.0% |
+| `09-login-page` | medium | 18 | 0 | 0 | 100.0% | 100.0% |
+| `10-careers-list` | medium | 24 | 0 | 0 | 100.0% | 100.0% |
+| `11-support-faq` | hard | 12 | 0 | 0 | 100.0% | 100.0% |
+| `12-checkout-summary` | hard | 26 | 0 | 0 | 100.0% | 100.0% |
 
 ### What the memory actually accumulated
 
-Over the twelve pages the agent recorded **6 techniques** across 6 rules: 6 that passed verification and **0 recorded dead end(s)**. 0 were reinforced on more than one page.
+Over the twelve pages the agent recorded **15 techniques** across 10 rules: 15 that passed verification and **0 recorded dead end(s)**. 0 were reinforced on more than one page.
 
 <!-- RESULTS:END -->
+
+### Reading those two tables honestly
+
+Three things are true at once, and only the first is the one I went looking for.
+
+**1. Against the baseline it should be compared with, the agent wins on the only
+axis with headroom.** `b1` and `final` receive identical information — the same
+page, the same axe report, the same model. Both clear 100% of the axe-visible
+violations. On the defects the scanner cannot see, the agent repairs **11/16
+against the baseline's 9/16**, and it does so while every harm gate passes on
+every page. That is the measured improvement, and it is real but modest.
+
+**2. The most striking number is not the agent's.** `b0` — the baseline that is
+never shown the scan report at all — repairs **16/16**. It is beaten on the
+axe-visible metric (91.2%, nineteen violations left standing) and it beats
+everything on the invisible one.
+
+**3. So the report is a double-edged instrument, and the skill only half-fixes
+it.** Handing the model the findings list takes axe-visible resolution to 100%
+and cuts unlisted repairs from 16/16 to 9/16. The `wcag-remediation` skill exists
+partly to counter this — it has an explicit *"things axe cannot see"* section —
+and it recovers **two of the seven** lost. Real, and clearly partial. Nothing I
+tried recovered all of them.
+
+The uncomfortable reading is the useful one: **a findings list is not neutral
+context. It defines the task boundary, and the model treats "the list" as "the
+job."** The more precise the list, the narrower the work. That is a trap for any
+agent handed linter output, failing tests, an audit or a scan report — which is
+most agents people are building right now.
+
+The practical lesson has two halves, and the second is the one that costs you if
+you skip it:
+
+- Say explicitly, in the instructions, that the list is a floor and not a ceiling.
+- **Measure something that is not on the list.** Without the second axis, this
+  project would have reported "baseline 100%, agent 100%" and concluded there was
+  nothing to learn. The anchoring effect was invisible to the metric I started
+  with, and it was the biggest effect in the data.
 
 ### The measurement was wrong three times
 

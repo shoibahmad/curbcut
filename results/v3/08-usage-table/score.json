@@ -1,12 +1,12 @@
 {
   "case_id": "08-usage-table",
   "nodes_before": 18,
-  "nodes_after": 18,
+  "nodes_after": 0,
   "weighted_before": 140,
-  "weighted_after": 140,
-  "resolved_nodes": 0,
-  "resolution_rate": 0.0,
-  "weighted_resolution_rate": 0.0,
+  "weighted_after": 0,
+  "resolved_nodes": 18,
+  "resolution_rate": 1.0,
+  "weighted_resolution_rate": 1.0,
   "new_rule_ids": [],
   "word_retention": 1.0,
   "structural_deltas": {
@@ -15,9 +15,11 @@
     "buttons": 0,
     "inputs": 0,
     "headings": 0,
-    "tables": 0
+    "tables": 0,
+    "interactive": 0
   },
-  "pixel_drift": 0.0,
+  "lost_affordances": {},
+  "pixel_drift": 0.161,
   "height_delta": 0.0,
   "gates": [
     {
@@ -26,9 +28,9 @@
       "detail": "100.0% of visible words retained (97 of 97)"
     },
     {
-      "name": "structure_preserved",
+      "name": "affordances_preserved",
       "passed": true,
-      "detail": "no elements removed"
+      "detail": "every link target, media source, form field and control label survived"
     },
     {
       "name": "no_new_violations",
@@ -38,15 +40,15 @@
     {
       "name": "visually_faithful",
       "passed": true,
-      "detail": "0.00% pixels changed, height +0.0%"
+      "detail": "0.16% pixels changed, height +0.0%"
     },
     {
       "name": "made_progress",
-      "passed": false,
-      "detail": "0 of 18 violation nodes resolved"
+      "passed": true,
+      "detail": "18 of 18 violation nodes resolved"
     }
   ],
   "safe": true,
-  "usable_fix_rate": 0.0,
+  "usable_fix_rate": 1.0,
   "error": null
 }

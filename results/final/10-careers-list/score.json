@@ -19,7 +19,7 @@
     "interactive": 0
   },
   "lost_affordances": {},
-  "pixel_drift": 0.626,
+  "pixel_drift": 0.595,
   "height_delta": 0.0,
   "gates": [
     {
@@ -40,7 +40,7 @@
     {
       "name": "visually_faithful",
       "passed": true,
-      "detail": "0.63% pixels changed, height +0.0%"
+      "detail": "0.59% pixels changed, height +0.0%"
     },
     {
       "name": "made_progress",

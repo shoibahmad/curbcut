@@ -75,7 +75,9 @@ class Job:
 
 JOBS: dict[str, Job] = {}
 
-app = FastAPI(title="Curbcut", docs_url="/api/docs", openapi_url="/api/openapi.json")
+# Swagger lives at /api/swagger: /api/docs serves the project's own
+# documentation, and FastAPI's default would silently shadow it.
+app = FastAPI(title="Curbcut", docs_url="/api/swagger", openapi_url="/api/openapi.json")
 
 # The Next.js dev server runs on its own origin and talks to this API directly
 # rather than through a proxy, because a proxy hop buffers server-sent events and
@@ -379,6 +381,48 @@ async def evidence() -> JSONResponse:
             }
         )
     return JSONResponse(configs)
+
+
+# --------------------------------------------------------------------------- #
+# Project documentation, served to the in-app reader
+# --------------------------------------------------------------------------- #
+
+# Served from the real files rather than a copy, so the in-app reader can never
+# drift from what is committed to the repository.
+DOCS = {
+    "readme": ("README", "The project: user, bottleneck, design, changelog, hot take", REPO_ROOT / "README.md"),
+    "reproduction": ("Reproduction guide", "Setup, exact commands, versions, runtime and cost", REPO_ROOT / "REPRODUCTION.md"),
+    "checklist": ("Submission checklist", "Every requirement mapped to its evidence, including the gaps", REPO_ROOT / "docs" / "submission-checklist.md"),
+    "agents": ("Agent instructions", "Every prompt, generated from source", REPO_ROOT / "docs" / "agent-instructions.md"),
+}
+
+
+@app.get("/api/docs")
+async def list_docs() -> JSONResponse:
+    return JSONResponse(
+        [
+            {"id": key, "title": title, "blurb": blurb, "available": path.exists()}
+            for key, (title, blurb, path) in DOCS.items()
+        ]
+    )
+
+
+@app.get("/api/docs/{doc_id}")
+async def read_doc(doc_id: str) -> JSONResponse:
+    entry = DOCS.get(doc_id)
+    if entry is None:
+        raise HTTPException(404, f"Unknown document '{doc_id}'")
+    title, blurb, path = entry
+    if not path.exists():
+        raise HTTPException(404, f"{title} has not been generated yet")
+    return JSONResponse(
+        {
+            "id": doc_id,
+            "title": title,
+            "blurb": blurb,
+            "markdown": path.read_text(encoding="utf-8"),
+        }
+    )
 
 
 @app.get("/api/health")

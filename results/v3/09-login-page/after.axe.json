@@ -7,218 +7,43 @@
     "wcag21a",
     "wcag21aa"
   ],
-  "ruleCount": 5,
-  "nodeCount": 18,
-  "weightedSeverity": 148,
+  "ruleCount": 0,
+  "nodeCount": 0,
+  "weightedSeverity": 0,
   "impactCounts": {
-    "critical": 10,
-    "serious": 8,
+    "critical": 0,
+    "serious": 0,
     "moderate": 0,
     "minor": 0
   },
-  "violations": [
-    {
-      "id": "autocomplete-valid",
-      "impact": "serious",
-      "help": "autocomplete attribute must be used correctly",
-      "description": "Ensure the autocomplete attribute is correct and suitable for the form field",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/autocomplete-valid?application=playwright",
-      "wcag": [
-        "wcag21aa",
-        "wcag135"
-      ],
-      "nodeCount": 1,
-      "nodes": [
-        {
-          "target": [
-            "input[type=\"email\"]"
-          ],
-          "html": "<input type=\"email\" name=\"email\" autocomplete=\"user-name\">",
-          "failureSummary": "Fix all of the following:\n  the autocomplete attribute is incorrectly formatted"
-        }
-      ]
-    },
-    {
-      "id": "button-name",
-      "impact": "critical",
-      "help": "Buttons must have discernible text",
-      "description": "Ensure buttons have discernible text",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/button-name?application=playwright",
-      "wcag": [
-        "wcag2a",
-        "wcag412"
-      ],
-      "nodeCount": 4,
-      "nodes": [
-        {
-          "target": [
-            ".peek"
-          ],
-          "html": "<button class=\"peek\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" aria-hidden=\"true\"><path d=\"M1 7.5S3.6 3 7.5 3 14 7.5 14 7.5 11.4 12 7.5 12 1 7.5 1 7.5z\" fill=\"none\" stroke=\"#8a949e\" stroke-width=\"1.3\"></path><circle cx=\"7.5\" cy=\"7.5\" r=\"1.9\" fill=\"#8a949e\"></circle></svg></button>",
-          "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            "button:nth-child(1)"
-          ],
-          "html": "<button><img src=\"google.svg\" width=\"18\" height=\"18\"></button>",
-          "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            "button:nth-child(2)"
-          ],
-          "html": "<button><img src=\"microsoft.svg\" width=\"18\" height=\"18\"></button>",
-          "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            ".sso > button:nth-child(3)"
-          ],
-          "html": "<button><img src=\"okta.svg\" width=\"18\" height=\"18\"></button>",
-          "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        }
-      ]
-    },
-    {
-      "id": "color-contrast",
-      "impact": "serious",
-      "help": "Elements must meet minimum color contrast ratio thresholds",
-      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=playwright",
-      "wcag": [
-        "wcag2aa",
-        "wcag143"
-      ],
-      "nodeCount": 7,
-      "nodes": [
-        {
-          "target": [
-            ".lede"
-          ],
-          "html": "<p class=\"lede\">Use the email address your workspace was created with.</p>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.43 (foreground color: #a6a6a6, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "target": [
-            ".alert"
-          ],
-          "html": "<div class=\"alert\">That password did not match. Two attempts remaining.</div>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.97 (foreground color: #eb9a9a, background color: #fdf1f1, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "target": [
-            "a[href$=\"#reset\"]"
-          ],
-          "html": "<a href=\"#reset\">Forgot password?</a>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.9 (foreground color: #9fbfe4, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "target": [
-            ".go"
-          ],
-          "html": "<button class=\"go\">Sign in</button>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.12 (foreground color: #ffffff, background color: #2f7ed8, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "target": [
-            ".or"
-          ],
-          "html": "<div class=\"or\">or continue with</div>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.98 (foreground color: #b8b8b8, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "target": [
-            ".foot"
-          ],
-          "html": "<p class=\"foot\">New here? <a href=\"#signup\">Create an account</a></p>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.43 (foreground color: #a6a6a6, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "target": [
-            ".who"
-          ],
-          "html": "<p class=\"who\">Marta Ellis, Head of Data at Corva</p>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.26 (foreground color: #8fa6c0, background color: #eef4fb, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-        }
-      ]
-    },
-    {
-      "id": "image-alt",
-      "impact": "critical",
-      "help": "Images must have alternative text",
-      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/image-alt?application=playwright",
-      "wcag": [
-        "wcag2a",
-        "wcag111"
-      ],
-      "nodeCount": 4,
-      "nodes": [
-        {
-          "target": [
-            "img[src$=\"logo.svg\"]"
-          ],
-          "html": "<img src=\"logo.svg\" width=\"22\" height=\"22\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            "img[src$=\"google.svg\"]"
-          ],
-          "html": "<img src=\"google.svg\" width=\"18\" height=\"18\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            "img[src$=\"microsoft.svg\"]"
-          ],
-          "html": "<img src=\"microsoft.svg\" width=\"18\" height=\"18\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            "img[src$=\"okta.svg\"]"
-          ],
-          "html": "<img src=\"okta.svg\" width=\"18\" height=\"18\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        }
-      ]
-    },
-    {
-      "id": "label",
-      "impact": "critical",
-      "help": "Form elements must have labels",
-      "description": "Ensure every form element has a label",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/label?application=playwright",
-      "wcag": [
-        "wcag2a",
-        "wcag412"
-      ],
-      "nodeCount": 2,
-      "nodes": [
-        {
-          "target": [
-            "input[type=\"email\"]"
-          ],
-          "html": "<input type=\"email\" name=\"email\" autocomplete=\"user-name\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            "input[type=\"password\"]"
-          ],
-          "html": "<input type=\"password\" name=\"password\" autocomplete=\"current-password\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        }
-      ]
-    }
-  ],
-  "passes": 14,
+  "violations": [],
+  "passes": 21,
   "incomplete": [],
   "fingerprint": {
     "visibleText": "Northwind Sign in Use the email address your workspace was created with. That password did not match. Two attempts remaining. Email Password Keep me signed in Forgot password? Sign in or continue with New here? Create an account We replaced four internal reporting tools with Northwind in a fortnight, and the support load went to almost nothing. Marta Ellis, Head of Data at Corva",
     "wordCount": 64,
+    "affordances": {
+      "hrefs": [
+        "#reset",
+        "#signup"
+      ],
+      "media": [
+        "google.svg",
+        "logo.svg",
+        "microsoft.svg",
+        "okta.svg"
+      ],
+      "formFields": [
+        "email",
+        "password",
+        "remember"
+      ],
+      "controlLabels": [
+        "create an account",
+        "forgot password?",
+        "sign in"
+      ]
+    },
     "counts": {
       "images": 4,
       "links": 2,

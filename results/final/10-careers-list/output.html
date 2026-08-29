@@ -16,15 +16,15 @@
         font-family:inherit;cursor:pointer;color:#3c4650}
   .chip.on{background:#1b1f24;color:#fff;border-color:#1b1f24}
   select{padding:8px 12px;border:1px solid #d6dade;border-radius:8px;font-size:13px;font-family:inherit;margin-left:auto}
-  .dept{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#717171;
+  .dept{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#595959;
         margin:30px 0 10px}
   .roles{list-style:none;padding:0;margin:0}
   .role{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid #e6e8eb;
         border-radius:11px;margin-bottom:10px;text-decoration:none;color:inherit}
-  .role-link{display:block;text-decoration:none;color:inherit}
+  .role-link{display:block;flex:1;min-width:0;text-decoration:none;color:inherit}
   .role h2{font-size:16px;margin:0 0 3px}
   .role p{font-size:13px;color:#717171;margin:0}
-  .role .apply{margin-left:auto;padding:8px 16px;background:#286ebe;color:#fff;border:0;border-radius:7px;
+  .role .apply{margin-left:auto;padding:8px 16px;background:#1f5fb0;color:#fff;border:0;border-radius:7px;
         font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
   .note{margin-top:34px;font-size:14px;color:#717171;line-height:1.6}
 </style>
@@ -36,9 +36,9 @@
   hand to their customers. Everything below is open right now.</p>
 
   <div class="photos">
-    <img src="office-lisbon.jpg" alt="Northwind's office in Lisbon">
-    <img src="team-offsite.jpg" alt="Northwind team members at a company offsite">
-    <img src="desk-setup.jpg" alt="A team member's home desk setup">
+    <img src="office-lisbon.jpg" alt="Our office in Lisbon">
+    <img src="team-offsite.jpg" alt="The team at a company offsite">
+    <img src="desk-setup.jpg" alt="A desk setup at one of our offices">
   </div>
 
   <div class="filters">
@@ -46,7 +46,7 @@
     <button class="chip">Engineering</button>
     <button class="chip">Design</button>
     <button class="chip">Go to market</button>
-    <select name="loc" aria-label="Filter by location">
+    <select name="loc" aria-label="Filter roles by location">
       <option>Any location</option>
       <option>Remote, Europe</option>
       <option>Lisbon</option>
@@ -56,38 +56,38 @@
 
   <p class="dept">Engineering</p>
   <ul class="roles">
-    <li><div class="role">
-      <a class="role-link" href="#r1"><div><h2>Senior Backend Engineer, Query</h2><p>Remote, Europe &middot; Full time</p></div></a>
+    <li class="role">
+      <a class="role-link" href="#r1"><h2>Senior Backend Engineer, Query</h2><p>Remote, Europe &middot; Full time</p></a>
       <button class="apply">Apply</button>
-    </div></li>
-    <li><div class="role">
-      <a class="role-link" href="#r2"><div><h2>Front-end Engineer, Embeds</h2><p>Lisbon or remote &middot; Full time</p></div></a>
+    </li>
+    <li class="role">
+      <a class="role-link" href="#r2"><h2>Front-end Engineer, Embeds</h2><p>Lisbon or remote &middot; Full time</p></a>
       <button class="apply">Apply</button>
-    </div></li>
-    <li><div class="role">
-      <a class="role-link" href="#r3"><div><h2>Site Reliability Engineer</h2><p>Remote, Europe &middot; Full time</p></div></a>
+    </li>
+    <li class="role">
+      <a class="role-link" href="#r3"><h2>Site Reliability Engineer</h2><p>Remote, Europe &middot; Full time</p></a>
       <button class="apply">Apply</button>
-    </div></li>
+    </li>
   </ul>
 
   <p class="dept">Design</p>
   <ul class="roles">
-    <li><div class="role">
-      <a class="role-link" href="#r4"><div><h2>Product Designer, Dashboards</h2><p>Berlin or remote &middot; Full time</p></div></a>
+    <li class="role">
+      <a class="role-link" href="#r4"><h2>Product Designer, Dashboards</h2><p>Berlin or remote &middot; Full time</p></a>
       <button class="apply">Apply</button>
-    </div></li>
+    </li>
   </ul>
 
   <p class="dept">Go to market</p>
   <ul class="roles">
-    <li><div class="role">
-      <a class="role-link" href="#r5"><div><h2>Solutions Engineer, EMEA</h2><p>Remote, Europe &middot; Full time</p></div></a>
+    <li class="role">
+      <a class="role-link" href="#r5"><h2>Solutions Engineer, EMEA</h2><p>Remote, Europe &middot; Full time</p></a>
       <button class="apply">Apply</button>
-    </div></li>
-    <li><div class="role">
-      <a class="role-link" href="#r6"><div><h2>Technical Writer</h2><p>Remote, Europe &middot; Contract</p></div></a>
+    </li>
+    <li class="role">
+      <a class="role-link" href="#r6"><h2>Technical Writer</h2><p>Remote, Europe &middot; Contract</p></a>
       <button class="apply">Apply</button>
-    </div></li>
+    </li>
   </ul>
 
   <p class="note">We review every application ourselves and reply within two weeks, including when the

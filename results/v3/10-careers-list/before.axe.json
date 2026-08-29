@@ -184,6 +184,31 @@
   "fingerprint": {
     "visibleText": "Open roles We are 62 people across nine countries, building the reporting layer that data teams hand to their customers. Everything below is open right now. All teams Engineering Design Go to market Any location Remote, Europe Lisbon Berlin ENGINEERING Senior Backend Engineer, Query Remote, Europe · Full time Apply Front-end Engineer, Embeds Lisbon or remote · Full time Apply Site Reliability Engineer Remote, Europe · Full time Apply DESIGN Product Designer, Dashboards Berlin or remote · Full time Apply GO TO MARKET Solutions Engineer, EMEA Remote, Europe · Full time Apply Technical Writer Remote, Europe · Contract Apply We review every application ourselves and reply within two weeks, including when the answer is no. If nothing here fits, write to careers at northwind dot example and tell us what you would rather be doing.",
     "wordCount": 135,
+    "affordances": {
+      "hrefs": [
+        "#r1",
+        "#r2",
+        "#r3",
+        "#r4",
+        "#r5",
+        "#r6"
+      ],
+      "media": [
+        "desk-setup.jpg",
+        "office-lisbon.jpg",
+        "team-offsite.jpg"
+      ],
+      "formFields": [
+        "loc"
+      ],
+      "controlLabels": [
+        "all teams",
+        "apply",
+        "design",
+        "engineering",
+        "go to market"
+      ]
+    },
     "counts": {
       "images": 3,
       "links": 6,

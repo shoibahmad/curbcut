@@ -1,13 +1,13 @@
 {
   "case_id": "06-product-detail",
   "config": "v3",
-  "wall_seconds": 77.5,
-  "verify_calls": 0,
+  "wall_seconds": 118.3,
+  "verify_calls": 1,
   "scan_calls": 0,
   "memory_writes": 0,
-  "summary": "You've hit your session limit \u00b7 resets 3pm (Asia/Kolkata)",
-  "cost_usd": 0.10852919999999999,
-  "turns": 10,
-  "error": "ResultError: Claude Code returned an error result: You've hit your session limit \u00b7 resets 3pm (Asia/Kolkata) (exit code: 1)",
-  "duration_ms": 62102
+  "summary": "All 17 violations resolved, all harm gates pass. Let me try to record the fixes for future reuse.\n\nNo permissions for that memory tool this session \u2014 not a blocker, the file fixes are already verified and complete.\n\n## Summary\n\nAll 17 violations across 6 rules are fixed; `verify_fix` confirms 0 remaining violations and all harm gates pass (content, affordances, no new issues, visual fidelity all preserved).\n\n**Changes made to `output.html`:**\n\n1. **`button-name`** \u2013 Wishlist icon button (`.wish`) had no accessible name. Added `aria-label=\"Add to wishlist\"`; the decorative inner `<svg>` stays `aria-hidden=\"true\"`.\n\n2. **`link-name`** \u2013 The breadcrumb home icon link had only an `aria-hidden` SVG inside. Added `aria-label=\"Home\"` to the `<a href=\"#home\">`.\n\n3. **`image-alt`** (5 images) \u2013 Added descriptive, non-redundant alt text for each gallery image based on what it actually shows:\n   - Front/back/detail/worn thumbnails and hero image each got a distinct description (e.g. `\"Aldergrove Field Jacket, fabric and pocket detail\"`, `\"Aldergrove Field Jacket worn, styled over a sweater\"`) instead of filenames or generic text.\n\n4. **`label` / `select-name`** \u2013 The Size and Quantity fields had visible `<span class=\"lbl\">` text that wasn't programmatically tied to their controls. Converted each span into a real `<label for=\"...\">` and added matching `id=\"size\"` / `id=\"qty\"` to the `<select>` and `<input>`. This also makes the labels clickable now, a small usability bonus.\n\n5. **`color-contrast`** (8 elements) \u2013 The breadcrumb links/separators, rating text, \"Field jackets\" crumb, strikethrough \"was\" price, and spec-table row labels all used low-contrast greys (`#a8a8a8` \u2192 2.37:1, `#b5b5b5` \u2192 2.05:1). Both were shifted to `#767676` (4.54:1 on white), keeping the same neutral grey hue and visual hierarchy \u2014 the page looks essentially identical (0.43% pixel diff, per verification).\n\n**Nothing was left unfixed.** No content or elements were removed; everything was repaired in place.",
+  "cost_usd": 0.3579296,
+  "turns": 16,
+  "error": null,
+  "duration_ms": 93439
 }

@@ -1,0 +1,46 @@
+{
+  "file": "D:\\Micro1 hackathon\\results\\v3\\08-usage-table\\output.html",
+  "axeVersion": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "ruleCount": 0,
+  "nodeCount": 0,
+  "weightedSeverity": 0,
+  "impactCounts": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [],
+  "passes": 21,
+  "incomplete": [],
+  "fingerprint": {
+    "visibleText": "Usage and billing Billing period 1 - 31 March 2026. Invoice issues on 1 April. Filter by workspace March 2026 February 2026 January 2026 Export CSV Workspace Plan Builder seats Queries Compute hours Amount Corva Analytics corva-prod Team 5 184,220 312.4 $1,284.00 Halden Data halden-eu Scale Over limit 18 942,880 1,905.2 $7,410.00 Fernbrook Retail fernbrook Team 4 96,140 188.0 $890.00 Ockley Health ockley-uk Scale Within limit 11 421,600 802.7 $3,120.00 Sanderling Labs sanderling Starter 1 12,400 26.9 $0.00 Total 39 1,657,240 3,235.2 $12,704.00 Compute hours are billed in six-second increments. Queries served from cache are not charged.",
+    "wordCount": 97,
+    "affordances": {
+      "hrefs": [],
+      "media": [],
+      "formFields": [
+        "period",
+        "q"
+      ],
+      "controlLabels": [
+        "export csv"
+      ]
+    },
+    "counts": {
+      "images": 0,
+      "links": 0,
+      "buttons": 4,
+      "inputs": 2,
+      "headings": 1,
+      "tables": 1
+    },
+    "textHash": "e2cfd2efa4f1"
+  }
+}

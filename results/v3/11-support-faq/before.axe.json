@@ -165,6 +165,19 @@
   "fingerprint": {
     "visibleText": "How can we help? Answers to the questions our support team sees most often. Getting started 12 articles Connections 18 articles Billing 9 articles Frequently asked Which warehouses can Northwind connect to? − Postgres, MySQL, Snowflake, BigQuery, Redshift and Databricks are supported directly. Anything that speaks the Postgres wire protocol will usually work, though we only test the six above. See the connector reference for version requirements. Do viewers count towards our seat limit? + How is query usage measured? + Can we self-host? + Still stuck? Support replies within one business day. Contact support",
     "wordCount": 95,
+    "affordances": {
+      "hrefs": [
+        "#connectors"
+      ],
+      "media": [],
+      "formFields": [
+        "q"
+      ],
+      "controlLabels": [
+        "connector reference",
+        "contact support"
+      ]
+    },
     "counts": {
       "images": 0,
       "links": 1,

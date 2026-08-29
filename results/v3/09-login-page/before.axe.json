@@ -219,6 +219,28 @@
   "fingerprint": {
     "visibleText": "Northwind Sign in Use the email address your workspace was created with. That password did not match. Two attempts remaining. Email Password Keep me signed in Forgot password? Sign in or continue with New here? Create an account We replaced four internal reporting tools with Northwind in a fortnight, and the support load went to almost nothing. Marta Ellis, Head of Data at Corva",
     "wordCount": 64,
+    "affordances": {
+      "hrefs": [
+        "#reset",
+        "#signup"
+      ],
+      "media": [
+        "google.svg",
+        "logo.svg",
+        "microsoft.svg",
+        "okta.svg"
+      ],
+      "formFields": [
+        "email",
+        "password",
+        "remember"
+      ],
+      "controlLabels": [
+        "create an account",
+        "forgot password?",
+        "sign in"
+      ]
+    },
     "counts": {
       "images": 4,
       "links": 2,

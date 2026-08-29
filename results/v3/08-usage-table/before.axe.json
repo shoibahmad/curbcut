@@ -205,6 +205,17 @@
   "fingerprint": {
     "visibleText": "Usage and billing Billing period 1 - 31 March 2026. Invoice issues on 1 April. Filter by workspace March 2026 February 2026 January 2026 Export CSV Workspace Plan Builder seats Queries Compute hours Amount Corva Analytics corva-prod Team 5 184,220 312.4 $1,284.00 Halden Data halden-eu Scale Over limit 18 942,880 1,905.2 $7,410.00 Fernbrook Retail fernbrook Team 4 96,140 188.0 $890.00 Ockley Health ockley-uk Scale Within limit 11 421,600 802.7 $3,120.00 Sanderling Labs sanderling Starter 1 12,400 26.9 $0.00 Total 39 1,657,240 3,235.2 $12,704.00 Compute hours are billed in six-second increments. Queries served from cache are not charged.",
     "wordCount": 97,
+    "affordances": {
+      "hrefs": [],
+      "media": [],
+      "formFields": [
+        "period",
+        "q"
+      ],
+      "controlLabels": [
+        "export csv"
+      ]
+    },
     "counts": {
       "images": 0,
       "links": 0,

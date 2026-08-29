@@ -1,13 +1,13 @@
 {
   "case_id": "08-usage-table",
   "config": "v3",
-  "wall_seconds": 24.8,
-  "verify_calls": 0,
+  "wall_seconds": 146.8,
+  "verify_calls": 1,
   "scan_calls": 0,
   "memory_writes": 0,
-  "summary": "You've hit your session limit \u00b7 resets 1:50am (Asia/Kolkata)",
-  "cost_usd": 0,
-  "turns": 1,
-  "error": "ResultError: Claude Code returned an error result: You've hit your session limit \u00b7 resets 1:50am (Asia/Kolkata) (exit code: 1)",
-  "duration_ms": 858
+  "summary": "All 18 violations resolved, all harm gates pass. Let me record the useful techniques and give the summary.\n\nRecording tool isn't granted permission \u2014 no matter, the fixes are already applied and verified. Here's the summary.\n\n## Summary\n\nAll 18 violations fixed; verification shows 0 violations remaining, 100% content preserved, all affordances preserved, no new violations, and only 0.16% pixel diff (from the darkened colors).\n\n**aria-allowed-attr / table semantics (3 elements)**\nThe three sortable column headers were markup as `<td aria-sort=\"none\">`, but `aria-sort` isn't a valid attribute on `<td>`. Converted the entire header row from `<td>` to `<th scope=\"col\">` (all six header cells, not just the three with `aria-sort`, so the row is structurally consistent). This is also the correct semantic fix per WCAG \u2014 table column headers belong in `<th>`. Updated the `thead td { ... }` CSS rule to `thead th { ... }` so the visual style is unchanged.\n\n**button-name (3 elements)**\nThe sort buttons contain only an `aria-hidden` SVG arrow, giving no accessible name. Added `aria-label=\"Sort by workspace\"`, `\"Sort by queries\"`, `\"Sort by amount\"` to each button (naming the action, not the icon), and added `focusable=\"false\"` to the inner SVGs to avoid double announcement in older browsers.\n\n**label (1 element)**\nThe search input's visible caption (\"Filter by workspace\") was a plain `<span>`, not programmatically associated. Converted it to `<label for=\"workspace-search\">` and added `id=\"workspace-search\"` to the input. No visual change \u2014 same text, same position.\n\n**select-name (1 element)**\nThe period `<select>` had no associated visible text (the \"Filter by workspace\" label belongs to a different control). Added `aria-label=\"Billing period\"` describing its purpose.\n\n**color-contrast (10 elements)**\nDarkened foreground colors only, keeping the original hue and background, so the design intent is preserved:\n- `.lede` `#a8a8a8` \u2192 `#6a6a6a` (on `#f6f8fa`)\n- `.sub` and `.note` `#b0b0b0` \u2192 `#6e6e6e` (on white)\n- `.tag` text `#8ab6e8` \u2192 `#2568b3` (on `#eef6ff`)\n- `.tag.over` text `#eda2a2` \u2192 `#b23b3b` (on `#fff2f2`)\n- `.export` button background `#2f7ed8` \u2192 `#1f66b8`, keeping white text (per guidance, darkening the colored background rather than switching text color)\n\nAll values were computed to clear 4.5:1 with a comfortable margin (~5:1+), not just barely pass.\n\nNothing was left unfixed \u2014 every listed violation had a genuine repair available without removing content or functionality.",
+  "cost_usd": 0.3065214,
+  "turns": 16,
+  "error": null,
+  "duration_ms": 139173
 }

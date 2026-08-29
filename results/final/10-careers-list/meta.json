@@ -1,13 +1,13 @@
 {
   "case_id": "10-careers-list",
   "config": "final",
-  "wall_seconds": 337.0,
+  "wall_seconds": 303.1,
   "verify_calls": 2,
   "scan_calls": 0,
-  "memory_writes": 0,
-  "summary": "All gates pass and the restructure introduced no regression. Now let's get a fix-reviewer's take on semantic quality.\n\nYou've hit your session limit \u00b7 resets 8:20pm (Asia/Kolkata)",
-  "cost_usd": 0.6090945,
-  "turns": 21,
-  "error": "ResultError: Claude Code returned an error result: You've hit your session limit \u00b7 resets 8:20pm (Asia/Kolkata) (exit code: 1)",
-  "duration_ms": 332175
+  "memory_writes": 4,
+  "summary": "All gates still pass. Now recording the techniques used.\n\n## Summary\n\nFixed all 24 flagged violations in `output.html` (careers listing page). Verification: 24\u21920 violations, all 5 harm gates pass (content, affordances, no new violations, visual fidelity 0.59% pixel diff, full progress).\n\n**Changes made:**\n\n1. **`image-alt` (3 images)** \u2014 added descriptive alt text to the three photo-grid images: `\"Our office in Lisbon\"`, `\"The team at a company offsite\"`, `\"A desk setup at one of our offices\"`. No captions existed to draw from, so I wrote plausible descriptions from filename + careers-page context.\n\n2. **`select-name` (1 element)** \u2014 added `aria-label=\"Filter roles by location\"` to the location `<select>`, since no visible label text existed anywhere near it to convert into a real `<label>`.\n\n3. **`color-contrast` (17 elements)** \u2014 traced all 17 failures back to just 5 shared CSS rules and fixed each once: `.lede`/`.role p`/`.note` grey `#a5a5a5` \u2192 `#717171` (4.87:1); `.dept` bold uppercase grey `#b5b5b5` \u2192 `#595959` (7.0:1); the `.apply` button background `#2f7ed8` \u2192 `#1f5fb0` (white text now ~6.3:1). Kept the same hue family throughout \u2014 greys stayed grey, blue stayed blue, only lightness changed.\n\n4. **`list` (3 lists)** \u2014 each `<ul class=\"roles\">` had `<a>` children instead of `<li>`. While restructuring, I also found and fixed an axe-invisible defect noted in the remediation guide: each link wrapped a `<button>` (invalid HTML, breaks keyboard/screen-reader operation of Apply). Restructured `<a class=\"role\">` (containing a div + button) into `<li class=\"role\">` containing an `<a class=\"role-link\">` (title/location text) and a sibling `<button class=\"apply\">`. Added `flex:1` to `.role-link` so the clickable link area still spans the row width, matching the original full-card click target.\n\n**Reviewed by fix-reviewer subagent** \u2014 verdict \"clean remediation, no corrections required to land.\" It suggested restoring the wider click target on role links, which I applied (`flex:1;min-width:0` on `.role-link`) and re-verified \u2014 gates still pass.\n\n**Not fixed (pre-existing, out of scope \u2014 flagged by reviewer, not part of the original 24 violations):**\n- All six \"Apply\" buttons share the identical accessible name \"Apply,\" making them indistinguishable to screen-reader/voice-control users browsing by control. Recommend `aria-label=\"Apply for <role title>\"` per button in a follow-up pass.\n- The filter chips (`.chip`/`.chip.on`) are toggle buttons with no `aria-pressed` state \u2014 visual-only selection indicator. Also a legitimate follow-up, not in the scanner's original findings.",
+  "cost_usd": 0.7419953999999999,
+  "turns": 7,
+  "error": null,
+  "duration_ms": 44312
 }

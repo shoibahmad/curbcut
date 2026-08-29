@@ -1,13 +1,13 @@
 {
   "case_id": "10-careers-list",
   "config": "v3",
-  "wall_seconds": 10.4,
-  "verify_calls": 0,
+  "wall_seconds": 126.4,
+  "verify_calls": 1,
   "scan_calls": 0,
   "memory_writes": 0,
-  "summary": "You've hit your session limit \u00b7 resets 1:50am (Asia/Kolkata)",
-  "cost_usd": 0,
-  "turns": 1,
-  "error": "ResultError: Claude Code returned an error result: You've hit your session limit \u00b7 resets 1:50am (Asia/Kolkata) (exit code: 1)",
-  "duration_ms": 723
+  "summary": "Now let's verify the result.\n\nAll 24 violations resolved, all harm gates pass, page unchanged visually (0.58% pixel diff) and all content/affordances preserved.\n\n## Summary for the page owner\n\n**Fixed (24/24 violations):**\n\n1. **`image-alt`** (3 images) \u2014 Added descriptive alt text to the three header photos (`office-lisbon.jpg`, `team-offsite.jpg`, `desk-setup.jpg`), e.g. `alt=\"Northwind's office in Lisbon\"`.\n\n2. **`select-name`** (1 select) \u2014 The location filter `<select>` had no visible label to attach, so I added `aria-label=\"Filter by location\"`.\n\n3. **`color-contrast`** (17 elements) \u2014 Darkened four low-contrast greys used across the page (`.lede`, `.dept`, `.role p`, `.note`: `#a5a5a5`/`#b5b5b5` \u2192 `#767676`, ~4.5:1) and darkened the \"Apply\" button background (`#2f7ed8` \u2192 `#1f63ad`, keeping the same blue hue, white text now ~6:1). Same hues, just deeper.\n\n4. **`list`** (3 `<ul>`s) \u2014 Each job row was an `<a>` sitting directly inside `<ul class=\"roles\">`, which isn't valid list markup. Wrapped each in `<li class=\"role\">`.\n\n**Beyond the scanner report:** while restructuring the list items I noticed each `<button class=\"apply\">` was nested *inside* the `<a>` job-title link \u2014 invalid HTML that also makes the Apply button unreliable for keyboard and screen-reader users (interactive-in-interactive). I split them into siblings inside the new `<li>` (link wraps only the title/subtitle, button is separate), moved the flex/border/padding styling from `.role` (previously on the `<a>`) onto the new `<li>`, and added a small `.role-link` class to keep the link's own layout/underline-removal. Visual layout is unchanged (0.58% pixel diff, all from the color darkening).\n\nNothing was left unfixed.",
+  "cost_usd": 0.24248240000000001,
+  "turns": 11,
+  "error": null,
+  "duration_ms": 122833
 }

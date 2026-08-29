@@ -1,344 +1,137 @@
 {
   "entries": [
     {
-      "rule": "aria-required-attr",
-      "technique": "For a role=\"switch\" div with no backing JS state, add aria-checked reflecting the state implied by the currently-rendered content (here: page shows monthly prices, so aria-checked=\"false\" for an \"Annual billing\" switch). Also add tabindex=\"0\" so the widget is keyboard operable, since role=switch alone doesn't make a div focusable.",
-      "worked": true,
-      "evidence": [
-        "03-pricing-table"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "aria-toggle-field-name",
-      "technique": "Switch sits between two visible option labels (\"Monthly\" / \"Annual (save 20%)\") that don't individually name the control. Rather than aria-labelledby-ing both (reads awkwardly), used aria-label naming the setting the switch turns on (e.g. \"Annual billing\"), matching ARIA APG convention: label the setting, let aria-checked communicate on/off.",
-      "worked": true,
-      "evidence": [
-        "03-pricing-table"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "button-name",
-      "technique": "Icon-only \"info\" buttons next to feature list items: aria-label=\"More information about &lt;the specific feature text this button sits beside&gt;\" for each one individually (not a generic \"info\" or \"more details\" repeated 5x) \u2014 disambiguates identical-looking buttons and is action-shaped.",
-      "worked": true,
-      "evidence": [
-        "03-pricing-table"
-      ],
-      "uses": 1
-    },
-    {
       "rule": "image-alt",
-      "technique": "Payment-method brand logos (Visa/Mastercard/Amex/Stripe) in a footer strip with no surrounding text: alt is just the brand name (\"Visa\", \"Mastercard\", \"American Express\", \"Stripe\"), not \"X logo\" or \"image of X\". Convention for brand-mark images.",
+      "technique": "For informative-but-uncaptioned photo-grid images with no surrounding caption text, wrote short descriptive alt from filename + page context (careers page office/team photos): \"Our office in Lisbon\", \"The team at a company offsite\", \"A desk setup at one of our offices\". Avoided \"image of\"/filename literals.",
       "worked": true,
       "evidence": [
-        "03-pricing-table"
+        "10-careers-list"
+      ],
+      "uses": 1
+    },
+    {
+      "rule": "select-name",
+      "technique": "No visible label text existed anywhere on page for the filter select, so added aria-label=\"Filter roles by location\" directly on the <select> rather than fabricating a visible <label> that would alter layout.",
+      "worked": true,
+      "evidence": [
+        "10-careers-list"
       ],
       "uses": 1
     },
     {
       "rule": "color-contrast",
-      "technique": "Muted grey body/caption text #a0a0a0 on white (2.62:1) -> #717171 (4.88:1), same hue, one property, fixes every element sharing the class. Colored CTA button background #2f7ed8 with white text (4.12:1) -> darken bg to #286ebe (5.17:1), keep white text and hue; left a sibling darker variant (#1a5fa8, already 6.47:1) untouched rather than overwriting it. Badge with white text on light gold bg #ffd166 (near 1:1) -> keep bg, change text to dark same-hue #5c3d00 (6.85:1) instead of darkening the brand-colored background.",
+      "technique": "17 failing elements traced back to just 5 shared CSS rules (.lede, .dept, .role p, .role .apply, .note) \u2014 fixed each rule once instead of per-element. Grey text #a5a5a5 -> #717171 (4.87:1) for normal-weight small/medium text; #b5b5b5 -> #595959 (7.0:1) for bold uppercase small text; button background #2f7ed8 -> #1f5fb0 (white text now ~6.3:1) keeping the same hue family so the design didn't change color identity, only lightness.",
       "worked": true,
       "evidence": [
-        "03-pricing-table"
+        "10-careers-list"
       ],
       "uses": 1
     },
     {
       "rule": "list",
-      "technique": "ul > div.feat children violating list content model: rename div to li (li.feat). Zero visual risk when the ul already has list-style:none; padding:0; margin:0 and the item's own layout comes from display:flex on the item class rather than list/li default styling.",
+      "technique": "ul>a defect was coupled with an axe-invisible defect: each <a class=\"role\"> also wrapped a <button class=\"apply\"> (invalid nested-interactive HTML). Fixed both at once: changed <a class=\"role\" href=..><div>h2/p</div><button>..</button></a> into <li class=\"role\"><a class=\"role-link\" href=..>h2/p</a><button class=\"apply\">..</button></li> \u2014 link and button become flex-item siblings inside the li. Added flex:1;min-width:0 to .role-link so the link's clickable area still spans the available width like the original full-card link did (button keeps margin-left:auto). Preserved layout with 0.59% pixel diff.",
       "worked": true,
       "evidence": [
-        "03-pricing-table"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "html-lang-valid",
-      "technique": "lang=\"english\" is not a valid BCP 47 subtag -> changed to lang=\"en\"",
-      "worked": true,
-      "evidence": [
-        "04-blog-article"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "image-alt",
-      "technique": "Informative inline chart/diagram images with an adjacent figcaption already stating the topic (e.g. \"P95 query latency before and after the migration\"): write alt text that states only the verifiable visual finding (e.g. direction of the trend), not analytical conclusions drawn from later prose that the image may not actually depict (a reviewer flagged an over-specific claim about \"long tail of small queries\" as unverifiable from a simple before/after chart \u2014 trimmed it back to the plain visual fact). Also avoid a \"Diagram of...\" lead-in, same as avoiding \"image of\" \u2014 start directly with what the image shows.",
-      "worked": true,
-      "evidence": [
-        "04-blog-article"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "color-contrast",
-      "technique": "Multiple unrelated grey text classes (.kicker #b0b0b0, .byline #aaaaaa, figcaption #adadad, .share #aaaaaa) all on white, all normal-weight small/medium text -> unified all to #717171 (4.88:1), same neutral hue, one property change per selector. Left a visually similar but already-compliant color (#5b6672 used by blockquote and .share a, ~5.85:1) untouched.",
-      "worked": true,
-      "evidence": [
-        "04-blog-article"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "link-in-text-block",
-      "technique": "Inline prose links styled color-only (link #4a4a4a vs body text #333333, ~1.4:1 separation) -> added a single scoped rule `p a{text-decoration:underline}` instead of touching the global `a{}` rule, so links outside prose (e.g. a button-styled .share div) keep their own treatment.",
-      "worked": true,
-      "evidence": [
-        "04-blog-article"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "frame-title",
-      "technique": "Placeholder iframe (src=\"about:blank\") with no other markup/context clue about its real content -> inferred a plausible, specific title from the immediately preceding paragraph's topic (title=\"Rollback drill timeline\") rather than a generic \"Embedded content\". Reviewer flagged this as a reasonable but unverifiable guess that should be revisited once real content is wired in \u2014 noted in summary rather than reverted, since a specific guess grounded in adjacent text is still better than no title.",
-      "worked": true,
-      "evidence": [
-        "04-blog-article"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "aria-hidden-focus",
-      "technique": "A div with aria-hidden=\"true\" wrapping real, non-duplicated focusable links (share-to-social row) -> removed aria-hidden entirely rather than adding tabindex=\"-1\" to the children, since the content wasn't duplicated elsewhere and hiding it via tabindex would have removed keyboard access for all users, not just screen-reader users.",
-      "worked": true,
-      "evidence": [
-        "04-blog-article"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "aria-required-attr",
-      "technique": "Custom role=\"checkbox\" divs styled with a companion \".box on\" span for checked state: read the visual state off the CSS class (box.on -> aria-checked=\"true\", plain box -> aria-checked=\"false\") and add tabindex=\"0\" since the div has no native focusability. Directly mirrors the role=\"switch\" pattern from earlier pages but for checkboxes.",
-      "worked": true,
-      "evidence": [
-        "05-dashboard-widgets"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "aria-progressbar-name",
-      "technique": "role=\"progressbar\" with a visible caption stating the two raw numbers (e.g. \"$482,190 of the $710,000 quarterly target\"): compute the percentage from the caption text and cross-check it against the bar's own CSS fill width (here both landed on 68%) before setting aria-valuenow. Add aria-valuemin=\"0\"/aria-valuemax=\"100\" and an aria-label naming what's being measured, even though only the \"name\" rule was flagged \u2014 completes the full progressbar contract in one pass.",
-      "worked": true,
-      "evidence": [
-        "05-dashboard-widgets"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "button-name",
-      "technique": "Icon-only header buttons whose SVGs are bare geometric primitives (plain circle, plain rounded rect) with zero internal detail and no surrounding text, title, or data attribute to ground a label: any aria-label is a plausible-but-unverifiable guess at real function. A plus-sign icon is safe to label confidently (\"Create report\" \u2014 plus is a near-universal add/create convention, and \"report\" is grounded in the page being a reporting dashboard). For the ambiguous shapes, picked the least-committal defensible label (e.g. \"Reports\" over \"Notifications\" once a reviewer pointed out the shape doesn't read as a bell) but this does not fully resolve the underlying problem \u2014 flag these explicitly to the developer for design confirmation rather than presenting the guess as settled. Also worked: icon-only button next to a panel h2 -> aria-label=\"More options for <h2 text>\", well-grounded via adjacency, same pattern as the earlier \"info button next to feature text\" case.",
-      "worked": true,
-      "evidence": [
-        "05-dashboard-widgets"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "image-alt",
-      "technique": "Chart image with no figcaption and no visible underlying numeric data for the chart itself, sitting in a panel with a heading (\"Revenue by segment\") and adjacent filter-checkbox labels naming the chart's dimensions (Enterprise/Mid-market/Self-serve): alt states the subject and its known dimensions grounded in the heading+filters, without inventing a trend/finding that isn't actually visible in the markup (\"Revenue by segment (Enterprise, Mid-market, Self-serve) for the selected period\"). Safer than fabricating a data finding when none is available in the source.",
-      "worked": true,
-      "evidence": [
-        "05-dashboard-widgets"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "color-contrast",
-      "technique": "Semantic delta-indicator text (green \"+X% vs prior period\" / red \"-X% vs prior period\") where the light tint fails contrast: darken within the same hue family rather than genericizing to grey, to preserve the positive/negative convention. Light green #7bc47f (2.09:1) -> #2e7d32 (5.13:1, Material \"green 800\"). Light salmon #f09a9a (on .d.down) -> #b23b3b (5.86:1, brick red, same warm-red family, still clearly distinct from the green). Same muted-grey-to-#717171 swap as prior pages applied again for .k labels and .muted caption text.",
-      "worked": true,
-      "evidence": [
-        "05-dashboard-widgets"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "label",
-      "technique": "Quantity number input had a sibling <span class=\"lbl\">Quantity</span> already visually styled as a label. Converted span to <label class=\"lbl\" for=\"qty-input\">, added matching id=\"qty-input\" on the input. Zero visual change since .lbl styling carries over to <label>.",
-      "worked": true,
-      "evidence": [
-        "06-product-detail"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "select-name",
-      "technique": "Same pattern as label fix: sibling <span class=\"lbl\">Size</span> -> <label class=\"lbl\" for=\"size-select\">, matching id=\"size-select\" added to the <select>. Reuses existing visible label text instead of adding aria-label.",
-      "worked": true,
-      "evidence": [
-        "06-product-detail"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "button-name",
-      "technique": "Icon-only wishlist button (heart-outline SVG, aria-hidden already on the svg) in a product buy-bar next to an \"Add to bag\" button: aria-label=\"Add to wishlist\" on the <button>. Action-shaped, grounded by the universal heart=save/wishlist convention and disambiguated from its sibling button.",
-      "worked": true,
-      "evidence": [
-        "06-product-detail"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "link-name",
-      "technique": "Breadcrumb first crumb is an icon-only link to #home containing only an aria-hidden house-shaped SVG (no text): aria-label=\"Home\" on the <a>. Destination-shaped, grounded by house icon convention + href=\"#home\".",
-      "worked": true,
-      "evidence": [
-        "06-product-detail"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "image-alt",
-      "technique": "Product gallery: 4 small nav thumbnails + 1 large .hero image, all filenames only (front/back/detail/worn/hero), no captions, page title/h1 gives product name \"Aldergrove Field Jacket\". Wrote alt as \"<Product Name>, <view>\" grounded in the filename's own view keyword (front view / back view / fabric and hardware detail for \"detail\" / worn by a model for \"worn\"). For the hero image, which has no independent cue about which view it displays, reused the same alt as the first (\"front\") thumbnail as the most defensible inference rather than inventing a distinguishing detail \u2014 flagged this as an assumption in the summary rather than presenting it as verified, since the hero may be JS-swapped alongside thumbnail selection and the alt would need to stay in sync.",
-      "worked": true,
-      "evidence": [
-        "06-product-detail"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "color-contrast",
-      "technique": "Product page with several unrelated selectors sharing the same light grey #a8a8a8 (2.37:1) and one #b5b5b5 (2.05:1), all normal-weight small text on white: .crumbs/.crumbs a (breadcrumb), .rating (\"4.6 out of 5 \u00b7 214 reviews\"), .srow dt (spec-table row labels), and .was (strikethrough original price) all unified to #717171 (4.88:1), same neutral grey hue, one property change per selector. Deliberately left decorative aria-hidden SVG icon stroke colors (#a8a8a8 on the home breadcrumb icon, #1f2124 on the wishlist heart icon) untouched since axe did not flag them (they're graphics, not text) and touching them would be scope creep beyond the reported violations.",
-      "worked": true,
-      "evidence": [
-        "06-product-detail"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "button-name",
-      "technique": "Icon-only chevron nav buttons (left/right arrow SVGs, aria-hidden on svg) in a carousel/list header with an adjacent h2 naming the content (\"Chapters\"): aria-label=\"Previous chapter\" / \"Next chapter\" grounded by chevron direction + adjacent heading. Same pattern as prior \"info button next to labeled content\" cases.",
-      "worked": true,
-      "evidence": [
-        "07-webinar-replay"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "image-alt",
-      "technique": "Speaker/team headshot photo sitting directly above an h3 with the person's full name (and a p with title/company) in the same card: alt=\"\" (decorative), NOT alt=\"<name>\". Tried alt=\"<name>\" first reasoning it identifies \"who's pictured\" like a functional-image destination description, but fix-reviewer correctly flagged this as duplicate announcement (image name + heading name back-to-back) since the name is already programmatically available as visible text right below \u2014 this is the \"icon next to a text label that already says the same thing\" decorative case, not the \"functional image with no other name source\" case. Reserve alt=\"<name>\" for portraits with no adjacent visible name.",
-      "worked": true,
-      "evidence": [
-        "07-webinar-replay"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "image-alt",
-      "technique": "alt=\"<speaker name>\" on a headshot that sits directly above an h3 rendering the identical name \u2014 passed the harm-gate verifier (which only checks content/affordance preservation, not redundancy) but a fix-reviewer subagent flagged it as wrong: causes duplicate screen-reader announcement of the same name twice in a row. Verifier passing is not sufficient evidence the alt text is semantically correct.",
-      "worked": false,
-      "evidence": [
-        "07-webinar-replay"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "color-contrast",
-      "technique": "Five separate muted-grey selectors on one page (.kick #b3b3b3, .meta #adadad, .under p #adadad, .sp p #adadad, .slide span #b3b3b3), all normal-weight small/medium text on white -> unified all to #717171 (4.88:1), same neutral hue, one property change per selector, accounting for all 9 flagged elements (1+1+1+3+3 instances across the 5 classes).",
-      "worked": true,
-      "evidence": [
-        "07-webinar-replay"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "frame-title",
-      "technique": "Another placeholder iframe (src=\"about:blank\") with no real content, this time following a paragraph naming a specific real-world venue context (\"The panel reconvenes in person at the Amsterdam meetup. The venue is below.\") -> title=\"Amsterdam meetup venue map\", inferred from the immediately preceding sentence. Same pattern as the earlier \"Rollback drill timeline\" case; reviewer accepted it this time without flagging it as unverifiable, likely because the adjacent sentence explicitly says \"the venue is below\" (stronger grounding than a generic topic mention).",
-      "worked": true,
-      "evidence": [
-        "07-webinar-replay"
+        "10-careers-list"
       ],
       "uses": 1
     },
     {
       "rule": "aria-allowed-attr",
-      "technique": "Sortable table header cells were plain <td aria-sort=\"none\"> \u2014 aria-sort is only valid on elements with role columnheader/rowheader, which <td> lacks. Converted all 6 cells in the thead row (not just the 3 sortable ones) from <td> to <th scope=\"col\">, keeping aria-sort=\"none\" only on the 3 that had it. Updated the CSS selector `thead td{...}` to `thead th{...}` to preserve styling. Left tbody/tfoot <td> cells untouched. This is the correct fix for \"table headers marked up as td\" generally, not just a workaround for the aria-sort error.",
+      "technique": "A plain &lt;div&gt; carrying aria-expanded (disclosure toggle) fails aria-allowed-attr because generic/no-role elements don't support that state. Fix: add role=\"button\" tabindex=\"0\" to the div \u2014 aria-expanded is an explicitly supported state for role=button, so this alone resolves the rule. Do not remove aria-expanded.",
       "worked": true,
       "evidence": [
-        "08-usage-table"
+        "11-support-faq"
+      ],
+      "uses": 1
+    },
+    {
+      "rule": "aria-valid-attr-value",
+      "technique": "aria-controls=\"a1\" pointed at an id that didn't exist anywhere on the page (real panel id was \"ans-1\"). Fix: correct the aria-controls value to the actual matching id rather than adding a matching id elsewhere \u2014 cheaper and matches existing naming convention (ans-1..ans-4).",
+      "worked": true,
+      "evidence": [
+        "11-support-faq"
       ],
       "uses": 1
     },
     {
       "rule": "button-name",
-      "technique": "Icon-only sort buttons (chevron SVG, aria-hidden already on svg) sitting directly after each sortable table header's text: aria-label=\"Sort by <column name>\" (Workspace/Queries/Amount) \u2014 grounded by the header text the button is physically inside/next to, action-shaped, disambiguated per column. Same \"adjacent labeled text\" pattern as prior pages' info-button and chevron-nav fixes.",
+      "technique": "Icon-only button (magnifying-glass SVG, already aria-hidden) had no accessible name. Fix: aria-label=\"Search\" on the &lt;button&gt;, plus focusable=\"false\" on the inner &lt;svg&gt; as a belt-and-suspenders (aria-hidden alone already keeps it out of the AT tree, but focusable=\"false\" stops old IE/legacy SVG focus quirks). Verified non-redundant with adjacent input's placeholder text.",
       "worked": true,
       "evidence": [
-        "08-usage-table"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "label",
-      "technique": "Filter-by-workspace text input had a sibling <span style=\"...\">Filter by workspace</span> already visually styled as a label. Converted to <label for=\"workspace-search\" style=\"...\">, added matching id=\"workspace-search\" to the input. Zero visual change, reuses existing visible text instead of adding aria-label. Same pattern as prior quantity/size field fixes.",
-      "worked": true,
-      "evidence": [
-        "08-usage-table"
-      ],
-      "uses": 1
-    },
-    {
-      "rule": "select-name",
-      "technique": "Billing-period <select> sat between an unrelated labeled search input and an \"Export CSV\" button with no adjacent visible label text of its own to connect. Fell back to aria-label=\"Billing period\" directly on the select, grounded by the page's own <p class=\"lede\">\"Billing period 1 - 31 March 2026...\"</p> copy rather than inventing wording. Legitimate use of the aria-label fallback per guidance (no visible text to wire up via <label for>).",
-      "worked": true,
-      "evidence": [
-        "08-usage-table"
+        "11-support-faq"
       ],
       "uses": 1
     },
     {
       "rule": "color-contrast",
-      "technique": "On a page with body/page background #f6f8fa (not pure white), muted lede text #a8a8a8 (2.23:1) -> #595959 (~6.58:1 on f6f8fa) rather than the usual #717171 anchor, deliberately going one step darker than the on-white anchor to keep margin since the slightly darker background eats into the ratio (#717171 measured only ~4.58:1 on f6f8fa, too close to the 4.5 cliff). Elsewhere on true-white backgrounds, standard #b0b0b0 -> #717171 swap reused for .sub (5 workspace-subtitle spans) and .note caption text (~4.88:1). Colored CTA button background #2f7ed8 with white text (4.12:1) -> darkened bg to #286ebe (~5.16:1), same hue, white text kept. Two status-pill badges kept their light tinted backgrounds and darkened only the text within the same hue: blue \"Within limit\" tag #8ab6e8/#eef6ff -> text #1a5fa8 (~5.92:1); red \"Over limit\" tag #eda2a2/#fff2f2 -> text #b23b3b (~5.37:1), consistent with prior pages' brick-red convention for negative/warning semantics.",
+      "technique": "Extended the earlier-page anchors to a page with a near-white tinted background (#f4f7fa, not pure white). #a9a9a9 on #f4f7fa computes to only ~4.54:1 with #717171 (too close to the line to trust rounding) so used #595959 (7.0:1 anchor) instead for that one rule; #717171 (4.87:1) was safe on true #ffffff backgrounds (.cat span, .foot p). For a light link blue #9dc0e6 failing on white, darkened within the same hue (~211\u00b0) to #1f5fb0 (~6.3:1), reusing a shade already used elsewhere on the page for brand-blue consistency instead of inventing a new blue.",
       "worked": true,
       "evidence": [
-        "08-usage-table"
+        "11-support-faq"
       ],
       "uses": 1
     },
     {
-      "rule": "button-name",
-      "technique": "Icon-only SSO provider buttons (&lt;button&gt;&lt;img src=\"google.svg\"&gt;&lt;/button&gt;, one per Google/Microsoft/Okta): instead of adding aria-label to the button, put the action-shaped alt text directly on the &lt;img&gt; (\"Sign in with Google\" etc.) since the img is the button's sole content and its alt becomes the button's accessible name \u2014 resolves image-alt and button-name in one attribute per button. For a password-visibility-toggle icon button (eye SVG, aria-hidden already on svg): aria-label=\"Show password\" on the button. Also worth noting: the button had no type attribute inside a &lt;form&gt;, defaulting to type=\"submit\" \u2014 added type=\"button\" as an adjacent functional fix flagged by fix-reviewer, not an axe rule but a real bug on the same line.",
+      "rule": "aria-allowed-attr",
+      "technique": "After adding role=\"button\" to a disclosure div, a plain-text +/\u2212 glyph inside it (e.g. &lt;i class=\"chev\"&gt;+&lt;/i&gt;) gets pulled into the button's accessible name via the accname algorithm, so screen readers announce \"plus\"/\"minus\" redundantly alongside aria-expanded. Not an axe violation but a real regression risk from the role-button fix. Fix: aria-hidden=\"true\" on the glyph element (legitimate use \u2014 same pattern as hiding a decorative icon svg inside a labelled control, not hiding a failing element from the scanner).",
       "worked": true,
       "evidence": [
-        "09-login-page"
+        "11-support-faq"
+      ],
+      "uses": 1
+    },
+    {
+      "rule": "aria-required-attr",
+      "technique": "Custom role=\"radio\" divs with no aria-checked: added aria-checked=\"true\" on the pre-selected option and aria-checked=\"false\" on the others, wrapped the three in a new role=\"radiogroup\" aria-label=\"Delivery method\" div (axe didn't require the wrapper but the radio role needs a radiogroup parent for full contract), and applied roving tabindex (0 on the checked radio, -1 on the rest) so keyboard users get a single tab stop into the group rather than three. No script existed on the page for arrow-key handling/click toggling, so that part remains a known gap flagged in the summary rather than invented with a new <script> block.",
+      "worked": true,
+      "evidence": [
+        "12-checkout-summary"
       ],
       "uses": 1
     },
     {
       "rule": "image-alt",
-      "technique": "Brand logo mark sitting directly next to visible brand-name text in the same element (&lt;p class=\"brand\"&gt;&lt;img src=\"logo.svg\"&gt; Northwind&lt;/p&gt;, image is not a link): alt=\"\" (decorative) since the adjacent text already names the brand \u2014 same \"icon next to text label that already says the same thing\" pattern as headshot-next-to-h3-name case. Reviewer confirmed writing alt=\"Northwind logo\" would have caused duplicate announcement. Separately, SSO provider icons inside buttons: alt goes directly on the &lt;img&gt; as the action (\"Sign in with Google\"/\"Microsoft\"/\"Okta\") since it's the button's only content \u2014 see button-name entry.",
+      "technique": "Order-summary product thumbnails where an adjacent <h3> already names the product and an adjacent <p> gives color/size: used alt matching just the product name (e.g. alt=\"Aldergrove Field Jacket\"), not repeating the color/size already in the <p>. Reviewer confirmed this is a defensible, common checkout pattern despite the name duplicating the heading.",
       "worked": true,
       "evidence": [
-        "09-login-page"
+        "12-checkout-summary"
       ],
       "uses": 1
     },
     {
       "rule": "label",
-      "technique": "Email and password inputs each had a sibling &lt;span class=\"lbl\"&gt;Email/Password&lt;/span&gt; already visually styled as a label. Converted each span to &lt;label class=\"lbl\" for=\"email-input\"/\"password-input\"&gt;, added matching id to each input. Zero visual change, same pattern as prior qty-input/workspace-search fixes.",
+      "technique": "Every input had a visible sibling <span class=\"lbl\">Text</span> immediately before it \u2014 converted each span to <label class=\"lbl\" for=\"id\">Text</label> and added a matching id (derived from the input's name attribute: email, phone, first, last, addr1, city, zip) to the input/select. Zero visual change since .lbl styling is class-based, not tag-based. Also proactively added aria-label=\"Promo code\" to a placeholder-only promo input that axe's 7-item list didn't actually include but had the identical real defect (no visible label text existed to connect, so aria-label was correct per the fallback rule rather than fabricating a visible label).",
       "worked": true,
       "evidence": [
-        "09-login-page"
+        "12-checkout-summary"
+      ],
+      "uses": 1
+    },
+    {
+      "rule": "select-name",
+      "technique": "Same as label rule: visible <span class=\"lbl\">Country</span> sibling existed, converted to <label class=\"lbl\" for=\"country\"> and added id=\"country\" to the <select>.",
+      "worked": true,
+      "evidence": [
+        "12-checkout-summary"
       ],
       "uses": 1
     },
     {
       "rule": "autocomplete-valid",
-      "technique": "input type=\"email\" had autocomplete=\"user-name\" (not a valid WHATWG token). Since the field literally is the account email address, changed to autocomplete=\"email\" (the valid token for that field type), not \"username\".",
+      "technique": "autocomplete=\"phone-number\" is not a WHATWG token; replaced with the valid token \"tel\" on the phone input. Single attribute value change.",
       "worked": true,
       "evidence": [
-        "09-login-page"
+        "12-checkout-summary"
       ],
       "uses": 1
     },
     {
       "rule": "color-contrast",
-      "technique": "Sign-in page with several unrelated failing selectors: .lede and .foot both #a6a6a6 on white (2.43:1) -> unified to #717171 (4.88:1), same neutral hue, matches the standard anchor from prior pages. .or divider text #b8b8b8 on white -> also #717171 (only the text color property touched, not the ::before/::after divider-line background). .alert error text #eb9a9a on light-pink #fdf1f1 bg (1.97:1) -> #b23b3b (~5.3:1), kept warm-red hue for the error semantic, consistent with prior pages' brick-red convention. \"Forgot password?\" link #9fbfe4 on white (1.9:1) -> #1a5fa8 (~6.5:1), kept blue hue. .go submit button background #2f7ed8 with white text (4.12:1) -> darkened bg to #286ebe (~5.2:1), text stayed white. .who testimonial attribution #8fa6c0 on a tinted panel bg #eef4fb (not pure white) -> darkened further than the on-white anchor to #4a6483 (~5.5:1) to compensate for the lighter-than-white background eating into the ratio, same hue family kept. fix-reviewer approved all six as hue-preserving and correctly grounded.",
+      "technique": "12 failing elements (bold 14px, normal 13px, and normal 12px text) traced to 4 shared CSS rules: .ship span (also governs the bold <b> shipping-option name via color inheritance from its wrapping span), .item p, .muted, .fine. Two different starting colors (#adadaa and #b8b8b5) both landed on the same #717171 anchor (~4.87:1 on the white .panel background) since none of the text qualifies as \"large text\" (max is 14px bold, threshold for large-bold is 18.66px) so the 4.5:1 bar applied uniformly. Confirms the #717171-on-true-white anchor from earlier pages generalizes to a third, differently-styled page.",
       "worked": true,
       "evidence": [
-        "09-login-page"
+        "12-checkout-summary"
       ],
       "uses": 1
     }

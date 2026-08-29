@@ -1,49 +1,39 @@
 {
   "aggregate": {
     "config": "final",
-    "cases": 9,
+    "cases": 12,
     "usable_fix_rate": 1.0,
     "raw_resolution_rate": 1.0,
-    "corpus_nodes_before": 157,
+    "corpus_nodes_before": 219,
     "corpus_nodes_after": 0,
     "corpus_resolution_rate": 1.0,
-    "corpus_weighted_before": 1202,
+    "corpus_weighted_before": 1666,
     "corpus_weighted_after": 0,
     "corpus_weighted_resolution_rate": 1.0,
-    "safe_cases": 9,
+    "safe_cases": 12,
     "unsafe_cases": [],
     "cases_with_new_violations": [],
-    "mean_pixel_drift": 0.6,
+    "mean_pixel_drift": 0.529,
     "errors": [],
-    "wall_seconds": 2308.7,
-    "total_cost_usd": 4.9665,
-    "mean_cost_usd": 0.5518,
+    "wall_seconds": 869.9,
+    "total_cost_usd": 6.8202,
+    "mean_cost_usd": 0.5683,
     "label": "+ reviewer subagent",
-    "incomplete": true,
-    "missing_cases": [
-      "10-careers-list",
-      "11-support-faq",
-      "12-checkout-summary"
-    ],
+    "incomplete": false,
+    "missing_cases": [],
     "memory": {
-      "entries": 38,
-      "working": 37,
-      "dead_ends": 1,
+      "entries": 15,
+      "working": 15,
+      "dead_ends": 0,
       "rules_covered": [
         "aria-allowed-attr",
-        "aria-hidden-focus",
-        "aria-progressbar-name",
         "aria-required-attr",
-        "aria-toggle-field-name",
+        "aria-valid-attr-value",
         "autocomplete-valid",
         "button-name",
         "color-contrast",
-        "frame-title",
-        "html-lang-valid",
         "image-alt",
         "label",
-        "link-in-text-block",
-        "link-name",
         "list",
         "select-name"
       ]
@@ -535,6 +525,168 @@
       "safe": true,
       "usable_fix_rate": 1.0,
       "error": null
+    },
+    {
+      "case_id": "10-careers-list",
+      "nodes_before": 24,
+      "nodes_after": 0,
+      "weighted_before": 160,
+      "weighted_after": 0,
+      "resolved_nodes": 24,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.595,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (135 of 135)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.59% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "24 of 24 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "11-support-faq",
+      "nodes_before": 12,
+      "nodes_after": 0,
+      "weighted_before": 96,
+      "weighted_after": 0,
+      "resolved_nodes": 12,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 4,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 4
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.133,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (95 of 95)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.13% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "12 of 12 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "12-checkout-summary",
+      "nodes_before": 26,
+      "nodes_after": 0,
+      "weighted_before": 208,
+      "weighted_after": 0,
+      "resolved_nodes": 26,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.215,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (95 of 95)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.21% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "26 of 26 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
     }
   ],
   "meta": [
@@ -654,6 +806,45 @@
       "turns": 18,
       "error": null,
       "duration_ms": 258355
+    },
+    {
+      "case_id": "10-careers-list",
+      "config": "final",
+      "wall_seconds": 303.1,
+      "verify_calls": 2,
+      "scan_calls": 0,
+      "memory_writes": 4,
+      "summary": "All gates still pass. Now recording the techniques used.\n\n## Summary\n\nFixed all 24 flagged violations in `output.html` (careers listing page). Verification: 24\u21920 violations, all 5 harm gates pass (content, affordances, no new violations, visual fidelity 0.59% pixel diff, full progress).\n\n**Changes made:**\n\n1. **`image-alt` (3 images)** \u2014 added descriptive alt text to the three photo-grid images: `\"Our office in Lisbon\"`, `\"The team at a company offsite\"`, `\"A desk setup at one of our offices\"`. No captions existed to draw from, so I wrote plausible descriptions from filename + careers-page context.\n\n2. **`select-name` (1 element)** \u2014 added `aria-label=\"Filter roles by location\"` to the location `<select>`, since no visible label text existed anywhere near it to convert into a real `<label>`.\n\n3. **`color-contrast` (17 elements)** \u2014 traced all 17 failures back to just 5 shared CSS rules and fixed each once: `.lede`/`.role p`/`.note` grey `#a5a5a5` \u2192 `#717171` (4.87:1); `.dept` bold uppercase grey `#b5b5b5` \u2192 `#595959` (7.0:1); the `.apply` button background `#2f7ed8` \u2192 `#1f5fb0` (white text now ~6.3:1). Kept the same hue family throughout \u2014 greys stayed grey, blue stayed blue, only lightness changed.\n\n4. **`list` (3 lists)** \u2014 each `<ul class=\"roles\">` had `<a>` children instead of `<li>`. While restructuring, I also found and fixed an axe-invisible defect noted in the remediation guide: each link wrapped a `<button>` (invalid HTML, breaks keyboard/screen-reader operation of Apply). Restructured `<a class=\"role\">` (containing a div + button) into `<li class=\"role\">` containing an `<a class=\"role-link\">` (title/location text) and a sibling `<button class=\"apply\">`. Added `flex:1` to `.role-link` so the clickable link area still spans the row width, matching the original full-card click target.\n\n**Reviewed by fix-reviewer subagent** \u2014 verdict \"clean remediation, no corrections required to land.\" It suggested restoring the wider click target on role links, which I applied (`flex:1;min-width:0` on `.role-link`) and re-verified \u2014 gates still pass.\n\n**Not fixed (pre-existing, out of scope \u2014 flagged by reviewer, not part of the original 24 violations):**\n- All six \"Apply\" buttons share the identical accessible name \"Apply,\" making them indistinguishable to screen-reader/voice-control users browsing by control. Recommend `aria-label=\"Apply for <role title>\"` per button in a follow-up pass.\n- The filter chips (`.chip`/`.chip.on`) are toggle buttons with no `aria-pressed` state \u2014 visual-only selection indicator. Also a legitimate follow-up, not in the scanner's original findings.",
+      "cost_usd": 0.7419953999999999,
+      "turns": 7,
+      "error": null,
+      "duration_ms": 44312
+    },
+    {
+      "case_id": "11-support-faq",
+      "config": "final",
+      "wall_seconds": 245.3,
+      "verify_calls": 2,
+      "scan_calls": 0,
+      "memory_writes": 5,
+      "summary": "All gates pass after the reviewer's fix. Now recording the techniques used.\n\n## Summary for the page owner\n\nAll 12 reported violations are resolved (verified twice, harm gates clean both times \u2014 content, affordances, visuals all preserved).\n\n**Accordion triggers (`aria-allowed-attr`, `aria-valid-attr-value` \u2014 4 elements each region):**\nThe four FAQ question `<div class=\"q\">` elements carried `aria-expanded` and `aria-controls` but had no ARIA role, so `aria-expanded` wasn't a legal attribute on them, and `aria-controls` pointed at ids (`a1`\u2013`a4`) that didn't exist anywhere (the real panels are `id=\"ans-1\"`\u2013`ans-4\"`). Fixed by adding `role=\"button\" tabindex=\"0\"` and correcting `aria-controls` to the real ids.\n\nThis exposed a bigger problem I fixed proactively: **there was no JavaScript anywhere on the page**, so the accordion was inert for every user, not just assistive-tech users \u2014 clicking or pressing Enter on a question did nothing. I added a small script (end of body) that toggles `aria-expanded`, shows/hides the matching panel, and swaps the `+`/`\u2212` glyph, wired to both `click` and `keydown` (Enter/Space). This was flagged by my own review pass as the sensible interpretation rather than scope creep, since leaving `role=\"button\"` in place without working behavior would have been worse than the original markup.\n\nThe reviewer also caught something axe doesn't check: the `+`/`\u2212` glyph (`<i class=\"chev\">`) was plain visible text inside the button, so screen readers were announcing \"minus\"/\"plus\" redundantly on top of the `aria-expanded` state. Added `aria-hidden=\"true\"` to each glyph \u2014 same pattern as hiding a decorative icon inside a labeled control.\n\n**Search button (`button-name`):** the magnifying-glass SVG was already `aria-hidden`, but the button itself had no name. Added `aria-label=\"Search\"` (kept short since the input's own placeholder already says \"Search the help centre\") and `focusable=\"false\"` on the SVG as a minor belt-and-suspenders.\n\n**Contrast (`color-contrast`, 6 elements):** four shared CSS rules were the actual source:\n- `.hero p` grey `#a9a9a9` \u2192 `#595959` (its background is a tinted `#f4f7fa`, not pure white, so I used the darker anchor to stay safely clear of the 4.5:1 line rather than cutting it close)\n- `.cat span` \"N articles\" grey `#adadad` \u2192 `#717171` (~4.9:1 on white)\n- `.foot p` grey `#a9a9a9` \u2192 `#717171` (~4.9:1 on white)\n- `.a a` link blue `#9dc0e6` \u2192 `#1f5fb0` (~6.3:1), darkened within the same hue and matched to a blue already used elsewhere on the page for consistency\n\nNothing was deleted or hidden to dodge a rule \u2014 every fix supplies a missing contract (name, role, valid reference, working behavior, or sufficient contrast) rather than removing content. Nothing was left unfixed.",
+      "cost_usd": 0.5451659,
+      "turns": 12,
+      "error": null,
+      "duration_ms": 47698
+    },
+    {
+      "case_id": "12-checkout-summary",
+      "config": "final",
+      "wall_seconds": 308.3,
+      "verify_calls": 2,
+      "scan_calls": 1,
+      "memory_writes": 6,
+      "summary": "All gates still pass after the roving-tabindex fix. Now recording the fixes used.\n\n## Summary for the checkout page owner\n\nAll 26 reported violations are resolved (verified: 0 violations, all harm gates pass, 100% of visible content preserved, 0.21% pixel diff, 0% height change).\n\n**What changed:**\n\n- **Shipping method radios** (`aria-required-attr`): added `aria-checked` (true/false) to the three `role=\"radio\"` divs, wrapped them in `role=\"radiogroup\" aria-label=\"Delivery method\"`, and set a roving tabindex \u2014 `tabindex=\"0\"` on the selected option, `-1\"` on the others \u2014 so keyboard users get one tab stop into the group instead of three. **Caveat:** the page has no `<script>` anywhere (not even for the qty +/\u2212 buttons), so there's no arrow-key/click handler to move the roving tabindex or toggle `aria-checked` between options. The markup now declares the correct contract, but someone needs to wire up the actual keyboard/click behavior in JS \u2014 that's a functional gap outside what a markup fix can close.\n- **Product thumbnails** (`image-alt`): added `alt=\"Aldergrove Field Jacket\"` and `alt=\"Brackley Wool Scarf\"`.\n- **Form labels** (`label`, `select-name`): converted the visible `<span class=\"lbl\">` sitting next to each field into a real `<label for=\"...\">`, with matching `id`s on email, phone, first, last, addr1, city, zip, and the country select. Zero visual change \u2014 `.lbl` styling is class-based. Also added `aria-label=\"Promo code\"` to the promo input, which is placeholder-only and has the same real defect even though axe's count didn't include it.\n- **`autocomplete=\"phone-number\"` \u2192 `\"tel\"`** (`autocomplete-valid`): the only valid WHATWG token for a phone field.\n- **Color contrast**: darkened four shared CSS rules (`.ship span`, `.item p`, `.muted`, `.fine`) from `#adadaa`/`#b8b8b5` to `#717171` (~4.87:1 on white), fixing all 12 flagged elements including the bold shipping-option names, which inherit color from the same wrapping span rule.\n\n**Reviewed by fix-reviewer**, who caught that I'd initially given all three radios `tabindex=\"0\"` instead of a roving pattern \u2014 fixed and re-verified (see caveat above). Everything else \u2014 label wiring, alt text, autocomplete token, contrast math \u2014 checked out as correct and minimal.\n\n**Not fixed:** the underlying keyboard interaction for the radio group (arrow-key navigation, click-to-select updating `aria-checked`) \u2014 needs actual JS, which doesn't exist in this file for any control, so adding it would have been outside a markup-only remediation.",
+      "cost_usd": 0.5665614999999999,
+      "turns": 25,
+      "error": null,
+      "duration_ms": 304604
     }
   ]
 }

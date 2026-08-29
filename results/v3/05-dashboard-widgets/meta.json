@@ -1,13 +1,13 @@
 {
   "case_id": "05-dashboard-widgets",
   "config": "v3",
-  "wall_seconds": 148.4,
-  "verify_calls": 0,
+  "wall_seconds": 213.5,
+  "verify_calls": 1,
   "scan_calls": 0,
   "memory_writes": 0,
-  "summary": "Now I'll apply the fixes. Let me start with the ARIA/name fixes, then the color-contrast CSS.\n\nYou've hit your session limit \u00b7 resets 3pm (Asia/Kolkata)",
-  "cost_usd": 0.18953099999999998,
-  "turns": 5,
-  "error": "ResultError: Claude Code returned an error result: You've hit your session limit \u00b7 resets 3pm (Asia/Kolkata) (exit code: 1)",
-  "duration_ms": 140687
+  "summary": "All 18 violations resolved, all harm gates pass, page content and layout preserved.\n\n## Summary\n\nAll 18 reported violations are fixed; `verify_fix` confirms 0 remaining violations and all harm gates pass (content, affordances, visual appearance, and no new regressions).\n\n**Changes made to `output.html`:**\n\n1. **`aria-required-attr`** (3 segment filter checkboxes) \u2014 Added `aria-checked=\"true\"`/`\"false\"` matching each control's visual `.box.on` state (Enterprise: true, Mid-market: true, Self-serve: false). Also added `tabindex=\"0\"` since these are custom `role=\"checkbox\"` widgets that were previously unfocusable \u2014 a real keyboard-access gap the scanner didn't separately flag but is part of the same defect.\n\n2. **`button-name`** (4 icon-only buttons) \u2014 Added `aria-label` describing the action rather than the icon: \"Help\" (circle), \"Settings\" (rounded rect), \"Add widget\" (plus), and \"Chart options\" (the hamburger-style icon in the segment panel header). The inner `<svg>`s already had `aria-hidden=\"true\"`, so no double-announcement.\n\n3. **`image-alt`** (revenue chart) \u2014 Added alt text describing the chart's subject and current state: \"Monthly revenue trend by customer segment over the last 30 days, filtered to Enterprise and Mid-market.\" No underlying data values were available in the surrounding markup to cite specifics.\n\n4. **`aria-progressbar-name`** (quarterly target bar) \u2014 Linked the bar to the existing \"Quarterly target\" heading via `aria-labelledby` (gave the `<h2>` an id), and added `aria-valuenow`/`aria-valuemin`/`aria-valuemax`/`aria-valuetext` using the figures already stated in the page copy ($482,190 of $710,000), so the progress is now programmatically exposed, not just visually.\n\n5. **`color-contrast`** (9 elements) \u2014 Darkened three text colors while preserving their original hues (verified against WCAG AA math, not just approximation):\n   - `.stat .k` / `.muted`: `#adadad` \u2192 `#767676` (4.54:1)\n   - `.stat .d` (positive deltas): `#7bc47f` \u2192 `#2f6a33` (~6.5:1)\n   - `.stat .d.down` (negative delta): `#f09a9a` \u2192 `#b21a1a` (~6.9:1)\n\n**Nothing was removed or left unresolved.** One judgment call worth flagging for review: the icon button labels (\"Help\", \"Settings\", \"Add widget\", \"Chart options\") are inferred from shape and position since the page carries no tooltips or `title` hints \u2014 please confirm these match the intended actions.",
+  "cost_usd": 0.4989216000000001,
+  "turns": 15,
+  "error": null,
+  "duration_ms": 194246
 }
