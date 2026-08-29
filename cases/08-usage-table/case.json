@@ -1,0 +1,16 @@
+{
+  "id": "08-usage-table",
+  "title": "Usage and billing table",
+  "persona": "Engineer maintaining the account admin area",
+  "difficulty": "hard",
+  "why_realistic": "Admin tables are built by whoever needed them that sprint. The header row is styled to look like headers rather than marked up as headers, which no scanner will tell you about.",
+  "seeded_issues": [
+    "Column headers use aria-sort on <td> cells, an attribute that role does not allow",
+    "Three icon-only sort buttons have no accessible name",
+    "Filter input has a visible label that is not associated with it",
+    "Period select has no accessible name",
+    "Row subtitles, footnote and lede fall under 4.5:1 contrast",
+    "Over-limit and within-limit tags are distinguished by colour alone",
+    "Column headers are <td> rather than <th scope=col>: a real defect axe does not flag, included to test whether the agent fixes what it sees rather than only what it is told"
+  ]
+}

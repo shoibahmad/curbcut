@@ -1,0 +1,15 @@
+{
+  "id": "04-blog-article",
+  "title": "Long-form engineering blog post",
+  "persona": "Developer advocate publishing through a static site generator",
+  "difficulty": "medium",
+  "why_realistic": "Editorial templates get styled for typography and never audited. Links styled without underlines is a deliberate design choice that silently fails WCAG 1.4.1.",
+  "seeded_issues": [
+    "lang attribute is 'english' rather than a valid language subtag",
+    "Two figure images have no alt text",
+    "Inline links are distinguished from body text by colour alone, with under 3:1 separation",
+    "Embedded iframe has no title",
+    "Kicker, byline and figcaptions fall under 4.5:1 contrast",
+    "Share bar is marked aria-hidden while still containing focusable links"
+  ]
+}

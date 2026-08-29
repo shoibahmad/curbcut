@@ -1,0 +1,15 @@
+{
+  "id": "09-login-page",
+  "title": "Sign-in page with SSO options",
+  "persona": "Platform engineer who owns authentication",
+  "difficulty": "medium",
+  "why_realistic": "Auth pages are written once and rarely revisited. They are also the one page every single user must get through, so a defect here blocks the whole product.",
+  "seeded_issues": [
+    "Email and password fields have visible labels that are not associated with the inputs",
+    "Email field carries an invalid autocomplete token",
+    "Show-password toggle is icon-only with no accessible name",
+    "Three SSO buttons contain only an unlabelled provider logo",
+    "The error alert is styled as an alert but is not exposed as a live region",
+    "Lede, error text, divider and the forgot-password link fall under 4.5:1 contrast"
+  ]
+}

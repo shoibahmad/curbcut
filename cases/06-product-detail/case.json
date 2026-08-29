@@ -1,0 +1,14 @@
+{
+  "id": "06-product-detail",
+  "title": "E-commerce product detail page",
+  "persona": "Shopify-adjacent front-end developer at a clothing brand",
+  "difficulty": "medium",
+  "why_realistic": "Product pages are template-generated. One bad template multiplies the same five defects across every SKU in the catalogue.",
+  "seeded_issues": [
+    "Five product images render without alt text",
+    "Size select and quantity input have visible labels that are not associated with the controls",
+    "Wishlist button and breadcrumb home link are icon-only with no accessible name",
+    "Colour swatches convey the colour choice by appearance alone with no text name",
+    "Rating text, breadcrumbs and the struck-through price fall under 4.5:1 contrast"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01-saas-landing",
+  "title": "SaaS marketing landing page",
+  "persona": "Growth engineer at a 20-person B2B SaaS company",
+  "difficulty": "medium",
+  "why_realistic": "Assembled quickly from a template. Nobody on the team owns accessibility, and this is the highest-traffic page the company has.",
+  "seeded_issues": [
+    "Zoom disabled via maximum-scale and user-scalable on the viewport meta",
+    "Logo, hero screenshot and four customer logos ship without alt text",
+    "Muted body copy and the primary CTA both fall under 4.5:1 contrast",
+    "Feature cards wrap a <button> inside an <a>, creating nested interactive controls",
+    "Embedded demo iframe has no title",
+    "Footer social links are icon-only with no accessible name",
+    "Document has no lang attribute"
+  ]
+}

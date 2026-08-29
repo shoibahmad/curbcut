@@ -1,0 +1,15 @@
+{
+  "id": "11-support-faq",
+  "title": "Help centre with FAQ accordion",
+  "persona": "Support engineer maintaining the self-serve help centre",
+  "difficulty": "hard",
+  "why_realistic": "The accordion is the single most commonly mis-built widget on the web. Adding aria-expanded to a div is the classic half-fix that satisfies a code reviewer and helps nobody.",
+  "seeded_issues": [
+    "Accordion headers are divs carrying aria-expanded, an attribute not allowed on a generic element",
+    "aria-controls on each header points at ids that do not exist on the page",
+    "Accordion headers are not focusable and cannot be operated from a keyboard",
+    "Search submit button is icon-only with no accessible name",
+    "Search input has no label, only a placeholder",
+    "Hero copy, category counts and answer links fall under 4.5:1 contrast"
+  ]
+}

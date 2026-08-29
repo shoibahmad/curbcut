@@ -1,0 +1,809 @@
+{
+  "aggregate": {
+    "config": "b0",
+    "cases": 12,
+    "usable_fix_rate": 0.9119,
+    "raw_resolution_rate": 0.9119,
+    "corpus_nodes_before": 219,
+    "corpus_nodes_after": 19,
+    "corpus_resolution_rate": 0.9132,
+    "corpus_weighted_before": 1666,
+    "corpus_weighted_after": 114,
+    "corpus_weighted_resolution_rate": 0.9316,
+    "safe_cases": 12,
+    "unsafe_cases": [],
+    "cases_with_new_violations": [],
+    "mean_pixel_drift": 0.516,
+    "errors": [],
+    "wall_seconds": 313.5,
+    "total_cost_usd": 2.5449,
+    "mean_cost_usd": 0.2121,
+    "label": "b0 [no scanner, basic instructions]",
+    "incomplete": false,
+    "missing_cases": []
+  },
+  "cases": [
+    {
+      "case_id": "01-saas-landing",
+      "nodes_before": 23,
+      "nodes_after": 0,
+      "weighted_before": 166,
+      "weighted_after": 0,
+      "resolved_nodes": 23,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0381,
+      "structural_deltas": {
+        "images": 0,
+        "links": 1,
+        "buttons": -3,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": -2
+      },
+      "lost_affordances": {},
+      "pixel_drift": 2.088,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "103.8% of visible words retained (109 of 105)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "2.09% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "23 of 23 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "02-signup-form",
+      "nodes_before": 12,
+      "nodes_after": 0,
+      "weighted_before": 100,
+      "weighted_after": 0,
+      "resolved_nodes": 12,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.1154,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.131,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "111.5% of visible words retained (87 of 78)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.13% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "12 of 12 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "03-pricing-table",
+      "nodes_before": 23,
+      "nodes_after": 2,
+      "weighted_before": 178,
+      "weighted_after": 12,
+      "resolved_nodes": 21,
+      "resolution_rate": 0.913,
+      "weighted_resolution_rate": 0.9326,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 1,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 1
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.291,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (94 of 94)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.29% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "21 of 23 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 0.913,
+      "error": null
+    },
+    {
+      "case_id": "04-blog-article",
+      "nodes_before": 13,
+      "nodes_after": 0,
+      "weighted_before": 86,
+      "weighted_after": 0,
+      "resolved_nodes": 13,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.307,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (374 of 374)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.31% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "13 of 13 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "05-dashboard-widgets",
+      "nodes_before": 18,
+      "nodes_after": 9,
+      "weighted_before": 140,
+      "weighted_after": 54,
+      "resolved_nodes": 9,
+      "resolution_rate": 0.5,
+      "weighted_resolution_rate": 0.6143,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 1.659,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (53 of 53)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "1.66% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "9 of 18 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 0.5,
+      "error": null
+    },
+    {
+      "case_id": "06-product-detail",
+      "nodes_before": 17,
+      "nodes_after": 8,
+      "weighted_before": 134,
+      "weighted_after": 48,
+      "resolved_nodes": 9,
+      "resolution_rate": 0.5294,
+      "weighted_resolution_rate": 0.6418,
+      "new_rule_ids": [],
+      "word_retention": 1.0851,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 4,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 4
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.354,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "108.5% of visible words retained (51 of 47)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.35% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "9 of 17 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 0.5294,
+      "error": null
+    },
+    {
+      "case_id": "07-webinar-replay",
+      "nodes_before": 15,
+      "nodes_after": 0,
+      "weighted_before": 110,
+      "weighted_after": 0,
+      "resolved_nodes": 15,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.104,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (133 of 133)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.10% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "15 of 15 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "08-usage-table",
+      "nodes_before": 18,
+      "nodes_after": 0,
+      "weighted_before": 140,
+      "weighted_after": 0,
+      "resolved_nodes": 18,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0722,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.169,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "107.2% of visible words retained (104 of 97)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.17% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "18 of 18 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "09-login-page",
+      "nodes_before": 18,
+      "nodes_after": 0,
+      "weighted_before": 148,
+      "weighted_after": 0,
+      "resolved_nodes": 18,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.147,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (64 of 64)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.15% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "18 of 18 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "10-careers-list",
+      "nodes_before": 24,
+      "nodes_after": 0,
+      "weighted_before": 160,
+      "weighted_after": 0,
+      "resolved_nodes": 24,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0222,
+      "structural_deltas": {
+        "images": 0,
+        "links": 6,
+        "buttons": -6,
+        "inputs": 0,
+        "headings": 3,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.65,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "102.2% of visible words retained (138 of 135)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.65% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "24 of 24 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "11-support-faq",
+      "nodes_before": 12,
+      "nodes_after": 0,
+      "weighted_before": 96,
+      "weighted_after": 0,
+      "resolved_nodes": 12,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0421,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 4,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 4
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.137,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "104.2% of visible words retained (99 of 95)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.14% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "12 of 12 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "12-checkout-summary",
+      "nodes_before": 26,
+      "nodes_after": 0,
+      "weighted_before": 208,
+      "weighted_after": 0,
+      "resolved_nodes": 26,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0211,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 3,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.153,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "102.1% of visible words retained (97 of 95)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.15% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "26 of 26 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    }
+  ],
+  "meta": [
+    {
+      "case_id": "01-saas-landing",
+      "config": "b0",
+      "wall_seconds": 260.5,
+      "returned_document": true,
+      "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Northwind Analytics - Ship dashboards in minutes</title>\n<style>\n  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24}\n  .skip-link{position:absolute;top:-40px;left:8px;background:#1b1f24;color:#fff;padding:10px 16px;\n       border-radius:6px;z-index:1000;text-decoration:none}\n  .skip-link:focus{top:8px}\n  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}\n  header{border-bottom:1px solid #e6e8eb;padding:16px 0}\n  nav{display:flex;align-items:center;gap:28px}\n  nav a{color:#3c4650;text-decoration:none;font-size:15px}\n  .logo{display:flex;align-items:center;gap:9px;margin-right:auto;font-weight:700}\n  .hero{padding:72px 0 56px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}\n  h1{font-size:44px;line-height:1.12;margin:0 0 16px;letter-spacing:-0.02em}\n  .sub{font-size:18px;color:#666666;margin:0 0 28px;line-height:1.55}\n  .cta{display:inline-block;background:#2670b8;color:#ffffff;padding:13px 26px;border-radius:7px;\n       text-decoration:none;font-weight:600;font-size:16px;border:0;font-family:inherit}\n  .cta.ghost{background:#fff;color:#2670b8;border:1px solid #4f8dc4;margin-left:10px}\n  .shot{width:100%;border-radius:12px;border:1px solid #e6e8eb;background:#eef2f6}\n  .logos{padding:40px 0;border-top:1px solid #f0f2f4}\n  .logos p{font-size:13px;colo",
+      "cost_usd": 0.27678899999999995,
+      "turns": 1,
+      "error": null,
+      "duration_ms": 252618
+    },
+    {
+      "case_id": "02-signup-form",
+      "config": "b0",
+      "wall_seconds": 131.0,
+      "returned_document": true,
+      "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Create your account - Northwind</title>\n<style>\n  *{box-sizing:border-box} body{margin:0;background:#f6f8fa;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24}\n  .shell{max-width:520px;margin:56px auto;background:#fff;border:1px solid #e6e8eb;border-radius:14px;padding:36px}\n  h1{font-size:26px;margin:0 0 6px}\n  .lede{color:#666666;font-size:15px;margin:0 0 28px}\n  .row{margin-bottom:18px}\n  .lbl{display:block;font-size:13px;font-weight:600;color:#3c4650;margin-bottom:6px}\n  input[type=text],input[type=email],input[type=password],select{\n    width:100%;padding:11px 12px;border:1px solid #d6dade;border-radius:8px;font-size:15px;font-family:inherit}\n  .hint{font-size:13px;color:#666666;margin:6px 0 0}\n  .err{font-size:13px;color:#c0392b;margin:6px 0 0}\n  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}\n  fieldset{border:0;padding:0;margin:0 0 18px}\n  .opt{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px;font-size:14px}\n  .submit{width:100%;padding:12px;background:#2668b2;color:#fff;border:0;border-radius:8px;\n          font-size:15px;font-weight:600;font-family:inherit}\n  .fine{font-size:13px;color:#666666;margin:18px 0 0;text-align:center}\n  .req{color:#c0392b}\n  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;\n    clip:rect(0,0,0,0);white-space:now",
+      "cost_usd": 0.15296200000000001,
+      "turns": 1,
+      "error": null,
+      "duration_ms": 124349
+    },
+    {
+      "case_id": "03-pricing-table",
+      "config": "b0",
+      "wall_seconds": 226.3,
+      "returned_document": true,
+      "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Pricing - Northwind Analytics</title>\n<style>\n  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}\n  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px}\n  h1{font-size:36px;margin:0 0 10px;text-align:center}\n  .lede{text-align:center;color:#6b7280;font-size:16px;margin:0 0 34px}\n  .toggle{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:40px;font-size:14px}\n  .switch{width:44px;height:24px;border-radius:12px;background:#2f7ed8;position:relative;cursor:pointer;\n          border:0;padding:0;margin:0;appearance:none;-webkit-appearance:none;font:inherit}\n  .switch i{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff}\n  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}\n  .plan{border:1px solid #e6e8eb;border-radius:13px;padding:26px;position:relative}\n  .plan.pop{border-color:#2f7ed8;box-shadow:0 6px 24px rgba(47,126,216,.10)}\n  .badge{position:absolute;top:-11px;left:26px;background:#ffd166;color:#7a4a00;font-size:12px;\n         font-weight:700;padding:3px 10px;border-radius:20px}\n  .plan h2{font-size:19px;margin:0 0 4px}\n  .plan .desc{color:#6b7280;font-size:14px;margin:0 0 18px;line-height:1.5;min-height:42px}\n  .price{font-size:38px;font-weight:700;margin:0 0 2px}\n  .price",
+      "cost_usd": 0.24807200000000001,
+      "turns": 1,
+      "error": null,
+      "duration_ms": 221188
+    },
+    {
+      "case_id": "04-blog-article",
+      "config": "b0",
+      "wall_seconds": 135.9,
+      "returned_document": true,
+      "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>What we learned migrating 400 dashboards - Northwind Blog</title>\n<style>\n  *{box-sizing:border-box}\n  body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#333333;background:#fff;line-height:1.7}\n  .wrap{max-width:720px;margin:0 auto;padding:48px 24px 80px}\n  .kicker{font-family:-apple-system,Segoe UI,sans-serif;font-size:12px;letter-spacing:.1em;\n          text-transform:uppercase;color:#707070;margin:0 0 12px}\n  h1{font-size:38px;line-height:1.2;margin:0 0 14px;letter-spacing:-0.01em}\n  .byline{font-family:-apple-system,Segoe UI,sans-serif;font-size:14px;color:#707070;margin:0 0 32px}\n  p{font-size:18px;margin:0 0 22px}\n  a{color:#4a4a4a;text-decoration:underline}\n  figure{margin:32px 0}\n  figure img{width:100%;border-radius:8px;background:#eef2f6;display:block}\n  figcaption{font-family:-apple-system,Segoe UI,sans-serif;font-size:13px;color:#707070;margin-top:9px}\n  h2{font-size:25px;margin:38px 0 14px;letter-spacing:-0.01em}\n  blockquote{margin:28px 0;padding:4px 0 4px 20px;border-left:3px solid #e6e8eb;\n             font-style:italic;color:#5b6672}\n  .embed{margin:32px 0}\n  .share{font-family:-apple-system,Segoe UI,sans-serif;display:flex;gap:12px;align-items:center;\n         margin-top:44px;padding-top:22px;border-top:1px solid #e6e8eb;font-size:14px;color:#707070}\n  .share a{display:inline-block;padding:6px 12px;b",
+      "cost_usd": 0.15426399999999998,
+      "turns": 1,
+      "error": null,
+      "duration_ms": 132058
+    },
+    {
+      "case_id": "05-dashboard-widgets",
+      "config": "b0",
+      "wall_seconds": 79.7,
+      "returned_document": true,
+      "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Revenue overview - Northwind</title>\n<style>\n  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#f6f8fa}\n  .top{background:#fff;border-bottom:1px solid #e6e8eb;padding:14px 24px;display:flex;align-items:center;gap:16px}\n  .top h1{font-size:17px;margin:0;margin-right:auto}\n  .iconbtn{border:0;background:#f0f2f4;width:30px;height:30px;border-radius:7px;cursor:pointer;\n           display:inline-flex;align-items:center;justify-content:center}\n  .wrap{padding:24px;max-width:1120px;margin:0 auto}\n  .tabs{display:flex;gap:4px;margin-bottom:20px;background:#eceff2;padding:4px;border-radius:9px;width:fit-content}\n  .tab{padding:7px 16px;border-radius:6px;font-size:14px;cursor:pointer;color:#5b6672}\n  .tab.on{background:#fff;color:#1b1f24;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.07)}\n  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}\n  .stat{background:#fff;border:1px solid #e6e8eb;border-radius:11px;padding:18px}\n  .stat .k{font-size:12px;color:#adadad;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}\n  .stat .v{font-size:27px;font-weight:700;margin:0}\n  .stat .d{font-size:13px;margin:6px 0 0;color:#7bc47f}\n  .stat .d.down{color:#f09a9a}\n  .panel{background:#fff;border:1px solid #e6e8eb;border-radius:11px;padding:20px;",
+      "cost_usd": 0.106611,
+      "turns": 1,
+      "error": null,
+      "duration_ms": 76069
+    },
+    {
+      "case_id": "06-product-detail",
+      "config": "b0",
+      "wall_seconds": 114.2,
+      "returned_document": true,
+      "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Aldergrove Field Jacket - Ternwood Supply</title>\n<style>\n  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2124;background:#fff}\n  .wrap{max-width:1040px;margin:0 auto;padding:28px 24px 72px}\n  .crumbs{font-size:13px;color:#a8a8a8;margin-bottom:24px;display:flex;gap:8px;align-items:center}\n  .crumbs a{color:#a8a8a8;text-decoration:none}\n  .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:48px}\n  .gallery{display:grid;grid-template-columns:64px 1fr;gap:12px}\n  .thumbs{display:flex;flex-direction:column;gap:10px}\n  .thumbs img{width:64px;height:78px;border:1px solid #e6e6e6;border-radius:6px;background:#f2f2f0;object-fit:cover}\n  .hero{width:100%;height:520px;border-radius:10px;background:#f2f2f0;border:1px solid #e6e6e6}\n  h1{font-size:29px;margin:0 0 8px;letter-spacing:-0.01em}\n  .rating{font-size:13px;color:#a8a8a8;margin:0 0 18px}\n  .price{font-size:24px;font-weight:700;margin:0 0 4px}\n  .was{font-size:15px;color:#b5b5b5;text-decoration:line-through;margin:0 0 20px}\n  .was del{text-decoration:inherit}\n  .swatches{display:flex;gap:10px;margin:0 0 22px}\n  .sw{width:30px;height:30px;border-radius:50%;border:1px solid #ddd;cursor:pointer;padding:0;appearance:none;-webkit-appearance:none}\n  .row{margin-bottom:16px}\n  .lbl{display:block;font-size:13px;font-weight:600;margin-bo",
+      "cost_usd": 0.13834700000000003,
+      "turns": 1,
+      "error": null,
+      "duration_ms": 110991
+    },
+    {
+      "case_id": "07-webinar-replay",
+      "config": "b0",
+      "wall_seconds": 123.8,
+      "returned_document": true,
+      "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Replay: Warehouse cost control - Northwind</title>\n<style>\n  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}\n  .wrap{max-width:900px;margin:0 auto;padding:40px 24px 72px}\n  .kick{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#666;margin:0 0 10px}\n  h1{font-size:32px;margin:0 0 10px;letter-spacing:-0.01em}\n  .meta{color:#666;font-size:14px;margin:0 0 26px}\n  video{width:100%;height:420px;background:#12161b;border-radius:10px;display:block}\n  .under{display:flex;gap:12px;align-items:center;margin:14px 0 34px}\n  .under p{margin:0;font-size:14px;color:#666;margin-right:auto}\n  .pill{border:1px solid #e6e8eb;background:#fff;border-radius:20px;padding:7px 14px;font-size:13px;\n        font-family:inherit;cursor:pointer;color:#3c4650}\n  h2{font-size:20px;margin:34px 0 12px}\n  p.body{font-size:16px;line-height:1.65;margin:0 0 18px;color:#2b3138}\n  .speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0 34px}\n  .sp{border:1px solid #e6e8eb;border-radius:11px;padding:18px;text-align:center}\n  .sp img{width:66px;height:66px;border-radius:50%;background:#eef2f6;margin-bottom:10px}\n  .sp h3{font-size:15px;margin:0 0 3px}\n  .sp p{font-size:13px;color:#666;margin:0}\n  .carousel{border:1px solid #e6e8eb;border-radius:11px;padding",
+      "cost_usd": 0.142866,
+      "turns": 1,
+      "error": null,
+      "duration_ms": 119988
+    },
+    {
+      "case_id": "08-usage-table",
+      "config": "b0",
+      "wall_seconds": 164.1,
+      "returned_document": true,
+      "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Usage and billing - Northwind</title>\n<style>\n  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#f6f8fa}\n  .wrap{max-width:1060px;margin:0 auto;padding:32px 24px 72px}\n  h1{font-size:24px;margin:0 0 6px}\n  .lede{color:#666;font-size:14px;margin:0 0 24px}\n  .card{background:#fff;border:1px solid #e6e8eb;border-radius:12px;padding:20px}\n  .bar{display:flex;gap:12px;align-items:center;margin-bottom:18px}\n  .search{flex:1;max-width:280px;padding:9px 12px;border:1px solid #d6dade;border-radius:8px;\n          font-size:14px;font-family:inherit}\n  select{padding:9px 12px;border:1px solid #d6dade;border-radius:8px;font-size:14px;font-family:inherit}\n  .export{margin-left:auto;padding:9px 16px;background:#2b71c4;color:#fff;border:0;border-radius:8px;\n          font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}\n  table{width:100%;border-collapse:collapse;font-size:14px}\n  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #f0f2f4}\n  thead th{font-weight:700;color:#3c4650;border-bottom:2px solid #e6e8eb;background:#fbfcfd}\n  .num{text-align:right;font-variant-numeric:tabular-nums}\n  .sort{border:0;background:transparent;padding:0 0 0 5px;cursor:pointer;vertical-align:middle}\n  .sub{color:#666;font-size:12px;display:block;margin-top:2px}\n  .tag{fo",
+      "cost_usd": 0.197579,
+      "turns": 1,
+      "error": null,
+      "duration_ms": 160632
+    },
+    {
+      "case_id": "09-login-page",
+      "config": "b0",
+      "wall_seconds": 194.6,
+      "returned_document": true,
+      "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Sign in - Northwind</title>\n<style>\n  *{box-sizing:border-box} body{margin:0;background:#fff;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;\n        display:flex;min-height:100vh}\n  .left{flex:1;display:flex;align-items:center;justify-content:center;padding:40px}\n  .right{width:44%;background:#eef4fb;display:flex;align-items:center;justify-content:center;padding:40px}\n  .box{width:100%;max-width:360px}\n  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;margin-bottom:30px}\n  h1{font-size:24px;margin:0 0 6px}\n  .lede{color:#707070;font-size:14px;margin:0 0 26px}\n  .row{margin-bottom:15px;position:relative}\n  .lbl{display:block;font-size:13px;font-weight:600;color:#3c4650;margin-bottom:6px}\n  input[type=email],input[type=password]{width:100%;padding:11px 12px;border:1px solid #d6dade;\n        border-radius:8px;font-size:15px;font-family:inherit}\n  .peek{position:absolute;right:9px;top:31px;border:0;background:transparent;padding:5px;cursor:pointer}\n  .alert{background:#fdf1f1;border:1px solid #f7dcdc;border-radius:8px;padding:10px 12px;\n         font-size:13px;color:#b3261e;margin-bottom:16px}\n  .between{display:flex;align-items:center;justify-content:space-between;margin:14px 0 20px;font-size:13px}\n  .between label{display:flex;gap:7px;align-items:center;color:#3c4650}\n  .between a{col",
+      "cost_usd": 0.21602300000000002,
+      "turns": 1,
+      "error": null,
+      "duration_ms": 192390
+    },
+    {
+      "case_id": "10-careers-list",
+      "config": "b0",
+      "wall_seconds": 286.8,
+      "returned_document": true,
+      "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Open roles - Northwind Analytics</title>\n<style>\n  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}\n  .wrap{max-width:940px;margin:0 auto;padding:44px 24px 80px}\n  h1{font-size:34px;margin:0 0 10px;letter-spacing:-0.01em}\n  .lede{font-size:17px;color:#5c6570;margin:0 0 28px;line-height:1.6;max-width:640px}\n  .photos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:36px}\n  .photos img{width:100%;height:180px;object-fit:cover;border-radius:10px;background:#eef2f6}\n  .filters{display:flex;gap:10px;align-items:center;margin-bottom:24px;flex-wrap:wrap}\n  .chip{border:1px solid #e0e4e8;background:#fff;border-radius:20px;padding:7px 15px;font-size:13px;\n        font-family:inherit;cursor:pointer;color:#3c4650}\n  .chip.on{background:#1b1f24;color:#fff;border-color:#1b1f24}\n  select{padding:8px 12px;border:1px solid #d6dade;border-radius:8px;font-size:13px;font-family:inherit;margin-left:auto}\n  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}\n  .dept{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5c6570;\n        margin:30px 0 10px}\n  .roles{list-style:none;padding:0;margin:0}\n  .role{display:flex;align-items:center;gap:16px;pa",
+      "cost_usd": 0.329314,
+      "turns": 1,
+      "error": null,
+      "duration_ms": 269142
+    },
+    {
+      "case_id": "11-support-faq",
+      "config": "b0",
+      "wall_seconds": 192.6,
+      "returned_document": true,
+      "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Help centre - Northwind Support</title>\n<style>\n  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}\n  .hero{background:#f4f7fa;border-bottom:1px solid #e6e8eb;padding:44px 24px}\n  .hero .in{max-width:760px;margin:0 auto;text-align:center}\n  h1{font-size:30px;margin:0 0 8px}\n  .hero p{color:#5b6570;font-size:15px;margin:0 0 22px}\n  .searchbar{display:flex;gap:8px;max-width:460px;margin:0 auto}\n  .searchbar input{flex:1;padding:11px 14px;border:1px solid #d6dade;border-radius:9px;\n        font-size:15px;font-family:inherit}\n  .searchbar button{padding:11px 14px;background:#2f7ed8;border:0;border-radius:9px;cursor:pointer;\n        display:inline-flex;align-items:center}\n  .wrap{max-width:760px;margin:0 auto;padding:36px 24px 80px}\n  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:38px}\n  .cat{border:1px solid #e6e8eb;border-radius:10px;padding:16px;text-align:center;font-size:14px}\n  .cat span{display:block;font-size:12px;color:#5b6570;margin-top:4px}\n  h2{font-size:20px;margin:0 0 14px}\n  .acc{border:1px solid #e6e8eb;border-radius:11px;overflow:hidden}\n  .q{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;\n     border-bottom:1px solid #f0f2f4;font-size:15px;font-weight:600}\n  button.q{width:100%;background:",
+      "cost_usd": 0.24327100000000002,
+      "turns": 1,
+      "error": null,
+      "duration_ms": 181159
+    },
+    {
+      "case_id": "12-checkout-summary",
+      "config": "b0",
+      "wall_seconds": 292.3,
+      "returned_document": true,
+      "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Checkout - Ternwood Supply</title>\n<style>\n  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2124;background:#fafaf9}\n  .wrap{max-width:960px;margin:0 auto;padding:32px 24px 72px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px}\n  h1{font-size:24px;margin:0 0 20px;grid-column:1/-1}\n  .panel{background:#fff;border:1px solid #e8e8e6;border-radius:12px;padding:22px;margin-bottom:18px}\n  .panel h2{font-size:15px;margin:0 0 16px}\n  .row{margin-bottom:14px}\n  .lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}\n  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:10px 12px;border:1px solid #dcdcda;\n        border-radius:7px;font-size:15px;font-family:inherit}\n  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n  .ship{border:1px solid #e8e8e6;border-radius:9px;padding:13px;display:flex;gap:11px;align-items:center;\n        margin-bottom:9px;cursor:pointer}\n  .ship:has(input:checked){border-color:#1f2124}\n  .ship:has(input:focus-visible){outline:2px solid #1f2124;outline-offset:2px}\n  .dot{width:16px;height:16px;border-radius:50%;border:1px solid #c9c9c6;flex-shrink:0}\n  .ship input:checked ~ .dot{border:5px solid #1f2124}\n  .ship b{font-size:14px;display:block}\n  .ship span{font-size:13px;color:#6b6b68}\n  .ship em{margin-left:auto;f",
+      "cost_usd": 0.338797,
+      "turns": 1,
+      "error": null,
+      "duration_ms": 284685
+    }
+  ]
+}

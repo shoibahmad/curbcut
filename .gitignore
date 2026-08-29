@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+*.pyc
+
+# Node
+node_modules/
+
+# Scratch scan output kept out of the repo; real results are committed
+results/_probe*
+results/_p*.json
+logs/

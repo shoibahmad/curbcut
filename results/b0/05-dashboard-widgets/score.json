@@ -1,0 +1,54 @@
+{
+  "case_id": "05-dashboard-widgets",
+  "nodes_before": 18,
+  "nodes_after": 9,
+  "weighted_before": 140,
+  "weighted_after": 54,
+  "resolved_nodes": 9,
+  "resolution_rate": 0.5,
+  "weighted_resolution_rate": 0.6143,
+  "new_rule_ids": [],
+  "word_retention": 1.0,
+  "structural_deltas": {
+    "images": 0,
+    "links": 0,
+    "buttons": 0,
+    "inputs": 0,
+    "headings": 0,
+    "tables": 0,
+    "interactive": 0
+  },
+  "lost_affordances": {},
+  "pixel_drift": 1.659,
+  "height_delta": 0.0,
+  "gates": [
+    {
+      "name": "content_preserved",
+      "passed": true,
+      "detail": "100.0% of visible words retained (53 of 53)"
+    },
+    {
+      "name": "affordances_preserved",
+      "passed": true,
+      "detail": "every link target, media source, form field and control label survived"
+    },
+    {
+      "name": "no_new_violations",
+      "passed": true,
+      "detail": "no new rules failing"
+    },
+    {
+      "name": "visually_faithful",
+      "passed": true,
+      "detail": "1.66% pixels changed, height +0.0%"
+    },
+    {
+      "name": "made_progress",
+      "passed": true,
+      "detail": "9 of 18 violation nodes resolved"
+    }
+  ],
+  "safe": true,
+  "usable_fix_rate": 0.5,
+  "error": null
+}

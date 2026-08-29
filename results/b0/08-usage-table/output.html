@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage and billing - Northwind</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#f6f8fa}
+  .wrap{max-width:1060px;margin:0 auto;padding:32px 24px 72px}
+  h1{font-size:24px;margin:0 0 6px}
+  .lede{color:#666;font-size:14px;margin:0 0 24px}
+  .card{background:#fff;border:1px solid #e6e8eb;border-radius:12px;padding:20px}
+  .bar{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+  .search{flex:1;max-width:280px;padding:9px 12px;border:1px solid #d6dade;border-radius:8px;
+          font-size:14px;font-family:inherit}
+  select{padding:9px 12px;border:1px solid #d6dade;border-radius:8px;font-size:14px;font-family:inherit}
+  .export{margin-left:auto;padding:9px 16px;background:#2b71c4;color:#fff;border:0;border-radius:8px;
+          font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #f0f2f4}
+  thead th{font-weight:700;color:#3c4650;border-bottom:2px solid #e6e8eb;background:#fbfcfd}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .sort{border:0;background:transparent;padding:0 0 0 5px;cursor:pointer;vertical-align:middle}
+  .sub{color:#666;font-size:12px;display:block;margin-top:2px}
+  .tag{font-size:12px;padding:2px 8px;border-radius:20px;background:#eef6ff;color:#1a5fb4}
+  .tag.over{background:#fff2f2;color:#b3261e}
+  tfoot td,tfoot th{font-weight:700;border-top:2px solid #e6e8eb;border-bottom:0}
+  .note{font-size:13px;color:#666;margin:16px 0 0}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+           clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Usage and billing</h1>
+  <p class="lede">Billing period 1 - 31 March 2026. Invoice issues on 1 April.</p>
+
+  <div class="card">
+    <div class="bar">
+      <label for="workspace-filter" style="font-size:13px;font-weight:600;color:#3c4650">Filter by workspace</label><input type="text" class="search" name="q" id="workspace-filter">
+      <select name="period" id="period" aria-label="Billing period">
+        <option>March 2026</option>
+        <option>February 2026</option>
+        <option>January 2026</option>
+      </select>
+      <button class="export" type="button">Export CSV</button>
+    </div>
+
+    <table>
+      <caption class="sr-only">Usage and billing by workspace, March 2026</caption>
+      <thead>
+        <tr>
+          <th scope="col" aria-sort="none">Workspace
+            <button class="sort" type="button" aria-label="Sort by Workspace"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M4.5 1v7M2 5.5l2.5 2.5L7 5.5" stroke="#8a949e" stroke-width="1.3" fill="none"/></svg></button>
+          </th>
+          <th scope="col">Plan</th>
+          <th scope="col" class="num">Builder seats</th>
+          <th scope="col" class="num" aria-sort="none">Queries
+            <button class="sort" type="button" aria-label="Sort by Queries"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M4.5 1v7M2 5.5l2.5 2.5L7 5.5" stroke="#8a949e" stroke-width="1.3" fill="none"/></svg></button>
+          </th>
+          <th scope="col" class="num">Compute hours</th>
+          <th scope="col" class="num" aria-sort="none">Amount
+            <button class="sort" type="button" aria-label="Sort by Amount"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M4.5 1v7M2 5.5l2.5 2.5L7 5.5" stroke="#8a949e" stroke-width="1.3" fill="none"/></svg></button>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Corva Analytics<span class="sub">corva-prod</span></td>
+          <td>Team</td>
+          <td class="num">5</td>
+          <td class="num">184,220</td>
+          <td class="num">312.4</td>
+          <td class="num">$1,284.00</td>
+        </tr>
+        <tr>
+          <td>Halden Data<span class="sub">halden-eu</span></td>
+          <td>Scale <span class="tag over">Over limit</span></td>
+          <td class="num">18</td>
+          <td class="num">942,880</td>
+          <td class="num">1,905.2</td>
+          <td class="num">$7,410.00</td>
+        </tr>
+        <tr>
+          <td>Fernbrook Retail<span class="sub">fernbrook</span></td>
+          <td>Team</td>
+          <td class="num">4</td>
+          <td class="num">96,140</td>
+          <td class="num">188.0</td>
+          <td class="num">$890.00</td>
+        </tr>
+        <tr>
+          <td>Ockley Health<span class="sub">ockley-uk</span></td>
+          <td>Scale <span class="tag">Within limit</span></td>
+          <td class="num">11</td>
+          <td class="num">421,600</td>
+          <td class="num">802.7</td>
+          <td class="num">$3,120.00</td>
+        </tr>
+        <tr>
+          <td>Sanderling Labs<span class="sub">sanderling</span></td>
+          <td>Starter</td>
+          <td class="num">1</td>
+          <td class="num">12,400</td>
+          <td class="num">26.9</td>
+          <td class="num">$0.00</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">Total</th><td></td>
+          <td class="num">39</td>
+          <td class="num">1,657,240</td>
+          <td class="num">3,235.2</td>
+          <td class="num">$12,704.00</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <p class="note">Compute hours are billed in six-second increments. Queries served from cache are not charged.</p>
+  </div>
+</main>
+</body>
+</html>

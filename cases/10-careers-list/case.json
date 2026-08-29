@@ -1,0 +1,14 @@
+{
+  "id": "10-careers-list",
+  "title": "Careers listing page",
+  "persona": "Engineer maintaining the company website",
+  "difficulty": "medium",
+  "why_realistic": "Job listing rows are a card pattern almost always built as a link wrapping a button, which produces a control a keyboard user cannot operate predictably.",
+  "seeded_issues": [
+    "Six role rows nest an Apply <button> inside a wrapping <a>, creating nested interactive controls",
+    "Three <ul> elements contain <a> children rather than <li>, breaking list semantics",
+    "Three office photographs have no alt text",
+    "Location filter select has no label",
+    "Lede, department headings and role metadata fall under 4.5:1 contrast"
+  ]
+}

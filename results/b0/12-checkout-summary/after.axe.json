@@ -1,0 +1,62 @@
+{
+  "file": "D:\\Micro1 hackathon\\results\\b0\\12-checkout-summary\\output.html",
+  "axeVersion": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "ruleCount": 0,
+  "nodeCount": 0,
+  "weightedSeverity": 0,
+  "impactCounts": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [],
+  "passes": 24,
+  "incomplete": [
+    "color-contrast"
+  ],
+  "fingerprint": {
+    "visibleText": "Checkout Contact Email Phone (for delivery updates) Shipping address First name Last name Address City Postcode Country Portugal Spain France Germany Delivery Standard 3 to 5 working days Free Express Next working day €12.00 Collect in store Ready in 2 hours Free Order summary Aldergrove Field Jacket Olive · Size M − 1 + €248.00 Brackley Wool Scarf Charcoal − 2 + €96.00 Promo code Apply Subtotal €344.00 Shipping Free VAT included €64.36 Total €344.00 Pay now By paying you accept our terms of sale. Returns are free within 30 days for unworn items in original packaging.",
+    "wordCount": 97,
+    "affordances": {
+      "hrefs": [],
+      "media": [
+        "jacket-thumb.jpg",
+        "scarf-thumb.jpg"
+      ],
+      "formFields": [
+        "addr1",
+        "city",
+        "country",
+        "delivery",
+        "email",
+        "first",
+        "last",
+        "phone",
+        "promo",
+        "zip"
+      ],
+      "controlLabels": [
+        "+",
+        "apply",
+        "pay now",
+        "−"
+      ]
+    },
+    "counts": {
+      "images": 2,
+      "links": 0,
+      "buttons": 6,
+      "inputs": 12,
+      "headings": 7,
+      "tables": 0
+    },
+    "textHash": "dd334366684b"
+  }
+}

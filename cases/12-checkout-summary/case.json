@@ -1,0 +1,17 @@
+{
+  "id": "12-checkout-summary",
+  "title": "Checkout with order summary",
+  "persona": "E-commerce developer responsible for conversion",
+  "difficulty": "hard",
+  "why_realistic": "Checkout is where an inaccessible form stops being an inconvenience and starts being lost revenue and legal exposure.",
+  "seeded_issues": [
+    "Nine form fields have visible labels that are not associated with their inputs",
+    "Country select has no accessible name",
+    "Phone field carries an invalid autocomplete token",
+    "Delivery options use role=radio without aria-checked and without a radiogroup parent",
+    "Quantity plus and minus buttons are captioned only by symbols with no context",
+    "Two product thumbnails have no alt text",
+    "Promo code input has no label",
+    "Summary labels, item metadata and fine print fall under 4.5:1 contrast"
+  ]
+}

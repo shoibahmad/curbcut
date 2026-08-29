@@ -1,0 +1,17 @@
+{
+  "name": "curbcut-harness",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic measurement harness for the Curbcut accessibility agent",
+  "scripts": {
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.10.1",
+    "axe-core": "4.10.2",
+    "playwright": "1.49.1",
+    "pixelmatch": "6.0.0",
+    "pngjs": "7.0.0"
+  }
+}

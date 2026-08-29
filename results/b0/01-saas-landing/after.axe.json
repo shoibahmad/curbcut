@@ -1,0 +1,74 @@
+{
+  "file": "D:\\Micro1 hackathon\\results\\b0\\01-saas-landing\\output.html",
+  "axeVersion": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "ruleCount": 0,
+  "nodeCount": 0,
+  "weightedSeverity": 0,
+  "impactCounts": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [],
+  "passes": 19,
+  "incomplete": [],
+  "fingerprint": {
+    "visibleText": "Skip to main content Northwind Product Pricing Docs Log in Ship customer-facing dashboards in an afternoon Connect your warehouse, drag in a chart, publish a link. No front-end team required and no infrastructure to babysit. Start free trial Book a demo TRUSTED BY DATA TEAMS AT Connect in one step Point Northwind at Postgres, Snowflake or BigQuery and we introspect the schema for you. Browse connectors Build without code Charts, filters and drill-downs assembled from the models your analysts already maintain. See the builder Embed anywhere Drop a signed iframe into your product and hand every customer their own live data. Read the guide © 2026 Northwind Analytics, Inc.",
+    "wordCount": 109,
+    "affordances": {
+      "hrefs": [
+        "#build",
+        "#connect",
+        "#demo",
+        "#docs",
+        "#embed",
+        "#github",
+        "#linkedin",
+        "#login",
+        "#main",
+        "#pricing",
+        "#product",
+        "#trial",
+        "#twitter"
+      ],
+      "media": [
+        "about:blank",
+        "acme.svg",
+        "dashboard.png",
+        "globex.svg",
+        "initech.svg",
+        "logo.svg",
+        "umbrella.svg"
+      ],
+      "formFields": [],
+      "controlLabels": [
+        "book a demo",
+        "browse connectors",
+        "docs",
+        "log in",
+        "pricing",
+        "product",
+        "read the guide",
+        "see the builder",
+        "skip to main content",
+        "start free trial"
+      ]
+    },
+    "counts": {
+      "images": 6,
+      "links": 13,
+      "buttons": 0,
+      "inputs": 0,
+      "headings": 4,
+      "tables": 0
+    },
+    "textHash": "1ea32b2868ea"
+  }
+}

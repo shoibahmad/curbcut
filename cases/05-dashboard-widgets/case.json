@@ -1,0 +1,16 @@
+{
+  "id": "05-dashboard-widgets",
+  "title": "Analytics dashboard with custom widgets",
+  "persona": "Product engineer maintaining the in-app reporting screen",
+  "difficulty": "hard",
+  "why_realistic": "Every control here is a div wearing an ARIA role. This is what happens when a component library is built for looks first and roles are added later to silence a linter.",
+  "seeded_issues": [
+    "Tabs use role=tab without aria-selected and without tabpanels",
+    "Segment filters use role=checkbox without aria-checked",
+    "Progress bar uses role=progressbar without aria-valuenow, valuemin or valuemax",
+    "Four icon-only toolbar buttons have no accessible name",
+    "The chart is an <img> with no alt and no text alternative for the trend it shows",
+    "Stat labels and helper text fall under 4.5:1 contrast",
+    "Up and down deltas are distinguished by colour alone"
+  ]
+}

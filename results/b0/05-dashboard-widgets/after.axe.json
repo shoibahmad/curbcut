@@ -1,0 +1,114 @@
+{
+  "file": "D:\\Micro1 hackathon\\results\\b0\\05-dashboard-widgets\\output.html",
+  "axeVersion": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "ruleCount": 1,
+  "nodeCount": 9,
+  "weightedSeverity": 54,
+  "impactCounts": {
+    "critical": 0,
+    "serious": 9,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=playwright",
+      "wcag": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "nodeCount": 9,
+      "nodes": [
+        {
+          "target": [
+            ".stat:nth-child(1) > .k"
+          ],
+          "html": "<p class=\"k\">Net revenue</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.24 (foreground color: #adadad, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".stat:nth-child(1) > .d"
+          ],
+          "html": "<p class=\"d\">+12.4% vs prior period</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.09 (foreground color: #7bc47f, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".stat:nth-child(2) > .k"
+          ],
+          "html": "<p class=\"k\">New accounts</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.24 (foreground color: #adadad, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".stat:nth-child(2) > .d"
+          ],
+          "html": "<p class=\"d\">+4.1% vs prior period</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.09 (foreground color: #7bc47f, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".stat:nth-child(3) > .k"
+          ],
+          "html": "<p class=\"k\">Churned MRR</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.24 (foreground color: #adadad, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".down"
+          ],
+          "html": "<p class=\"d down\">-2.8% vs prior period</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.14 (foreground color: #f09a9a, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".stat:nth-child(4) > .k"
+          ],
+          "html": "<p class=\"k\">Avg contract</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.24 (foreground color: #adadad, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".stat:nth-child(4) > .d"
+          ],
+          "html": "<p class=\"d\">+0.9% vs prior period</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.09 (foreground color: #7bc47f, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    }
+  ],
+  "passes": 24,
+  "incomplete": [],
+  "fingerprint": {
+    "visibleText": "Revenue overview Last 30 days Quarter Year NET REVENUE $482,190 +12.4% vs prior period NEW ACCOUNTS 318 +4.1% vs prior period CHURNED MRR $21,440 -2.8% vs prior period AVG CONTRACT $1,516 +0.9% vs prior period Revenue by segment Enterprise Mid-market Self-serve Quarterly target $482,190 of the $710,000 quarterly target, with 34 days remaining.",
+    "wordCount": 53,
+    "affordances": {
+      "hrefs": [],
+      "media": [
+        "revenue-chart.png"
+      ],
+      "formFields": [],
+      "controlLabels": []
+    },
+    "counts": {
+      "images": 1,
+      "links": 0,
+      "buttons": 4,
+      "inputs": 0,
+      "headings": 3,
+      "tables": 0
+    },
+    "textHash": "65d2c46eddf9"
+  }
+}

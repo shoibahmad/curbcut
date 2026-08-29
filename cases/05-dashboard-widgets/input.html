@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue overview - Northwind</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#f6f8fa}
+  .top{background:#fff;border-bottom:1px solid #e6e8eb;padding:14px 24px;display:flex;align-items:center;gap:16px}
+  .top h1{font-size:17px;margin:0;margin-right:auto}
+  .iconbtn{border:0;background:#f0f2f4;width:30px;height:30px;border-radius:7px;cursor:pointer;
+           display:inline-flex;align-items:center;justify-content:center}
+  .wrap{padding:24px;max-width:1120px;margin:0 auto}
+  .tabs{display:flex;gap:4px;margin-bottom:20px;background:#eceff2;padding:4px;border-radius:9px;width:fit-content}
+  .tab{padding:7px 16px;border-radius:6px;font-size:14px;cursor:pointer;color:#5b6672}
+  .tab.on{background:#fff;color:#1b1f24;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+  .stat{background:#fff;border:1px solid #e6e8eb;border-radius:11px;padding:18px}
+  .stat .k{font-size:12px;color:#adadad;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+  .stat .v{font-size:27px;font-weight:700;margin:0}
+  .stat .d{font-size:13px;margin:6px 0 0;color:#7bc47f}
+  .stat .d.down{color:#f09a9a}
+  .panel{background:#fff;border:1px solid #e6e8eb;border-radius:11px;padding:20px;margin-bottom:20px}
+  .phead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .phead h2{font-size:15px;margin:0;margin-right:auto}
+  .bar{height:9px;border-radius:5px;background:#eceff2;overflow:hidden;margin:14px 0 6px}
+  .bar span{display:block;height:100%;background:#2f7ed8;width:68%}
+  .muted{font-size:13px;color:#adadad;margin:0}
+  .filters{display:flex;gap:18px;align-items:center;font-size:14px;color:#5b6672}
+  .chk{display:flex;gap:7px;align-items:center;cursor:pointer}
+  .box{width:15px;height:15px;border:1px solid #c8ced4;border-radius:4px;background:#fff}
+  .box.on{background:#2f7ed8;border-color:#2f7ed8}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Revenue overview</h1>
+  <button class="iconbtn"><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="#5b6672" stroke-width="1.6"/></svg></button>
+  <button class="iconbtn"><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><rect x="1" y="2" width="11" height="9" rx="2" fill="none" stroke="#5b6672" stroke-width="1.6"/></svg></button>
+  <button class="iconbtn"><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 6.5h9M6.5 2v9" stroke="#5b6672" stroke-width="1.6"/></svg></button>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <div class="tab on" role="tab">Last 30 days</div>
+    <div class="tab" role="tab">Quarter</div>
+    <div class="tab" role="tab">Year</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><p class="k">Net revenue</p><p class="v">$482,190</p><p class="d">+12.4% vs prior period</p></div>
+    <div class="stat"><p class="k">New accounts</p><p class="v">318</p><p class="d">+4.1% vs prior period</p></div>
+    <div class="stat"><p class="k">Churned MRR</p><p class="v">$21,440</p><p class="d down">-2.8% vs prior period</p></div>
+    <div class="stat"><p class="k">Avg contract</p><p class="v">$1,516</p><p class="d">+0.9% vs prior period</p></div>
+  </div>
+
+  <section class="panel">
+    <div class="phead">
+      <h2>Revenue by segment</h2>
+      <div class="filters">
+        <div class="chk" role="checkbox"><span class="box on"></span> Enterprise</div>
+        <div class="chk" role="checkbox"><span class="box on"></span> Mid-market</div>
+        <div class="chk" role="checkbox"><span class="box"></span> Self-serve</div>
+      </div>
+      <button class="iconbtn"><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 3h9M2 6.5h9M2 10h5" stroke="#5b6672" stroke-width="1.6"/></svg></button>
+    </div>
+    <img src="revenue-chart.png" width="1040" height="240" style="width:100%;background:#f6f8fa;border-radius:8px">
+  </section>
+
+  <section class="panel">
+    <div class="phead"><h2>Quarterly target</h2></div>
+    <div class="bar" role="progressbar"><span></span></div>
+    <p class="muted">$482,190 of the $710,000 quarterly target, with 34 days remaining.</p>
+  </section>
+</main>
+</body>
+</html>

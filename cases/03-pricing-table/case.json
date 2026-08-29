@@ -1,0 +1,16 @@
+{
+  "id": "03-pricing-table",
+  "title": "Pricing page with plan comparison",
+  "persona": "Front-end developer at the same SaaS company",
+  "difficulty": "medium",
+  "why_realistic": "Custom widgets built from divs are the normal outcome when a designer hands over a Figma file and nobody checks the semantics.",
+  "seeded_issues": [
+    "Billing toggle is a div with role=switch but no aria-checked",
+    "Five icon-only info buttons expose no accessible name",
+    "Feature lists are <ul> elements containing <div> children, breaking list semantics",
+    "Four payment-provider logos ship without alt text",
+    "Plan descriptions, lede and price suffix fall under 4.5:1 contrast",
+    "Most popular badge uses white text on a light amber background",
+    "Plan sections point aria-labelledby at ids that do not exist"
+  ]
+}

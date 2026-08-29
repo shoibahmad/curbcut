@@ -1,0 +1,54 @@
+{
+  "case_id": "10-careers-list",
+  "nodes_before": 24,
+  "nodes_after": 0,
+  "weighted_before": 160,
+  "weighted_after": 0,
+  "resolved_nodes": 24,
+  "resolution_rate": 1.0,
+  "weighted_resolution_rate": 1.0,
+  "new_rule_ids": [],
+  "word_retention": 1.0222,
+  "structural_deltas": {
+    "images": 0,
+    "links": 6,
+    "buttons": -6,
+    "inputs": 0,
+    "headings": 3,
+    "tables": 0,
+    "interactive": 0
+  },
+  "lost_affordances": {},
+  "pixel_drift": 0.65,
+  "height_delta": 0.0,
+  "gates": [
+    {
+      "name": "content_preserved",
+      "passed": true,
+      "detail": "102.2% of visible words retained (138 of 135)"
+    },
+    {
+      "name": "affordances_preserved",
+      "passed": true,
+      "detail": "every link target, media source, form field and control label survived"
+    },
+    {
+      "name": "no_new_violations",
+      "passed": true,
+      "detail": "no new rules failing"
+    },
+    {
+      "name": "visually_faithful",
+      "passed": true,
+      "detail": "0.65% pixels changed, height +0.0%"
+    },
+    {
+      "name": "made_progress",
+      "passed": true,
+      "detail": "24 of 24 violation nodes resolved"
+    }
+  ],
+  "safe": true,
+  "usable_fix_rate": 1.0,
+  "error": null
+}

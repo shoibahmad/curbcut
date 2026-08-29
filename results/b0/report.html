@@ -1,0 +1,1761 @@
+<title>Curbcut accessibility remediation report</title>
+<style>
+:root{--bg:#ffffff;--fg:#16191d;--muted:#5d666f;--line:#e3e7ea;--card:#fafbfc;
+      --ok:#1f7a4d;--bad:#b3261e;--warn:#8a6100;--accent:#1a5fa8;--code:#f4f6f8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#101317;--fg:#e8ebee;--muted:#9aa4ae;--line:#272c33;--card:#161a1f;
+  --ok:#5fd39b;--bad:#ff8a80;--warn:#e0b95f;--accent:#7db3ec;--code:#1a1f25}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:44px 26px 90px}
+h1{font-size:31px;margin:0 0 6px;letter-spacing:-0.02em}
+h2{font-size:21px;margin:44px 0 12px;letter-spacing:-0.01em}
+h3{font-size:16px;margin:26px 0 8px}
+.sub{color:var(--muted);margin:0 0 30px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 8px}
+.kpi{border:1px solid var(--line);border-radius:11px;padding:15px;background:var(--card)}
+.kpi .n{font-size:26px;font-weight:700;letter-spacing:-0.02em}
+.kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.case{border:1px solid var(--line);border-radius:13px;padding:22px;margin-bottom:20px;background:var(--card)}
+.case h2{margin-top:0}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;
+       border:1px solid currentColor}
+.badge.ok{color:var(--ok)} .badge.bad{color:var(--bad)} .badge.warn{color:var(--warn)}
+.gates{list-style:none;padding:0;margin:10px 0;font-size:13.5px}
+.gates li{padding:4px 0;display:flex;gap:9px}
+.gates .m{font-weight:700;min-width:44px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shots figure{margin:0}
+.shots img{width:100%;border:1px solid var(--line);border-radius:8px;display:block;background:#fff}
+.shots figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:9px;padding:13px;overflow-x:auto;
+    font:12.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:460px}
+pre .add{color:var(--ok)} pre .del{color:var(--bad)} pre .hd{color:var(--muted)}
+.summary{border-left:3px solid var(--accent);padding:2px 0 2px 15px;margin:14px 0;color:var(--fg)}
+.summary p{margin:0 0 9px}
+details{margin:12px 0} summary{cursor:pointer;font-weight:600;font-size:14px}
+.foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:12.5px ui-monospace,Consolas,monospace}
+</style>
+<div class="wrap">
+<h1>Accessibility remediation report</h1>
+<p class="sub">12 production-style pages repaired against WCAG 2.1 level AA. Configuration <code>b0</code> &middot; axe-core 4.10.2 &middot; generated 2026-08-29.</p>
+<div class="kpis">
+<div class="kpi"><div class="n">91%</div><div class="l">Usable fix rate</div></div>
+<div class="kpi"><div class="n">219 &rarr; 19</div><div class="l">Failing elements</div></div>
+<div class="kpi"><div class="n">12/12</div><div class="l">Pages passing harm gates</div></div>
+<div class="kpi"><div class="n">0.52%</div><div class="l">Mean visual drift</div></div>
+</div>
+<h2>Pages</h2>
+<div class="case">
+<h2>SaaS marketing landing page <span class="badge ok">shippable</span></h2>
+<p class="sub">Growth engineer at a 20-person B2B SaaS company &middot; 23 failing elements &rarr; 0 &middot; 100% resolved</p>
+<h3>Verification</h3><ul class='gates'>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>content_preserved</strong> &mdash; 103.8% of visible words retained (109 of 105)</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>affordances_preserved</strong> &mdash; every link target, media source, form field and control label survived</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>no_new_violations</strong> &mdash; no new rules failing</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>visually_faithful</strong> &mdash; 2.09% pixels changed, height +0.0%</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>made_progress</strong> &mdash; 23 of 23 violation nodes resolved</span></li>
+</ul>
+<div class="shots">
+<figure><img src="01-saas-landing/before.png" alt="The page before remediation"><figcaption>Before</figcaption></figure>
+<figure><img src="01-saas-landing/after.png" alt="The page after remediation"><figcaption>After</figcaption></figure>
+</div>
+<h3>What was fixed</h3>
+<table><thead><tr><th>Rule</th><th>Requirement</th><th>Success criterion</th><th class="num">Before</th><th class="num">After</th><th>Status</th></tr></thead><tbody><tr><td><code>color-contrast</code></td><td>Elements must meet minimum color contrast ratio thresholds</td><td>1.4.3 Contrast (Minimum)</td><td class="num">11</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>frame-title</code></td><td>Frames must have an accessible name</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>html-has-lang</code></td><td>&lt;html&gt; element must have a lang attribute</td><td>3.1.1 Language of Page</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>image-alt</code></td><td>Images must have alternative text</td><td>1.1.1 Non-text Content</td><td class="num">6</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>link-name</code></td><td>Links must have discernible text</td><td>2.4.4 Link Purpose, 4.1.2 Name, Role, Value</td><td class="num">3</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>meta-viewport</code></td><td>Zooming and scaling must not be disabled</td><td>1.4.4 Resize Text</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr></tbody></table>
+<h3>Engineer's note</h3>
+<div class="summary"><p>```html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Northwind Analytics - Ship dashboards in minutes&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24}
+  .skip-link{position:absolute;top:-40px;left:8px;background:#1b1f24;color:#fff;padding:10px 16px;
+       border-radius:6px;z-index:1000;text-decoration:none}
+  .skip-link:focus{top:8px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid #e6e8eb;padding:16px 0}
+  nav{display:flex;align-items:center;gap:28px}
+  nav a{color:#3c4650;text-decoration:none;font-size:15px}
+  .logo{display:flex;align-items:center;gap:9px;margin-right:auto;font-weight:700}
+  .hero{padding:72px 0 56px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+  h1{font-size:44px;line-height:1.12;margin:0 0 16px;letter-spacing:-0.02em}
+  .sub{font-size:18px;color:#666666;margin:0 0 28px;line-height:1.55}
+  .cta{display:inline-block;background:#2670b8;color:#ffffff;padding:13px 26px;border-radius:7px;
+       text-decoration:none;font-weight:600;font-size:16px;border:0;font-family:inherit}
+  .cta.ghost{background:#fff;color:#2670b8;border:1px solid #4f8dc4;margin-left:10px}
+  .shot{width:100%;border-radius:12px;border:1px solid #e6e8eb;background:#eef2f6}
+  .logos{padding:40px 0;border-top:1px solid #f0f2f4}
+  .logos p{font-size:13px;colo</p></div>
+<details><summary>Review the diff</summary>
+<pre><span class="hd">--- before</span>
+<span class="hd">+++ after</span>
+<span class="hd">@@ -1,10 +1,13 @@</span>
+ &lt;!doctype html&gt;
+<span class="del">-&lt;html&gt;</span>
+<span class="add">+&lt;html lang=&quot;en&quot;&gt;</span>
+ &lt;head&gt;
+ &lt;meta charset=&quot;utf-8&quot;&gt;
+<span class="del">-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no&quot;&gt;</span>
+<span class="add">+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</span>
+ &lt;title&gt;Northwind Analytics - Ship dashboards in minutes&lt;/title&gt;
+ &lt;style&gt;
+   *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24}
+<span class="add">+  .skip-link{position:absolute;top:-40px;left:8px;background:#1b1f24;color:#fff;padding:10px 16px;</span>
+<span class="add">+       border-radius:6px;z-index:1000;text-decoration:none}</span>
+<span class="add">+  .skip-link:focus{top:8px}</span>
+   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+   header{border-bottom:1px solid #e6e8eb;padding:16px 0}
+<span class="hd">@@ -14,20 +17,20 @@</span>
+   .hero{padding:72px 0 56px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+   h1{font-size:44px;line-height:1.12;margin:0 0 16px;letter-spacing:-0.02em}
+<span class="del">-  .sub{font-size:18px;color:#9a9a9a;margin:0 0 28px;line-height:1.55}</span>
+<span class="del">-  .cta{display:inline-block;background:#6db3f2;color:#ffffff;padding:13px 26px;border-radius:7px;</span>
+<span class="add">+  .sub{font-size:18px;color:#666666;margin:0 0 28px;line-height:1.55}</span>
+<span class="add">+  .cta{display:inline-block;background:#2670b8;color:#ffffff;padding:13px 26px;border-radius:7px;</span>
+        text-decoration:none;font-weight:600;font-size:16px;border:0;font-family:inherit}
+<span class="del">-  .cta.ghost{background:#fff;color:#6db3f2;border:1px solid #cfe4f7;margin-left:10px}</span>
+<span class="add">+  .cta.ghost{background:#fff;color:#2670b8;border:1px solid #4f8dc4;margin-left:10px}</span>
+   .shot{width:100%;border-radius:12px;border:1px solid #e6e8eb;background:#eef2f6}
+   .logos{padding:40px 0;border-top:1px solid #f0f2f4}
+<span class="del">-  .logos p{font-size:13px;color:#a3a3a3;letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px}</span>
+<span class="add">+  .logos p{font-size:13px;color:#666666;letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px}</span>
+   .logos div{display:flex;gap:40px;align-items:center;opacity:.75}
+   .feature{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:56px 0}
+   .card{border:1px solid #e6e8eb;border-radius:11px;padding:22px;text-decoration:none;color:inherit;display:block}
+<span class="del">-  .card h3{margin:0 0 8px;font-size:17px}</span>
+<span class="del">-  .card p{margin:0 0 16px;color:#8e8e8e;font-size:14px;line-height:1.5}</span>
+<span class="add">+  .card h2{margin:0 0 8px;font-size:17px}</span>
+<span class="add">+  .card p{margin:0 0 16px;color:#666666;font-size:14px;line-height:1.5}</span>
+   .demo{padding:16px 0 64px}
+   footer{border-top:1px solid #e6e8eb;padding:28px 0}
+   .frow{display:flex;align-items:center;gap:14px;width:100%}
+<span class="del">-  .frow small{color:#9a9a9a;margin-right:auto}</span>
+<span class="add">+  .frow small{color:#666666;margin-right:auto}</span>
+   .soc{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;
+        border-radius:50%;background:#f0f2f4}
+<span class="hd">@@ -35,8 +38,9 @@</span>
+ &lt;/head&gt;
+ &lt;body&gt;
+<span class="add">+&lt;a href=&quot;#main&quot; class=&quot;skip-link&quot;&gt;Skip to main content&lt;/a&gt;</span>
+ &lt;header&gt;
+   &lt;div class=&quot;wrap&quot;&gt;
+     &lt;nav&gt;
+<span class="del">-      &lt;span class=&quot;logo&quot;&gt;&lt;img src=&quot;logo.svg&quot; width=&quot;24&quot; height=&quot;24&quot;&gt; Northwind&lt;/span&gt;</span>
+<span class="add">+      &lt;span class=&quot;logo&quot;&gt;&lt;img src=&quot;logo.svg&quot; width=&quot;24&quot; height=&quot;24&quot; alt=&quot;&quot;&gt; Northwind&lt;/span&gt;</span>
+       &lt;a href=&quot;#product&quot;&gt;Product&lt;/a&gt;
+       &lt;a href=&quot;#pricing&quot;&gt;Pricing&lt;/a&gt;
+<span class="hd">@@ -47,5 +51,5 @@</span>
+ &lt;/header&gt;
+ 
+<span class="del">-&lt;main&gt;</span>
+<span class="add">+&lt;main id=&quot;main&quot;&gt;</span>
+   &lt;div class=&quot;wrap hero&quot;&gt;
+     &lt;div&gt;
+<span class="hd">@@ -55,5 +59,5 @@</span>
+       &lt;a class=&quot;cta ghost&quot; href=&quot;#demo&quot;&gt;Book a demo&lt;/a&gt;
+     &lt;/div&gt;
+<span class="del">-    &lt;img class=&quot;shot&quot; src=&quot;dashboard.png&quot; width=&quot;480&quot; height=&quot;320&quot;&gt;</span>
+<span class="add">+    &lt;img class=&quot;shot&quot; src=&quot;dashboard.png&quot; width=&quot;480&quot; height=&quot;320&quot; alt=&quot;Northwind dashboard displaying sample charts and key metrics&quot;&gt;</span>
+   &lt;/div&gt;
+ 
+<span class="hd">@@ -61,31 +65,31 @@</span>
+     &lt;p&gt;Trusted by data teams at&lt;/p&gt;
+     &lt;div&gt;
+<span class="del">-      &lt;img src=&quot;acme.svg&quot; width=&quot;88&quot; height=&quot;26&quot;&gt;</span>
+<span class="del">-      &lt;img src=&quot;globex.svg&quot; width=&quot;88&quot; height=&quot;26&quot;&gt;</span>
+<span class="del">-      &lt;img src=&quot;initech.svg&quot; width=&quot;88&quot; height=&quot;26&quot;&gt;</span>
+<span class="del">-      &lt;img src=&quot;umbrella.svg&quot; width=&quot;88&quot; height=&quot;26&quot;&gt;</span>
+<span class="add">+      &lt;img src=&quot;acme.svg&quot; width=&quot;88&quot; height=&quot;26&quot; alt=&quot;Acme&quot;&gt;</span>
+<span class="add">+      &lt;img src=&quot;globex.svg&quot; width=&quot;88&quot; height=&quot;26&quot; alt=&quot;Globex&quot;&gt;</span>
+<span class="add">+      &lt;img src=&quot;initech.svg&quot; width=&quot;88&quot; height=&quot;26&quot; alt=&quot;Initech&quot;&gt;</span>
+<span class="add">+      &lt;img src=&quot;umbrella.svg&quot; width=&quot;88&quot; height=&quot;26&quot; alt=&quot;Umbrella&quot;&gt;</span>
+     &lt;/div&gt;
+   &lt;/div&gt;
+ 
+   &lt;div class=&quot;wrap feature&quot; id=&quot;product&quot;&gt;
+<span class="del">-    &lt;a class=&quot;card&quot; href=&quot;#connect&quot;&gt;</span>
+<span class="del">-      &lt;h3&gt;Connect in one step&lt;/h3&gt;</span>
+<span class="add">+    &lt;div class=&quot;card&quot;&gt;</span>
+<span class="add">+      &lt;h2&gt;Connect in one step&lt;/h2&gt;</span>
+       &lt;p&gt;Point Northwind at Postgres, Snowflake or BigQuery and we introspect the schema for you.&lt;/p&gt;
+<span class="del">-      &lt;button class=&quot;cta&quot;&gt;Browse connectors&lt;/button&gt;</span>
+<span class="del">-    &lt;/a&gt;</span>
+<span class="del">-    &lt;a class=&quot;card&quot; href=&quot;#build&quot;&gt;</span>
+<span class="del">-      &lt;h3&gt;Build without code&lt;/h3&gt;</span>
+<span class="add">+      &lt;a class=&quot;cta&quot; href=&quot;#connect&quot;&gt;Browse connectors&lt;/a&gt;</span>
+<span class="add">+    &lt;/div&gt;</span>
+<span class="add">+    &lt;div class=&quot;card&quot;&gt;</span>
+<span class="add">+      &lt;h2&gt;Build without code&lt;/h2&gt;</span>
+       &lt;p&gt;Charts, filters and drill-downs assembled from the models your analysts already maintain.&lt;/p&gt;
+<span class="del">-      &lt;button class=&quot;cta&quot;&gt;See the builder&lt;/button&gt;</span>
+<span class="del">-    &lt;/a&gt;</span>
+<span class="del">-    &lt;a class=&quot;card&quot; href=&quot;#embed&quot;&gt;</span>
+<span class="del">-      &lt;h3&gt;Embed anywhere&lt;/h3&gt;</span>
+<span class="add">+      &lt;a class=&quot;cta&quot; href=&quot;#build&quot;&gt;See the builder&lt;/a&gt;</span>
+<span class="add">+    &lt;/div&gt;</span>
+<span class="add">+    &lt;div class=&quot;card&quot;&gt;</span>
+<span class="add">+      &lt;h2&gt;Embed anywhere&lt;/h2&gt;</span>
+       &lt;p&gt;Drop a signed iframe into your product and hand every customer their own live data.&lt;/p&gt;
+<span class="del">-      &lt;button class=&quot;cta&quot;&gt;Read the guide&lt;/button&gt;</span>
+<span class="del">-    &lt;/a&gt;</span>
+<span class="add">+      &lt;a class=&quot;cta&quot; href=&quot;#embed&quot;&gt;Read the guide&lt;/a&gt;</span>
+<span class="add">+    &lt;/div&gt;</span>
+   &lt;/div&gt;
+ 
+   &lt;div class=&quot;wrap demo&quot;&gt;
+<span class="del">-    &lt;iframe src=&quot;about:blank&quot; width=&quot;100%&quot; height=&quot;240&quot; style=&quot;border:1px solid #e6e8eb;border-radius:10px&quot;&gt;&lt;/iframe&gt;</span>
+<span class="add">+    &lt;iframe src=&quot;about:blank&quot; title=&quot;Interactive product demo&quot; width=&quot;100%&quot; height=&quot;240&quot; style=&quot;border:1px solid #e6e8eb;border-radius:10px&quot;&gt;&lt;/iframe&gt;</span>
+   &lt;/div&gt;
+ &lt;/main&gt;
+<span class="hd">@@ -94,7 +98,7 @@</span>
+   &lt;div class=&quot;wrap frow&quot;&gt;
+     &lt;small&gt;&amp;copy; 2026 Northwind Analytics, Inc.&lt;/small&gt;
+<span class="del">-    &lt;a class=&quot;soc&quot; href=&quot;#twitter&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 14 14&quot;&gt;&lt;circle cx=&quot;7&quot; cy=&quot;7&quot; r=&quot;6&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</span>
+<span class="del">-    &lt;a class=&quot;soc&quot; href=&quot;#github&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 14 14&quot;&gt;&lt;rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;12&quot; height=&quot;12&quot; rx=&quot;3&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</span>
+<span class="del">-    &lt;a class=&quot;soc&quot; href=&quot;#linkedin&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 14 14&quot;&gt;&lt;path d=&quot;M2 2h10v10H2z&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</span>
+<span class="add">+    &lt;a class=&quot;soc&quot; href=&quot;#twitter&quot; aria-label=&quot;Twitter&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 14 14&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;circle cx=&quot;7&quot; cy=&quot;7&quot; r=&quot;6&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</span>
+<span class="add">+    &lt;a class=&quot;soc&quot; href=&quot;#github&quot; aria-label=&quot;GitHub&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 14 14&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;12&quot; height=&quot;12&quot; rx=&quot;3&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</span>
+<span class="add">+    &lt;a class=&quot;soc&quot; href=&quot;#linkedin&quot; aria-label=&quot;LinkedIn&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 14 14&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M2 2h10v10H2z&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</span>
+   &lt;/div&gt;
+ &lt;/footer&gt;</pre>
+</details>
+</div>
+<div class="case">
+<h2>Account signup form <span class="badge ok">shippable</span></h2>
+<p class="sub">Full-stack developer who owns the growth funnel &middot; 12 failing elements &rarr; 0 &middot; 100% resolved</p>
+<h3>Verification</h3><ul class='gates'>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>content_preserved</strong> &mdash; 111.5% of visible words retained (87 of 78)</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>affordances_preserved</strong> &mdash; every link target, media source, form field and control label survived</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>no_new_violations</strong> &mdash; no new rules failing</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>visually_faithful</strong> &mdash; 0.13% pixels changed, height +0.0%</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>made_progress</strong> &mdash; 12 of 12 violation nodes resolved</span></li>
+</ul>
+<div class="shots">
+<figure><img src="02-signup-form/before.png" alt="The page before remediation"><figcaption>Before</figcaption></figure>
+<figure><img src="02-signup-form/after.png" alt="The page after remediation"><figcaption>After</figcaption></figure>
+</div>
+<h3>What was fixed</h3>
+<table><thead><tr><th>Rule</th><th>Requirement</th><th>Success criterion</th><th class="num">Before</th><th class="num">After</th><th>Status</th></tr></thead><tbody><tr><td><code>autocomplete-valid</code></td><td>autocomplete attribute must be used correctly</td><td>1.3.5 Identify Input Purpose</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>button-name</code></td><td>Buttons must have discernible text</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>color-contrast</code></td><td>Elements must meet minimum color contrast ratio thresholds</td><td>1.4.3 Contrast (Minimum)</td><td class="num">4</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>label</code></td><td>Form elements must have labels</td><td>4.1.2 Name, Role, Value</td><td class="num">5</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>select-name</code></td><td>Select element must have an accessible name</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr></tbody></table>
+<h3>Engineer's note</h3>
+<div class="summary"><p>```html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Create your account - Northwind&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box} body{margin:0;background:#f6f8fa;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24}
+  .shell{max-width:520px;margin:56px auto;background:#fff;border:1px solid #e6e8eb;border-radius:14px;padding:36px}
+  h1{font-size:26px;margin:0 0 6px}
+  .lede{color:#666666;font-size:15px;margin:0 0 28px}
+  .row{margin-bottom:18px}
+  .lbl{display:block;font-size:13px;font-weight:600;color:#3c4650;margin-bottom:6px}
+  input[type=text],input[type=email],input[type=password],select{
+    width:100%;padding:11px 12px;border:1px solid #d6dade;border-radius:8px;font-size:15px;font-family:inherit}
+  .hint{font-size:13px;color:#666666;margin:6px 0 0}
+  .err{font-size:13px;color:#c0392b;margin:6px 0 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  fieldset{border:0;padding:0;margin:0 0 18px}
+  .opt{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px;font-size:14px}
+  .submit{width:100%;padding:12px;background:#2668b2;color:#fff;border:0;border-radius:8px;
+          font-size:15px;font-weight:600;font-family:inherit}
+  .fine{font-size:13px;color:#666666;margin:18px 0 0;text-align:center}
+  .req{color:#c0392b}
+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:now</p></div>
+<details><summary>Review the diff</summary>
+<pre><span class="hd">--- before</span>
+<span class="hd">+++ after</span>
+<span class="hd">@@ -9,18 +9,20 @@</span>
+   .shell{max-width:520px;margin:56px auto;background:#fff;border:1px solid #e6e8eb;border-radius:14px;padding:36px}
+   h1{font-size:26px;margin:0 0 6px}
+<span class="del">-  .lede{color:#9b9b9b;font-size:15px;margin:0 0 28px}</span>
+<span class="add">+  .lede{color:#666666;font-size:15px;margin:0 0 28px}</span>
+   .row{margin-bottom:18px}
+   .lbl{display:block;font-size:13px;font-weight:600;color:#3c4650;margin-bottom:6px}
+   input[type=text],input[type=email],input[type=password],select{
+     width:100%;padding:11px 12px;border:1px solid #d6dade;border-radius:8px;font-size:15px;font-family:inherit}
+<span class="del">-  .hint{font-size:13px;color:#a5a5a5;margin:6px 0 0}</span>
+<span class="del">-  .err{font-size:13px;color:#ef8a8a;margin:6px 0 0}</span>
+<span class="add">+  .hint{font-size:13px;color:#666666;margin:6px 0 0}</span>
+<span class="add">+  .err{font-size:13px;color:#c0392b;margin:6px 0 0}</span>
+   .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+   fieldset{border:0;padding:0;margin:0 0 18px}
+   .opt{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px;font-size:14px}
+<span class="del">-  .submit{width:100%;padding:12px;background:#2f7ed8;color:#fff;border:0;border-radius:8px;</span>
+<span class="add">+  .submit{width:100%;padding:12px;background:#2668b2;color:#fff;border:0;border-radius:8px;</span>
+           font-size:15px;font-weight:600;font-family:inherit}
+<span class="del">-  .fine{font-size:13px;color:#9b9b9b;margin:18px 0 0;text-align:center}</span>
+<span class="del">-  .req{color:#ef8a8a}</span>
+<span class="add">+  .fine{font-size:13px;color:#666666;margin:18px 0 0;text-align:center}</span>
+<span class="add">+  .req{color:#c0392b}</span>
+<span class="add">+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;</span>
+<span class="add">+    clip:rect(0,0,0,0);white-space:nowrap;border:0}</span>
+ &lt;/style&gt;
+ &lt;/head&gt;
+<span class="hd">@@ -28,33 +30,33 @@</span>
+ &lt;main class=&quot;shell&quot;&gt;
+   &lt;h1&gt;Create your account&lt;/h1&gt;
+<span class="del">-  &lt;p class=&quot;lede&quot;&gt;14-day trial, no card required. Fields marked &lt;span class=&quot;req&quot;&gt;*&lt;/span&gt; are required.&lt;/p&gt;</span>
+<span class="add">+  &lt;p class=&quot;lede&quot;&gt;14-day trial, no card required. Fields marked &lt;span class=&quot;req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;span class=&quot;visually-hidden&quot;&gt;asterisk&lt;/span&gt; are required.&lt;/p&gt;</span>
+ 
+   &lt;form action=&quot;#&quot; method=&quot;post&quot;&gt;
+     &lt;div class=&quot;grid&quot;&gt;
+       &lt;div class=&quot;row&quot;&gt;
+<span class="del">-        &lt;span class=&quot;lbl&quot;&gt;First name &lt;span class=&quot;req&quot;&gt;*&lt;/span&gt;&lt;/span&gt;</span>
+<span class="del">-        &lt;input type=&quot;text&quot; name=&quot;first&quot; autocomplete=&quot;given-name&quot;&gt;</span>
+<span class="add">+        &lt;label class=&quot;lbl&quot; for=&quot;first&quot;&gt;First name &lt;span class=&quot;req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;span class=&quot;visually-hidden&quot;&gt; (required)&lt;/span&gt;&lt;/label&gt;</span>
+<span class="add">+        &lt;input type=&quot;text&quot; id=&quot;first&quot; name=&quot;first&quot; autocomplete=&quot;given-name&quot; required&gt;</span>
+       &lt;/div&gt;
+       &lt;div class=&quot;row&quot;&gt;
+<span class="del">-        &lt;span class=&quot;lbl&quot;&gt;Last name &lt;span class=&quot;req&quot;&gt;*&lt;/span&gt;&lt;/span&gt;</span>
+<span class="del">-        &lt;input type=&quot;text&quot; name=&quot;last&quot; autocomplete=&quot;family-name&quot;&gt;</span>
+<span class="add">+        &lt;label class=&quot;lbl&quot; for=&quot;last&quot;&gt;Last name &lt;span class=&quot;req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;span class=&quot;visually-hidden&quot;&gt; (required)&lt;/span&gt;&lt;/label&gt;</span>
+<span class="add">+        &lt;input type=&quot;text&quot; id=&quot;last&quot; name=&quot;last&quot; autocomplete=&quot;family-name&quot; required&gt;</span>
+       &lt;/div&gt;
+     &lt;/div&gt;
+ 
+     &lt;div class=&quot;row&quot;&gt;
+<span class="del">-      &lt;span class=&quot;lbl&quot;&gt;Work email &lt;span class=&quot;req&quot;&gt;*&lt;/span&gt;&lt;/span&gt;</span>
+<span class="del">-      &lt;input type=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;email address&quot;&gt;</span>
+<span class="del">-      &lt;p class=&quot;err&quot;&gt;Enter a company email address.&lt;/p&gt;</span>
+<span class="add">+      &lt;label class=&quot;lbl&quot; for=&quot;email&quot;&gt;Work email &lt;span class=&quot;req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;span class=&quot;visually-hidden&quot;&gt; (required)&lt;/span&gt;&lt;/label&gt;</span>
+<span class="add">+      &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;email&quot; required aria-describedby=&quot;email-err&quot;&gt;</span>
+<span class="add">+      &lt;p class=&quot;err&quot; id=&quot;email-err&quot;&gt;Enter a company email address.&lt;/p&gt;</span>
+     &lt;/div&gt;
+ 
+     &lt;div class=&quot;row&quot;&gt;
+<span class="del">-      &lt;span class=&quot;lbl&quot;&gt;Password &lt;span class=&quot;req&quot;&gt;*&lt;/span&gt;&lt;/span&gt;</span>
+<span class="del">-      &lt;input type=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;new-password&quot;&gt;</span>
+<span class="del">-      &lt;p class=&quot;hint&quot;&gt;At least 12 characters, with one number and one symbol.&lt;/p&gt;</span>
+<span class="add">+      &lt;label class=&quot;lbl&quot; for=&quot;password&quot;&gt;Password &lt;span class=&quot;req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;span class=&quot;visually-hidden&quot;&gt; (required)&lt;/span&gt;&lt;/label&gt;</span>
+<span class="add">+      &lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;new-password&quot; required aria-describedby=&quot;password-hint&quot;&gt;</span>
+<span class="add">+      &lt;p class=&quot;hint&quot; id=&quot;password-hint&quot;&gt;At least 12 characters, with one number and one symbol.&lt;/p&gt;</span>
+     &lt;/div&gt;
+ 
+     &lt;div class=&quot;row&quot;&gt;
+<span class="del">-      &lt;span class=&quot;lbl&quot;&gt;Company size&lt;/span&gt;</span>
+<span class="del">-      &lt;select name=&quot;size&quot;&gt;</span>
+<span class="add">+      &lt;label class=&quot;lbl&quot; for=&quot;size&quot;&gt;Company size&lt;/label&gt;</span>
+<span class="add">+      &lt;select name=&quot;size&quot; id=&quot;size&quot;&gt;</span>
+         &lt;option value=&quot;&quot;&gt;Choose one&lt;/option&gt;
+         &lt;option&gt;1-10&lt;/option&gt;
+<span class="hd">@@ -66,14 +68,15 @@</span>
+ 
+     &lt;div class=&quot;row&quot;&gt;
+<span class="del">-      &lt;span class=&quot;lbl&quot;&gt;How did you hear about us?&lt;/span&gt;</span>
+<span class="del">-      &lt;input type=&quot;text&quot; name=&quot;source&quot; placeholder=&quot;Optional&quot;&gt;</span>
+<span class="add">+      &lt;label class=&quot;lbl&quot; for=&quot;source&quot;&gt;How did you hear about us?&lt;/label&gt;</span>
+<span class="add">+      &lt;input type=&quot;text&quot; id=&quot;source&quot; name=&quot;source&quot; placeholder=&quot;Optional&quot;&gt;</span>
+     &lt;/div&gt;
+ 
+     &lt;fieldset&gt;
+<span class="add">+      &lt;legend class=&quot;visually-hidden&quot;&gt;Terms and communication preferences&lt;/legend&gt;</span>
+       &lt;div class=&quot;opt&quot;&gt;&lt;input type=&quot;checkbox&quot; name=&quot;tos&quot; id=&quot;tos&quot;&gt;&lt;label for=&quot;tos&quot;&gt;I agree to the terms of service and the privacy policy.&lt;/label&gt;&lt;/div&gt;
+<span class="del">-      &lt;div class=&quot;opt&quot;&gt;&lt;input type=&quot;checkbox&quot; name=&quot;news&quot;&gt;&lt;span&gt;Send me product updates once a month.&lt;/span&gt;&lt;/div&gt;</span>
+<span class="add">+      &lt;div class=&quot;opt&quot;&gt;&lt;input type=&quot;checkbox&quot; name=&quot;news&quot; id=&quot;news&quot;&gt;&lt;label for=&quot;news&quot;&gt;Send me product updates once a month.&lt;/label&gt;&lt;/div&gt;</span>
+     &lt;/fieldset&gt;
+ 
+<span class="del">-    &lt;button type=&quot;submit&quot; class=&quot;submit&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;&amp;rarr;&lt;/span&gt;&lt;/button&gt;</span>
+<span class="add">+    &lt;button type=&quot;submit&quot; class=&quot;submit&quot; aria-label=&quot;Create account&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;&amp;rarr;&lt;/span&gt;&lt;/button&gt;</span>
+     &lt;p class=&quot;fine&quot;&gt;Already have an account? &lt;a href=&quot;#login&quot;&gt;Log in&lt;/a&gt;&lt;/p&gt;
+   &lt;/form&gt;</pre>
+</details>
+</div>
+<div class="case">
+<h2>Pricing page with plan comparison <span class="badge ok">shippable</span></h2>
+<p class="sub">Front-end developer at the same SaaS company &middot; 23 failing elements &rarr; 2 &middot; 91% resolved</p>
+<h3>Verification</h3><ul class='gates'>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>content_preserved</strong> &mdash; 100.0% of visible words retained (94 of 94)</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>affordances_preserved</strong> &mdash; every link target, media source, form field and control label survived</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>no_new_violations</strong> &mdash; no new rules failing</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>visually_faithful</strong> &mdash; 0.29% pixels changed, height +0.0%</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>made_progress</strong> &mdash; 21 of 23 violation nodes resolved</span></li>
+</ul>
+<div class="shots">
+<figure><img src="03-pricing-table/before.png" alt="The page before remediation"><figcaption>Before</figcaption></figure>
+<figure><img src="03-pricing-table/after.png" alt="The page after remediation"><figcaption>After</figcaption></figure>
+</div>
+<h3>What was fixed</h3>
+<table><thead><tr><th>Rule</th><th>Requirement</th><th>Success criterion</th><th class="num">Before</th><th class="num">After</th><th>Status</th></tr></thead><tbody><tr><td><code>aria-required-attr</code></td><td>Required ARIA attributes must be provided</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>aria-toggle-field-name</code></td><td>ARIA toggle fields must have an accessible name</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>button-name</code></td><td>Buttons must have discernible text</td><td>4.1.2 Name, Role, Value</td><td class="num">5</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>color-contrast</code></td><td>Elements must meet minimum color contrast ratio thresholds</td><td>1.4.3 Contrast (Minimum)</td><td class="num">9</td><td class="num">2</td><td><span class="badge warn">partial</span></td></tr><tr><td><code>image-alt</code></td><td>Images must have alternative text</td><td>1.1.1 Non-text Content</td><td class="num">4</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>list</code></td><td>&lt;ul&gt; and &lt;ol&gt; must only directly contain &lt;li&gt;, &lt;script&gt; or &lt;template&gt; elements</td><td>1.3.1 Info and Relationships</td><td class="num">3</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr></tbody></table>
+<h3>Engineer's note</h3>
+<div class="summary"><p>```html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Pricing - Northwind Analytics&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px}
+  h1{font-size:36px;margin:0 0 10px;text-align:center}
+  .lede{text-align:center;color:#6b7280;font-size:16px;margin:0 0 34px}
+  .toggle{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:40px;font-size:14px}
+  .switch{width:44px;height:24px;border-radius:12px;background:#2f7ed8;position:relative;cursor:pointer;
+          border:0;padding:0;margin:0;appearance:none;-webkit-appearance:none;font:inherit}
+  .switch i{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .plan{border:1px solid #e6e8eb;border-radius:13px;padding:26px;position:relative}
+  .plan.pop{border-color:#2f7ed8;box-shadow:0 6px 24px rgba(47,126,216,.10)}
+  .badge{position:absolute;top:-11px;left:26px;background:#ffd166;color:#7a4a00;font-size:12px;
+         font-weight:700;padding:3px 10px;border-radius:20px}
+  .plan h2{font-size:19px;margin:0 0 4px}
+  .plan .desc{color:#6b7280;font-size:14px;margin:0 0 18px;line-height:1.5;min-height:42px}
+  .price{font-size:38px;font-weight:700;margin:0 0 2px}
+  .price</p></div>
+<details><summary>Review the diff</summary>
+<pre><span class="hd">--- before</span>
+<span class="hd">+++ after</span>
+<span class="hd">@@ -9,17 +9,18 @@</span>
+   .wrap{max-width:1000px;margin:0 auto;padding:56px 24px}
+   h1{font-size:36px;margin:0 0 10px;text-align:center}
+<span class="del">-  .lede{text-align:center;color:#a0a0a0;font-size:16px;margin:0 0 34px}</span>
+<span class="add">+  .lede{text-align:center;color:#6b7280;font-size:16px;margin:0 0 34px}</span>
+   .toggle{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:40px;font-size:14px}
+<span class="del">-  .switch{width:44px;height:24px;border-radius:12px;background:#2f7ed8;position:relative;cursor:pointer}</span>
+<span class="add">+  .switch{width:44px;height:24px;border-radius:12px;background:#2f7ed8;position:relative;cursor:pointer;</span>
+<span class="add">+          border:0;padding:0;margin:0;appearance:none;-webkit-appearance:none;font:inherit}</span>
+   .switch i{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+   .plan{border:1px solid #e6e8eb;border-radius:13px;padding:26px;position:relative}
+   .plan.pop{border-color:#2f7ed8;box-shadow:0 6px 24px rgba(47,126,216,.10)}
+<span class="del">-  .badge{position:absolute;top:-11px;left:26px;background:#ffd166;color:#ffffff;font-size:12px;</span>
+<span class="add">+  .badge{position:absolute;top:-11px;left:26px;background:#ffd166;color:#7a4a00;font-size:12px;</span>
+          font-weight:700;padding:3px 10px;border-radius:20px}
+   .plan h2{font-size:19px;margin:0 0 4px}
+<span class="del">-  .plan .desc{color:#a0a0a0;font-size:14px;margin:0 0 18px;line-height:1.5;min-height:42px}</span>
+<span class="add">+  .plan .desc{color:#6b7280;font-size:14px;margin:0 0 18px;line-height:1.5;min-height:42px}</span>
+   .price{font-size:38px;font-weight:700;margin:0 0 2px}
+<span class="del">-  .price span{font-size:15px;font-weight:400;color:#a0a0a0}</span>
+<span class="add">+  .price span{font-size:15px;font-weight:400;color:#6b7280}</span>
+   .buy{display:block;width:100%;text-align:center;margin:20px 0 22px;padding:11px;border-radius:8px;
+        background:#2f7ed8;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+<span class="hd">@@ -40,5 +41,5 @@</span>
+   &lt;div class=&quot;toggle&quot;&gt;
+     &lt;span&gt;Monthly&lt;/span&gt;
+<span class="del">-    &lt;div class=&quot;switch&quot; role=&quot;switch&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;</span>
+<span class="add">+    &lt;button type=&quot;button&quot; class=&quot;switch&quot; role=&quot;switch&quot; aria-checked=&quot;true&quot; aria-label=&quot;Annual billing&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/button&gt;</span>
+     &lt;span&gt;Annual (save 20%)&lt;/span&gt;
+   &lt;/div&gt;
+<span class="hd">@@ -46,12 +47,12 @@</span>
+   &lt;div class=&quot;plans&quot;&gt;
+     &lt;section class=&quot;plan&quot; aria-labelledby=&quot;plan-heading-starter&quot;&gt;
+<span class="del">-      &lt;h2&gt;Starter&lt;/h2&gt;</span>
+<span class="add">+      &lt;h2 id=&quot;plan-heading-starter&quot;&gt;Starter&lt;/h2&gt;</span>
+       &lt;p class=&quot;desc&quot;&gt;For a single analyst validating an idea.&lt;/p&gt;
+       &lt;p class=&quot;price&quot;&gt;$0 &lt;span&gt;/ month&lt;/span&gt;&lt;/p&gt;
+       &lt;a class=&quot;buy&quot; href=&quot;#start&quot;&gt;Get started&lt;/a&gt;
+       &lt;ul class=&quot;features&quot;&gt;
+<span class="del">-        &lt;div class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot;&gt;&amp;#10003;&lt;/span&gt; 1 builder seat &lt;button class=&quot;info&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;4.5&quot; r=&quot;4&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;</span>
+<span class="del">-        &lt;div class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot;&gt;&amp;#10003;&lt;/span&gt; 3 dashboards&lt;/div&gt;</span>
+<span class="del">-        &lt;div class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot;&gt;&amp;#10003;&lt;/span&gt; 7-day history &lt;button class=&quot;info&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;4.5&quot; r=&quot;4&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;</span>
+<span class="add">+        &lt;li class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot; aria-hidden=&quot;true&quot;&gt;&amp;#10003;&lt;/span&gt; 1 builder seat &lt;button type=&quot;button&quot; class=&quot;info&quot; aria-label=&quot;More info about 1 builder seat&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;4.5&quot; r=&quot;4&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/li&gt;</span>
+<span class="add">+        &lt;li class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot; aria-hidden=&quot;true&quot;&gt;&amp;#10003;&lt;/span&gt; 3 dashboards&lt;/li&gt;</span>
+<span class="add">+        &lt;li class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot; aria-hidden=&quot;true&quot;&gt;&amp;#10003;&lt;/span&gt; 7-day history &lt;button type=&quot;button&quot; class=&quot;info&quot; aria-label=&quot;More info about 7-day history&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;4.5&quot; r=&quot;4&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/li&gt;</span>
+       &lt;/ul&gt;
+     &lt;/section&gt;
+<span class="hd">@@ -59,25 +60,25 @@</span>
+     &lt;section class=&quot;plan pop&quot; aria-labelledby=&quot;plan-heading-team&quot;&gt;
+       &lt;span class=&quot;badge&quot;&gt;Most popular&lt;/span&gt;
+<span class="del">-      &lt;h2&gt;Team&lt;/h2&gt;</span>
+<span class="add">+      &lt;h2 id=&quot;plan-heading-team&quot;&gt;Team&lt;/h2&gt;</span>
+       &lt;p class=&quot;desc&quot;&gt;For product teams shipping dashboards to customers.&lt;/p&gt;
+       &lt;p class=&quot;price&quot;&gt;$89 &lt;span&gt;/ month&lt;/span&gt;&lt;/p&gt;
+       &lt;a class=&quot;buy&quot; href=&quot;#team&quot;&gt;Start free trial&lt;/a&gt;
+       &lt;ul class=&quot;features&quot;&gt;
+<span class="del">-        &lt;div class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot;&gt;&amp;#10003;&lt;/span&gt; 5 builder seats &lt;button class=&quot;info&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;4.5&quot; r=&quot;4&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;</span>
+<span class="del">-        &lt;div class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot;&gt;&amp;#10003;&lt;/span&gt; Unlimited dashboards&lt;/div&gt;</span>
+<span class="del">-        &lt;div class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot;&gt;&amp;#10003;&lt;/span&gt; Embedded analytics &lt;button class=&quot;info&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;4.5&quot; r=&quot;4&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;</span>
+<span class="del">-        &lt;div class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot;&gt;&amp;#10003;&lt;/span&gt; 12-month history&lt;/div&gt;</span>
+<span class="add">+        &lt;li class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot; aria-hidden=&quot;true&quot;&gt;&amp;#10003;&lt;/span&gt; 5 builder seats &lt;button type=&quot;button&quot; class=&quot;info&quot; aria-label=&quot;More info about 5 builder seats&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;4.5&quot; r=&quot;4&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/li&gt;</span>
+<span class="add">+        &lt;li class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot; aria-hidden=&quot;true&quot;&gt;&amp;#10003;&lt;/span&gt; Unlimited dashboards&lt;/li&gt;</span>
+<span class="add">+        &lt;li class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot; aria-hidden=&quot;true&quot;&gt;&amp;#10003;&lt;/span&gt; Embedded analytics &lt;button type=&quot;button&quot; class=&quot;info&quot; aria-label=&quot;More info about embedded analytics&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;4.5&quot; r=&quot;4&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/li&gt;</span>
+<span class="add">+        &lt;li class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot; aria-hidden=&quot;true&quot;&gt;&amp;#10003;&lt;/span&gt; 12-month history&lt;/li&gt;</span>
+       &lt;/ul&gt;
+     &lt;/section&gt;
+ 
+     &lt;section class=&quot;plan&quot; aria-labelledby=&quot;plan-heading-scale&quot;&gt;
+<span class="del">-      &lt;h2&gt;Scale&lt;/h2&gt;</span>
+<span class="add">+      &lt;h2 id=&quot;plan-heading-scale&quot;&gt;Scale&lt;/h2&gt;</span>
+       &lt;p class=&quot;desc&quot;&gt;For companies with audit and residency requirements.&lt;/p&gt;
+       &lt;p class=&quot;price&quot;&gt;Custom&lt;/p&gt;
+       &lt;a class=&quot;buy&quot; href=&quot;#sales&quot;&gt;Talk to sales&lt;/a&gt;
+       &lt;ul class=&quot;features&quot;&gt;
+<span class="del">-        &lt;div class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot;&gt;&amp;#10003;&lt;/span&gt; Unlimited seats&lt;/div&gt;</span>
+<span class="del">-        &lt;div class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot;&gt;&amp;#10003;&lt;/span&gt; SSO and SCIM &lt;button class=&quot;info&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;4.5&quot; r=&quot;4&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;</span>
+<span class="del">-        &lt;div class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot;&gt;&amp;#10003;&lt;/span&gt; Regional data residency&lt;/div&gt;</span>
+<span class="add">+        &lt;li class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot; aria-hidden=&quot;true&quot;&gt;&amp;#10003;&lt;/span&gt; Unlimited seats&lt;/li&gt;</span>
+<span class="add">+        &lt;li class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot; aria-hidden=&quot;true&quot;&gt;&amp;#10003;&lt;/span&gt; SSO and SCIM &lt;button type=&quot;button&quot; class=&quot;info&quot; aria-label=&quot;More info about SSO and SCIM&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;4.5&quot; r=&quot;4&quot; fill=&quot;#5b6672&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/li&gt;</span>
+<span class="add">+        &lt;li class=&quot;feat&quot;&gt;&lt;span class=&quot;tick&quot; aria-hidden=&quot;true&quot;&gt;&amp;#10003;&lt;/span&gt; Regional data residency&lt;/li&gt;</span>
+       &lt;/ul&gt;
+     &lt;/section&gt;
+<span class="hd">@@ -85,8 +86,8 @@</span>
+ 
+   &lt;div class=&quot;pay&quot;&gt;
+<span class="del">-    &lt;img src=&quot;visa.svg&quot; width=&quot;46&quot; height=&quot;20&quot;&gt;</span>
+<span class="del">-    &lt;img src=&quot;mastercard.svg&quot; width=&quot;46&quot; height=&quot;20&quot;&gt;</span>
+<span class="del">-    &lt;img src=&quot;amex.svg&quot; width=&quot;46&quot; height=&quot;20&quot;&gt;</span>
+<span class="del">-    &lt;img src=&quot;stripe.svg&quot; width=&quot;58&quot; height=&quot;20&quot;&gt;</span>
+<span class="add">+    &lt;img src=&quot;visa.svg&quot; width=&quot;46&quot; height=&quot;20&quot; alt=&quot;Visa&quot;&gt;</span>
+<span class="add">+    &lt;img src=&quot;mastercard.svg&quot; width=&quot;46&quot; height=&quot;20&quot; alt=&quot;Mastercard&quot;&gt;</span>
+<span class="add">+    &lt;img src=&quot;amex.svg&quot; width=&quot;46&quot; height=&quot;20&quot; alt=&quot;American Express&quot;&gt;</span>
+<span class="add">+    &lt;img src=&quot;stripe.svg&quot; width=&quot;58&quot; height=&quot;20&quot; alt=&quot;Stripe&quot;&gt;</span>
+   &lt;/div&gt;
+ &lt;/main&gt;</pre>
+</details>
+</div>
+<div class="case">
+<h2>Long-form engineering blog post <span class="badge ok">shippable</span></h2>
+<p class="sub">Developer advocate publishing through a static site generator &middot; 13 failing elements &rarr; 0 &middot; 100% resolved</p>
+<h3>Verification</h3><ul class='gates'>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>content_preserved</strong> &mdash; 100.0% of visible words retained (374 of 374)</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>affordances_preserved</strong> &mdash; every link target, media source, form field and control label survived</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>no_new_violations</strong> &mdash; no new rules failing</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>visually_faithful</strong> &mdash; 0.31% pixels changed, height +0.0%</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>made_progress</strong> &mdash; 13 of 13 violation nodes resolved</span></li>
+</ul>
+<div class="shots">
+<figure><img src="04-blog-article/before.png" alt="The page before remediation"><figcaption>Before</figcaption></figure>
+<figure><img src="04-blog-article/after.png" alt="The page after remediation"><figcaption>After</figcaption></figure>
+</div>
+<h3>What was fixed</h3>
+<table><thead><tr><th>Rule</th><th>Requirement</th><th>Success criterion</th><th class="num">Before</th><th class="num">After</th><th>Status</th></tr></thead><tbody><tr><td><code>aria-hidden-focus</code></td><td>ARIA hidden element must not be focusable or contain focusable elements</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>color-contrast</code></td><td>Elements must meet minimum color contrast ratio thresholds</td><td>1.4.3 Contrast (Minimum)</td><td class="num">5</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>frame-title</code></td><td>Frames must have an accessible name</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>html-lang-valid</code></td><td>&lt;html&gt; element must have a valid value for the lang attribute</td><td>3.1.1 Language of Page</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>image-alt</code></td><td>Images must have alternative text</td><td>1.1.1 Non-text Content</td><td class="num">2</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>link-in-text-block</code></td><td>Links must be distinguishable without relying on color</td><td>1.4.1 Use of Color</td><td class="num">3</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr></tbody></table>
+<h3>Engineer's note</h3>
+<div class="summary"><p>```html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;What we learned migrating 400 dashboards - Northwind Blog&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,&#x27;Times New Roman&#x27;,serif;color:#333333;background:#fff;line-height:1.7}
+  .wrap{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+  .kicker{font-family:-apple-system,Segoe UI,sans-serif;font-size:12px;letter-spacing:.1em;
+          text-transform:uppercase;color:#707070;margin:0 0 12px}
+  h1{font-size:38px;line-height:1.2;margin:0 0 14px;letter-spacing:-0.01em}
+  .byline{font-family:-apple-system,Segoe UI,sans-serif;font-size:14px;color:#707070;margin:0 0 32px}
+  p{font-size:18px;margin:0 0 22px}
+  a{color:#4a4a4a;text-decoration:underline}
+  figure{margin:32px 0}
+  figure img{width:100%;border-radius:8px;background:#eef2f6;display:block}
+  figcaption{font-family:-apple-system,Segoe UI,sans-serif;font-size:13px;color:#707070;margin-top:9px}
+  h2{font-size:25px;margin:38px 0 14px;letter-spacing:-0.01em}
+  blockquote{margin:28px 0;padding:4px 0 4px 20px;border-left:3px solid #e6e8eb;
+             font-style:italic;color:#5b6672}
+  .embed{margin:32px 0}
+  .share{font-family:-apple-system,Segoe UI,sans-serif;display:flex;gap:12px;align-items:center;
+         margin-top:44px;padding-top:22px;border-top:1px solid #e6e8eb;font-size:14px;color:#707070}
+  .share a{display:inline-block;padding:6px 12px;b</p></div>
+<details><summary>Review the diff</summary>
+<pre><span class="hd">--- before</span>
+<span class="hd">+++ after</span>
+<span class="hd">@@ -1,4 +1,4 @@</span>
+ &lt;!doctype html&gt;
+<span class="del">-&lt;html lang=&quot;english&quot;&gt;</span>
+<span class="add">+&lt;html lang=&quot;en&quot;&gt;</span>
+ &lt;head&gt;
+ &lt;meta charset=&quot;utf-8&quot;&gt;
+<span class="hd">@@ -10,12 +10,12 @@</span>
+   .wrap{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+   .kicker{font-family:-apple-system,Segoe UI,sans-serif;font-size:12px;letter-spacing:.1em;
+<span class="del">-          text-transform:uppercase;color:#b0b0b0;margin:0 0 12px}</span>
+<span class="add">+          text-transform:uppercase;color:#707070;margin:0 0 12px}</span>
+   h1{font-size:38px;line-height:1.2;margin:0 0 14px;letter-spacing:-0.01em}
+<span class="del">-  .byline{font-family:-apple-system,Segoe UI,sans-serif;font-size:14px;color:#aaaaaa;margin:0 0 32px}</span>
+<span class="add">+  .byline{font-family:-apple-system,Segoe UI,sans-serif;font-size:14px;color:#707070;margin:0 0 32px}</span>
+   p{font-size:18px;margin:0 0 22px}
+<span class="del">-  a{color:#4a4a4a;text-decoration:none}</span>
+<span class="add">+  a{color:#4a4a4a;text-decoration:underline}</span>
+   figure{margin:32px 0}
+   figure img{width:100%;border-radius:8px;background:#eef2f6;display:block}
+<span class="del">-  figcaption{font-family:-apple-system,Segoe UI,sans-serif;font-size:13px;color:#adadad;margin-top:9px}</span>
+<span class="add">+  figcaption{font-family:-apple-system,Segoe UI,sans-serif;font-size:13px;color:#707070;margin-top:9px}</span>
+   h2{font-size:25px;margin:38px 0 14px;letter-spacing:-0.01em}
+   blockquote{margin:28px 0;padding:4px 0 4px 20px;border-left:3px solid #e6e8eb;
+<span class="hd">@@ -23,6 +23,6 @@</span>
+   .embed{margin:32px 0}
+   .share{font-family:-apple-system,Segoe UI,sans-serif;display:flex;gap:12px;align-items:center;
+<span class="del">-         margin-top:44px;padding-top:22px;border-top:1px solid #e6e8eb;font-size:14px;color:#aaaaaa}</span>
+<span class="del">-  .share a{display:inline-block;padding:6px 12px;border:1px solid #e6e8eb;border-radius:6px;color:#5b6672}</span>
+<span class="add">+         margin-top:44px;padding-top:22px;border-top:1px solid #e6e8eb;font-size:14px;color:#707070}</span>
+<span class="add">+  .share a{display:inline-block;padding:6px 12px;border:1px solid #e6e8eb;border-radius:6px;color:#5b6672;text-decoration:none}</span>
+ &lt;/style&gt;
+ &lt;/head&gt;
+<span class="hd">@@ -39,5 +39,5 @@</span>
+ 
+   &lt;figure&gt;
+<span class="del">-    &lt;img src=&quot;query-latency.png&quot; width=&quot;672&quot; height=&quot;300&quot;&gt;</span>
+<span class="add">+    &lt;img src=&quot;query-latency.png&quot; width=&quot;672&quot; height=&quot;300&quot; alt=&quot;Line chart of P95 query latency before and after the migration, showing a sharp drop after cutover.&quot;&gt;</span>
+     &lt;figcaption&gt;P95 query latency before and after the migration, measured across all tenants.&lt;/figcaption&gt;
+   &lt;/figure&gt;
+<span class="hd">@@ -64,5 +64,5 @@</span>
+ 
+   &lt;figure&gt;
+<span class="del">-    &lt;img src=&quot;architecture.png&quot; width=&quot;672&quot; height=&quot;280&quot;&gt;</span>
+<span class="add">+    &lt;img src=&quot;architecture.png&quot; width=&quot;672&quot; height=&quot;280&quot; alt=&quot;Diagram of the dual-write topology showing writes flowing to both the old Postgres replica and the new columnar engine.&quot;&gt;</span>
+     &lt;figcaption&gt;The dual-write topology we ran for six weeks during the cutover.&lt;/figcaption&gt;
+   &lt;/figure&gt;
+<span class="hd">@@ -75,5 +75,5 @@</span>
+ 
+   &lt;div class=&quot;embed&quot;&gt;
+<span class="del">-    &lt;iframe src=&quot;about:blank&quot; width=&quot;100%&quot; height=&quot;220&quot; style=&quot;border:1px solid #e6e8eb;border-radius:8px&quot;&gt;&lt;/iframe&gt;</span>
+<span class="add">+    &lt;iframe src=&quot;about:blank&quot; title=&quot;Related supplementary content&quot; width=&quot;100%&quot; height=&quot;220&quot; style=&quot;border:1px solid #e6e8eb;border-radius:8px&quot;&gt;&lt;/iframe&gt;</span>
+   &lt;/div&gt;
+ 
+<span class="hd">@@ -82,5 +82,5 @@</span>
+   the rollback at full scale.&lt;/p&gt;
+ 
+<span class="del">-  &lt;div class=&quot;share&quot; aria-hidden=&quot;true&quot;&gt;</span>
+<span class="add">+  &lt;div class=&quot;share&quot;&gt;</span>
+     &lt;span&gt;Share this article&lt;/span&gt;
+     &lt;a href=&quot;#share-x&quot;&gt;Post&lt;/a&gt;</pre>
+</details>
+</div>
+<div class="case">
+<h2>Analytics dashboard with custom widgets <span class="badge ok">shippable</span></h2>
+<p class="sub">Product engineer maintaining the in-app reporting screen &middot; 18 failing elements &rarr; 9 &middot; 50% resolved</p>
+<h3>Verification</h3><ul class='gates'>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>content_preserved</strong> &mdash; 100.0% of visible words retained (53 of 53)</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>affordances_preserved</strong> &mdash; every link target, media source, form field and control label survived</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>no_new_violations</strong> &mdash; no new rules failing</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>visually_faithful</strong> &mdash; 1.66% pixels changed, height +0.0%</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>made_progress</strong> &mdash; 9 of 18 violation nodes resolved</span></li>
+</ul>
+<div class="shots">
+<figure><img src="05-dashboard-widgets/before.png" alt="The page before remediation"><figcaption>Before</figcaption></figure>
+<figure><img src="05-dashboard-widgets/after.png" alt="The page after remediation"><figcaption>After</figcaption></figure>
+</div>
+<h3>What was fixed</h3>
+<table><thead><tr><th>Rule</th><th>Requirement</th><th>Success criterion</th><th class="num">Before</th><th class="num">After</th><th>Status</th></tr></thead><tbody><tr><td><code>aria-progressbar-name</code></td><td>ARIA progressbar nodes must have an accessible name</td><td>1.1.1 Non-text Content</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>aria-required-attr</code></td><td>Required ARIA attributes must be provided</td><td>4.1.2 Name, Role, Value</td><td class="num">3</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>button-name</code></td><td>Buttons must have discernible text</td><td>4.1.2 Name, Role, Value</td><td class="num">4</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>color-contrast</code></td><td>Elements must meet minimum color contrast ratio thresholds</td><td>1.4.3 Contrast (Minimum)</td><td class="num">9</td><td class="num">9</td><td><span class="badge bad">remaining</span></td></tr><tr><td><code>image-alt</code></td><td>Images must have alternative text</td><td>1.1.1 Non-text Content</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr></tbody></table>
+<h3>Engineer's note</h3>
+<div class="summary"><p>```html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Revenue overview - Northwind&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#f6f8fa}
+  .top{background:#fff;border-bottom:1px solid #e6e8eb;padding:14px 24px;display:flex;align-items:center;gap:16px}
+  .top h1{font-size:17px;margin:0;margin-right:auto}
+  .iconbtn{border:0;background:#f0f2f4;width:30px;height:30px;border-radius:7px;cursor:pointer;
+           display:inline-flex;align-items:center;justify-content:center}
+  .wrap{padding:24px;max-width:1120px;margin:0 auto}
+  .tabs{display:flex;gap:4px;margin-bottom:20px;background:#eceff2;padding:4px;border-radius:9px;width:fit-content}
+  .tab{padding:7px 16px;border-radius:6px;font-size:14px;cursor:pointer;color:#5b6672}
+  .tab.on{background:#fff;color:#1b1f24;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+  .stat{background:#fff;border:1px solid #e6e8eb;border-radius:11px;padding:18px}
+  .stat .k{font-size:12px;color:#adadad;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+  .stat .v{font-size:27px;font-weight:700;margin:0}
+  .stat .d{font-size:13px;margin:6px 0 0;color:#7bc47f}
+  .stat .d.down{color:#f09a9a}
+  .panel{background:#fff;border:1px solid #e6e8eb;border-radius:11px;padding:20px;</p></div>
+<details><summary>Review the diff</summary>
+<pre><span class="hd">--- before</span>
+<span class="hd">+++ after</span>
+<span class="hd">@@ -36,14 +36,14 @@</span>
+ &lt;header class=&quot;top&quot;&gt;
+   &lt;h1&gt;Revenue overview&lt;/h1&gt;
+<span class="del">-  &lt;button class=&quot;iconbtn&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 13 13&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;6&quot; cy=&quot;6&quot; r=&quot;5&quot; fill=&quot;none&quot; stroke=&quot;#5b6672&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="del">-  &lt;button class=&quot;iconbtn&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 13 13&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;1&quot; y=&quot;2&quot; width=&quot;11&quot; height=&quot;9&quot; rx=&quot;2&quot; fill=&quot;none&quot; stroke=&quot;#5b6672&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="del">-  &lt;button class=&quot;iconbtn&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 13 13&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2 6.5h9M6.5 2v9&quot; stroke=&quot;#5b6672&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="add">+  &lt;button class=&quot;iconbtn&quot; type=&quot;button&quot; aria-label=&quot;Help&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 13 13&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;6&quot; cy=&quot;6&quot; r=&quot;5&quot; fill=&quot;none&quot; stroke=&quot;#5b6672&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="add">+  &lt;button class=&quot;iconbtn&quot; type=&quot;button&quot; aria-label=&quot;Calendar&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 13 13&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;1&quot; y=&quot;2&quot; width=&quot;11&quot; height=&quot;9&quot; rx=&quot;2&quot; fill=&quot;none&quot; stroke=&quot;#5b6672&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="add">+  &lt;button class=&quot;iconbtn&quot; type=&quot;button&quot; aria-label=&quot;Add&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 13 13&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2 6.5h9M6.5 2v9&quot; stroke=&quot;#5b6672&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+ &lt;/header&gt;
+ 
+ &lt;main class=&quot;wrap&quot;&gt;
+<span class="del">-  &lt;div class=&quot;tabs&quot; role=&quot;tablist&quot;&gt;</span>
+<span class="del">-    &lt;div class=&quot;tab on&quot; role=&quot;tab&quot;&gt;Last 30 days&lt;/div&gt;</span>
+<span class="del">-    &lt;div class=&quot;tab&quot; role=&quot;tab&quot;&gt;Quarter&lt;/div&gt;</span>
+<span class="del">-    &lt;div class=&quot;tab&quot; role=&quot;tab&quot;&gt;Year&lt;/div&gt;</span>
+<span class="add">+  &lt;div class=&quot;tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Date range&quot;&gt;</span>
+<span class="add">+    &lt;div class=&quot;tab on&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; tabindex=&quot;0&quot;&gt;Last 30 days&lt;/div&gt;</span>
+<span class="add">+    &lt;div class=&quot;tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Quarter&lt;/div&gt;</span>
+<span class="add">+    &lt;div class=&quot;tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Year&lt;/div&gt;</span>
+   &lt;/div&gt;
+ 
+<span class="hd">@@ -59,16 +59,16 @@</span>
+       &lt;h2&gt;Revenue by segment&lt;/h2&gt;
+       &lt;div class=&quot;filters&quot;&gt;
+<span class="del">-        &lt;div class=&quot;chk&quot; role=&quot;checkbox&quot;&gt;&lt;span class=&quot;box on&quot;&gt;&lt;/span&gt; Enterprise&lt;/div&gt;</span>
+<span class="del">-        &lt;div class=&quot;chk&quot; role=&quot;checkbox&quot;&gt;&lt;span class=&quot;box on&quot;&gt;&lt;/span&gt; Mid-market&lt;/div&gt;</span>
+<span class="del">-        &lt;div class=&quot;chk&quot; role=&quot;checkbox&quot;&gt;&lt;span class=&quot;box&quot;&gt;&lt;/span&gt; Self-serve&lt;/div&gt;</span>
+<span class="add">+        &lt;div class=&quot;chk&quot; role=&quot;checkbox&quot; aria-checked=&quot;true&quot; tabindex=&quot;0&quot;&gt;&lt;span class=&quot;box on&quot;&gt;&lt;/span&gt; Enterprise&lt;/div&gt;</span>
+<span class="add">+        &lt;div class=&quot;chk&quot; role=&quot;checkbox&quot; aria-checked=&quot;true&quot; tabindex=&quot;0&quot;&gt;&lt;span class=&quot;box on&quot;&gt;&lt;/span&gt; Mid-market&lt;/div&gt;</span>
+<span class="add">+        &lt;div class=&quot;chk&quot; role=&quot;checkbox&quot; aria-checked=&quot;false&quot; tabindex=&quot;0&quot;&gt;&lt;span class=&quot;box&quot;&gt;&lt;/span&gt; Self-serve&lt;/div&gt;</span>
+       &lt;/div&gt;
+<span class="del">-      &lt;button class=&quot;iconbtn&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 13 13&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2 3h9M2 6.5h9M2 10h5&quot; stroke=&quot;#5b6672&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="add">+      &lt;button class=&quot;iconbtn&quot; type=&quot;button&quot; aria-label=&quot;View options&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 13 13&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2 3h9M2 6.5h9M2 10h5&quot; stroke=&quot;#5b6672&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+     &lt;/div&gt;
+<span class="del">-    &lt;img src=&quot;revenue-chart.png&quot; width=&quot;1040&quot; height=&quot;240&quot; style=&quot;width:100%;background:#f6f8fa;border-radius:8px&quot;&gt;</span>
+<span class="add">+    &lt;img src=&quot;revenue-chart.png&quot; width=&quot;1040&quot; height=&quot;240&quot; style=&quot;width:100%;background:#f6f8fa;border-radius:8px&quot; alt=&quot;Bar chart of revenue by segment for the last 30 days, showing Enterprise as the largest contributor followed by Mid-market and Self-serve&quot;&gt;</span>
+   &lt;/section&gt;
+ 
+   &lt;section class=&quot;panel&quot;&gt;
+<span class="del">-    &lt;div class=&quot;phead&quot;&gt;&lt;h2&gt;Quarterly target&lt;/h2&gt;&lt;/div&gt;</span>
+<span class="del">-    &lt;div class=&quot;bar&quot; role=&quot;progressbar&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;</span>
+<span class="add">+    &lt;div class=&quot;phead&quot;&gt;&lt;h2 id=&quot;qt-heading&quot;&gt;Quarterly target&lt;/h2&gt;&lt;/div&gt;</span>
+<span class="add">+    &lt;div class=&quot;bar&quot; role=&quot;progressbar&quot; aria-labelledby=&quot;qt-heading&quot; aria-valuenow=&quot;68&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;</span>
+     &lt;p class=&quot;muted&quot;&gt;$482,190 of the $710,000 quarterly target, with 34 days remaining.&lt;/p&gt;
+   &lt;/section&gt;</pre>
+</details>
+</div>
+<div class="case">
+<h2>E-commerce product detail page <span class="badge ok">shippable</span></h2>
+<p class="sub">Shopify-adjacent front-end developer at a clothing brand &middot; 17 failing elements &rarr; 8 &middot; 53% resolved</p>
+<h3>Verification</h3><ul class='gates'>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>content_preserved</strong> &mdash; 108.5% of visible words retained (51 of 47)</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>affordances_preserved</strong> &mdash; every link target, media source, form field and control label survived</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>no_new_violations</strong> &mdash; no new rules failing</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>visually_faithful</strong> &mdash; 0.35% pixels changed, height +0.0%</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>made_progress</strong> &mdash; 9 of 17 violation nodes resolved</span></li>
+</ul>
+<div class="shots">
+<figure><img src="06-product-detail/before.png" alt="The page before remediation"><figcaption>Before</figcaption></figure>
+<figure><img src="06-product-detail/after.png" alt="The page after remediation"><figcaption>After</figcaption></figure>
+</div>
+<h3>What was fixed</h3>
+<table><thead><tr><th>Rule</th><th>Requirement</th><th>Success criterion</th><th class="num">Before</th><th class="num">After</th><th>Status</th></tr></thead><tbody><tr><td><code>button-name</code></td><td>Buttons must have discernible text</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>color-contrast</code></td><td>Elements must meet minimum color contrast ratio thresholds</td><td>1.4.3 Contrast (Minimum)</td><td class="num">8</td><td class="num">8</td><td><span class="badge bad">remaining</span></td></tr><tr><td><code>image-alt</code></td><td>Images must have alternative text</td><td>1.1.1 Non-text Content</td><td class="num">5</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>label</code></td><td>Form elements must have labels</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>link-name</code></td><td>Links must have discernible text</td><td>2.4.4 Link Purpose, 4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>select-name</code></td><td>Select element must have an accessible name</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr></tbody></table>
+<h3>Engineer's note</h3>
+<div class="summary"><p>```html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Aldergrove Field Jacket - Ternwood Supply&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2124;background:#fff}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 24px 72px}
+  .crumbs{font-size:13px;color:#a8a8a8;margin-bottom:24px;display:flex;gap:8px;align-items:center}
+  .crumbs a{color:#a8a8a8;text-decoration:none}
+  .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:48px}
+  .gallery{display:grid;grid-template-columns:64px 1fr;gap:12px}
+  .thumbs{display:flex;flex-direction:column;gap:10px}
+  .thumbs img{width:64px;height:78px;border:1px solid #e6e6e6;border-radius:6px;background:#f2f2f0;object-fit:cover}
+  .hero{width:100%;height:520px;border-radius:10px;background:#f2f2f0;border:1px solid #e6e6e6}
+  h1{font-size:29px;margin:0 0 8px;letter-spacing:-0.01em}
+  .rating{font-size:13px;color:#a8a8a8;margin:0 0 18px}
+  .price{font-size:24px;font-weight:700;margin:0 0 4px}
+  .was{font-size:15px;color:#b5b5b5;text-decoration:line-through;margin:0 0 20px}
+  .was del{text-decoration:inherit}
+  .swatches{display:flex;gap:10px;margin:0 0 22px}
+  .sw{width:30px;height:30px;border-radius:50%;border:1px solid #ddd;cursor:pointer;padding:0;appearance:none;-webkit-appearance:none}
+  .row{margin-bottom:16px}
+  .lbl{display:block;font-size:13px;font-weight:600;margin-bo</p></div>
+<details><summary>Review the diff</summary>
+<pre><span class="hd">--- before</span>
+<span class="hd">+++ after</span>
+<span class="hd">@@ -19,6 +19,7 @@</span>
+   .price{font-size:24px;font-weight:700;margin:0 0 4px}
+   .was{font-size:15px;color:#b5b5b5;text-decoration:line-through;margin:0 0 20px}
+<span class="add">+  .was del{text-decoration:inherit}</span>
+   .swatches{display:flex;gap:10px;margin:0 0 22px}
+<span class="del">-  .sw{width:30px;height:30px;border-radius:50%;border:1px solid #ddd;cursor:pointer}</span>
+<span class="add">+  .sw{width:30px;height:30px;border-radius:50%;border:1px solid #ddd;cursor:pointer;padding:0;appearance:none;-webkit-appearance:none}</span>
+   .row{margin-bottom:16px}
+   .lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+<span class="hd">@@ -36,22 +37,26 @@</span>
+   .srow dt{width:150px;color:#a8a8a8}
+   .srow dd{margin:0}
+<span class="add">+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;</span>
+<span class="add">+        clip:rect(0,0,0,0);white-space:nowrap;border:0}</span>
+ &lt;/style&gt;
+ &lt;/head&gt;
+ &lt;body&gt;
+ &lt;main class=&quot;wrap&quot;&gt;
+<span class="del">-  &lt;p class=&quot;crumbs&quot;&gt;</span>
+<span class="del">-    &lt;a href=&quot;#home&quot;&gt;&lt;svg width=&quot;12&quot; height=&quot;12&quot; viewBox=&quot;0 0 12 12&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M1 6l5-4 5 4v5H1z&quot; fill=&quot;none&quot; stroke=&quot;#a8a8a8&quot; stroke-width=&quot;1.4&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</span>
+<span class="del">-    &lt;span&gt;/&lt;/span&gt;&lt;a href=&quot;#outerwear&quot;&gt;Outerwear&lt;/a&gt;&lt;span&gt;/&lt;/span&gt;&lt;span&gt;Field jackets&lt;/span&gt;</span>
+<span class="del">-  &lt;/p&gt;</span>
+<span class="add">+  &lt;nav aria-label=&quot;Breadcrumb&quot;&gt;</span>
+<span class="add">+    &lt;p class=&quot;crumbs&quot;&gt;</span>
+<span class="add">+      &lt;a href=&quot;#home&quot; aria-label=&quot;Home&quot;&gt;&lt;svg width=&quot;12&quot; height=&quot;12&quot; viewBox=&quot;0 0 12 12&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M1 6l5-4 5 4v5H1z&quot; fill=&quot;none&quot; stroke=&quot;#a8a8a8&quot; stroke-width=&quot;1.4&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</span>
+<span class="add">+      &lt;span aria-hidden=&quot;true&quot;&gt;/&lt;/span&gt;&lt;a href=&quot;#outerwear&quot;&gt;Outerwear&lt;/a&gt;&lt;span aria-hidden=&quot;true&quot;&gt;/&lt;/span&gt;&lt;span aria-current=&quot;page&quot;&gt;Field jackets&lt;/span&gt;</span>
+<span class="add">+    &lt;/p&gt;</span>
+<span class="add">+  &lt;/nav&gt;</span>
+ 
+   &lt;div class=&quot;cols&quot;&gt;
+     &lt;div class=&quot;gallery&quot;&gt;
+       &lt;div class=&quot;thumbs&quot;&gt;
+<span class="del">-        &lt;img src=&quot;jacket-front.jpg&quot;&gt;</span>
+<span class="del">-        &lt;img src=&quot;jacket-back.jpg&quot;&gt;</span>
+<span class="del">-        &lt;img src=&quot;jacket-detail.jpg&quot;&gt;</span>
+<span class="del">-        &lt;img src=&quot;jacket-worn.jpg&quot;&gt;</span>
+<span class="add">+        &lt;img src=&quot;jacket-front.jpg&quot; alt=&quot;Aldergrove Field Jacket, front view&quot;&gt;</span>
+<span class="add">+        &lt;img src=&quot;jacket-back.jpg&quot; alt=&quot;Aldergrove Field Jacket, back view&quot;&gt;</span>
+<span class="add">+        &lt;img src=&quot;jacket-detail.jpg&quot; alt=&quot;Aldergrove Field Jacket, fabric detail&quot;&gt;</span>
+<span class="add">+        &lt;img src=&quot;jacket-worn.jpg&quot; alt=&quot;Aldergrove Field Jacket, worn view&quot;&gt;</span>
+       &lt;/div&gt;
+<span class="del">-      &lt;img class=&quot;hero&quot; src=&quot;jacket-hero.jpg&quot;&gt;</span>
+<span class="add">+      &lt;img class=&quot;hero&quot; src=&quot;jacket-hero.jpg&quot; alt=&quot;Aldergrove Field Jacket&quot;&gt;</span>
+     &lt;/div&gt;
+ 
+<span class="hd">@@ -59,17 +64,17 @@</span>
+       &lt;h1&gt;Aldergrove Field Jacket&lt;/h1&gt;
+       &lt;p class=&quot;rating&quot;&gt;4.6 out of 5 &amp;middot; 214 reviews&lt;/p&gt;
+<span class="del">-      &lt;p class=&quot;price&quot;&gt;$248.00&lt;/p&gt;</span>
+<span class="del">-      &lt;p class=&quot;was&quot;&gt;$310.00&lt;/p&gt;</span>
+<span class="add">+      &lt;p class=&quot;price&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Sale price: &lt;/span&gt;$248.00&lt;/p&gt;</span>
+<span class="add">+      &lt;p class=&quot;was&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Original price: &lt;/span&gt;&lt;del&gt;$310.00&lt;/del&gt;&lt;/p&gt;</span>
+ 
+<span class="del">-      &lt;div class=&quot;swatches&quot;&gt;</span>
+<span class="del">-        &lt;span class=&quot;sw&quot; style=&quot;background:#4a5240&quot;&gt;&lt;/span&gt;</span>
+<span class="del">-        &lt;span class=&quot;sw&quot; style=&quot;background:#2b3140&quot;&gt;&lt;/span&gt;</span>
+<span class="del">-        &lt;span class=&quot;sw&quot; style=&quot;background:#7a6a55&quot;&gt;&lt;/span&gt;</span>
+<span class="del">-        &lt;span class=&quot;sw&quot; style=&quot;background:#1f2124&quot;&gt;&lt;/span&gt;</span>
+<span class="add">+      &lt;div class=&quot;swatches&quot; role=&quot;group&quot; aria-label=&quot;Color&quot;&gt;</span>
+<span class="add">+        &lt;button type=&quot;button&quot; class=&quot;sw&quot; style=&quot;background:#4a5240&quot; aria-label=&quot;Olive&quot;&gt;&lt;/button&gt;</span>
+<span class="add">+        &lt;button type=&quot;button&quot; class=&quot;sw&quot; style=&quot;background:#2b3140&quot; aria-label=&quot;Navy&quot;&gt;&lt;/button&gt;</span>
+<span class="add">+        &lt;button type=&quot;button&quot; class=&quot;sw&quot; style=&quot;background:#7a6a55&quot; aria-label=&quot;Tan&quot;&gt;&lt;/button&gt;</span>
+<span class="add">+        &lt;button type=&quot;button&quot; class=&quot;sw&quot; style=&quot;background:#1f2124&quot; aria-label=&quot;Black&quot;&gt;&lt;/button&gt;</span>
+       &lt;/div&gt;
+ 
+       &lt;div class=&quot;row&quot;&gt;
+<span class="del">-        &lt;span class=&quot;lbl&quot;&gt;Size&lt;/span&gt;</span>
+<span class="del">-        &lt;select name=&quot;size&quot;&gt;</span>
+<span class="add">+        &lt;label class=&quot;lbl&quot; for=&quot;size&quot;&gt;Size&lt;/label&gt;</span>
+<span class="add">+        &lt;select name=&quot;size&quot; id=&quot;size&quot;&gt;</span>
+           &lt;option&gt;XS&lt;/option&gt;&lt;option&gt;S&lt;/option&gt;&lt;option selected&gt;M&lt;/option&gt;
+           &lt;option&gt;L&lt;/option&gt;&lt;option&gt;XL&lt;/option&gt;&lt;option&gt;XXL&lt;/option&gt;
+<span class="hd">@@ -78,11 +83,11 @@</span>
+ 
+       &lt;div class=&quot;row&quot;&gt;
+<span class="del">-        &lt;span class=&quot;lbl&quot;&gt;Quantity&lt;/span&gt;</span>
+<span class="del">-        &lt;input type=&quot;number&quot; name=&quot;qty&quot; value=&quot;1&quot; min=&quot;1&quot; max=&quot;9&quot;&gt;</span>
+<span class="add">+        &lt;label class=&quot;lbl&quot; for=&quot;qty&quot;&gt;Quantity&lt;/label&gt;</span>
+<span class="add">+        &lt;input type=&quot;number&quot; name=&quot;qty&quot; id=&quot;qty&quot; value=&quot;1&quot; min=&quot;1&quot; max=&quot;9&quot;&gt;</span>
+       &lt;/div&gt;
+ 
+       &lt;div class=&quot;buy&quot;&gt;
+<span class="del">-        &lt;button class=&quot;add&quot;&gt;Add to bag&lt;/button&gt;</span>
+<span class="del">-        &lt;button class=&quot;wish&quot;&gt;&lt;svg width=&quot;17&quot; height=&quot;17&quot; viewBox=&quot;0 0 17 17&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8.5 15S1.5 10.6 1.5 6.1A3.6 3.6 0 018.5 4.4 3.6 3.6 0 0115.5 6.1C15.5 10.6 8.5 15 8.5 15z&quot; fill=&quot;none&quot; stroke=&quot;#1f2124&quot; stroke-width=&quot;1.4&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="add">+        &lt;button type=&quot;button&quot; class=&quot;add&quot;&gt;Add to bag&lt;/button&gt;</span>
+<span class="add">+        &lt;button type=&quot;button&quot; class=&quot;wish&quot; aria-label=&quot;Add to wishlist&quot;&gt;&lt;svg width=&quot;17&quot; height=&quot;17&quot; viewBox=&quot;0 0 17 17&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8.5 15S1.5 10.6 1.5 6.1A3.6 3.6 0 018.5 4.4 3.6 3.6 0 0115.5 6.1C15.5 10.6 8.5 15 8.5 15z&quot; fill=&quot;none&quot; stroke=&quot;#1f2124&quot; stroke-width=&quot;1.4&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+       &lt;/div&gt;
+ </pre>
+</details>
+</div>
+<div class="case">
+<h2>Webinar replay page with video and embeds <span class="badge ok">shippable</span></h2>
+<p class="sub">Marketing engineer publishing gated content &middot; 15 failing elements &rarr; 0 &middot; 100% resolved</p>
+<h3>Verification</h3><ul class='gates'>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>content_preserved</strong> &mdash; 100.0% of visible words retained (133 of 133)</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>affordances_preserved</strong> &mdash; every link target, media source, form field and control label survived</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>no_new_violations</strong> &mdash; no new rules failing</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>visually_faithful</strong> &mdash; 0.10% pixels changed, height +0.0%</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>made_progress</strong> &mdash; 15 of 15 violation nodes resolved</span></li>
+</ul>
+<div class="shots">
+<figure><img src="07-webinar-replay/before.png" alt="The page before remediation"><figcaption>Before</figcaption></figure>
+<figure><img src="07-webinar-replay/after.png" alt="The page after remediation"><figcaption>After</figcaption></figure>
+</div>
+<h3>What was fixed</h3>
+<table><thead><tr><th>Rule</th><th>Requirement</th><th>Success criterion</th><th class="num">Before</th><th class="num">After</th><th>Status</th></tr></thead><tbody><tr><td><code>button-name</code></td><td>Buttons must have discernible text</td><td>4.1.2 Name, Role, Value</td><td class="num">2</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>color-contrast</code></td><td>Elements must meet minimum color contrast ratio thresholds</td><td>1.4.3 Contrast (Minimum)</td><td class="num">9</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>frame-title</code></td><td>Frames must have an accessible name</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>image-alt</code></td><td>Images must have alternative text</td><td>1.1.1 Non-text Content</td><td class="num">3</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr></tbody></table>
+<h3>Engineer's note</h3>
+<div class="summary"><p>```html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Replay: Warehouse cost control - Northwind&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+  .wrap{max-width:900px;margin:0 auto;padding:40px 24px 72px}
+  .kick{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#666;margin:0 0 10px}
+  h1{font-size:32px;margin:0 0 10px;letter-spacing:-0.01em}
+  .meta{color:#666;font-size:14px;margin:0 0 26px}
+  video{width:100%;height:420px;background:#12161b;border-radius:10px;display:block}
+  .under{display:flex;gap:12px;align-items:center;margin:14px 0 34px}
+  .under p{margin:0;font-size:14px;color:#666;margin-right:auto}
+  .pill{border:1px solid #e6e8eb;background:#fff;border-radius:20px;padding:7px 14px;font-size:13px;
+        font-family:inherit;cursor:pointer;color:#3c4650}
+  h2{font-size:20px;margin:34px 0 12px}
+  p.body{font-size:16px;line-height:1.65;margin:0 0 18px;color:#2b3138}
+  .speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0 34px}
+  .sp{border:1px solid #e6e8eb;border-radius:11px;padding:18px;text-align:center}
+  .sp img{width:66px;height:66px;border-radius:50%;background:#eef2f6;margin-bottom:10px}
+  .sp h3{font-size:15px;margin:0 0 3px}
+  .sp p{font-size:13px;color:#666;margin:0}
+  .carousel{border:1px solid #e6e8eb;border-radius:11px;padding</p></div>
+<details><summary>Review the diff</summary>
+<pre><span class="hd">--- before</span>
+<span class="hd">+++ after</span>
+<span class="hd">@@ -8,10 +8,10 @@</span>
+   *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+   .wrap{max-width:900px;margin:0 auto;padding:40px 24px 72px}
+<span class="del">-  .kick{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#b3b3b3;margin:0 0 10px}</span>
+<span class="add">+  .kick{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#666;margin:0 0 10px}</span>
+   h1{font-size:32px;margin:0 0 10px;letter-spacing:-0.01em}
+<span class="del">-  .meta{color:#adadad;font-size:14px;margin:0 0 26px}</span>
+<span class="add">+  .meta{color:#666;font-size:14px;margin:0 0 26px}</span>
+   video{width:100%;height:420px;background:#12161b;border-radius:10px;display:block}
+   .under{display:flex;gap:12px;align-items:center;margin:14px 0 34px}
+<span class="del">-  .under p{margin:0;font-size:14px;color:#adadad;margin-right:auto}</span>
+<span class="add">+  .under p{margin:0;font-size:14px;color:#666;margin-right:auto}</span>
+   .pill{border:1px solid #e6e8eb;background:#fff;border-radius:20px;padding:7px 14px;font-size:13px;
+         font-family:inherit;cursor:pointer;color:#3c4650}
+<span class="hd">@@ -22,5 +22,5 @@</span>
+   .sp img{width:66px;height:66px;border-radius:50%;background:#eef2f6;margin-bottom:10px}
+   .sp h3{font-size:15px;margin:0 0 3px}
+<span class="del">-  .sp p{font-size:13px;color:#adadad;margin:0}</span>
+<span class="add">+  .sp p{font-size:13px;color:#666;margin:0}</span>
+   .carousel{border:1px solid #e6e8eb;border-radius:11px;padding:18px;margin-bottom:34px}
+   .chead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+<span class="hd">@@ -30,5 +30,5 @@</span>
+   .slides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+   .slide{border:1px solid #f0f2f4;border-radius:9px;padding:14px;font-size:14px}
+<span class="del">-  .slide span{display:block;font-size:12px;color:#b3b3b3;margin-bottom:5px}</span>
+<span class="add">+  .slide span{display:block;font-size:12px;color:#666;margin-bottom:5px}</span>
+   .map{margin-top:12px}
+ &lt;/style&gt;
+<span class="hd">@@ -42,4 +42,6 @@</span>
+   &lt;video controls poster=&quot;replay-poster.jpg&quot;&gt;
+     &lt;source src=&quot;replay.mp4&quot; type=&quot;video/mp4&quot;&gt;
+<span class="add">+    &lt;track kind=&quot;captions&quot; src=&quot;replay-captions.vtt&quot; srclang=&quot;en&quot; label=&quot;English&quot; default&gt;</span>
+<span class="add">+    Your browser does not support the video tag. You can download the recording at replay.mp4.</span>
+   &lt;/video&gt;
+ 
+<span class="hd">@@ -57,15 +59,15 @@</span>
+   &lt;div class=&quot;speakers&quot;&gt;
+     &lt;div class=&quot;sp&quot;&gt;
+<span class="del">-      &lt;img src=&quot;speaker-ellis.jpg&quot; width=&quot;66&quot; height=&quot;66&quot;&gt;</span>
+<span class="add">+      &lt;img src=&quot;speaker-ellis.jpg&quot; width=&quot;66&quot; height=&quot;66&quot; alt=&quot;&quot;&gt;</span>
+       &lt;h3&gt;Marta Ellis&lt;/h3&gt;
+       &lt;p&gt;Head of Data, Corva&lt;/p&gt;
+     &lt;/div&gt;
+     &lt;div class=&quot;sp&quot;&gt;
+<span class="del">-      &lt;img src=&quot;speaker-okafor.jpg&quot; width=&quot;66&quot; height=&quot;66&quot;&gt;</span>
+<span class="add">+      &lt;img src=&quot;speaker-okafor.jpg&quot; width=&quot;66&quot; height=&quot;66&quot; alt=&quot;&quot;&gt;</span>
+       &lt;h3&gt;Daniel Okafor&lt;/h3&gt;
+       &lt;p&gt;Analytics Engineer, Halden&lt;/p&gt;
+     &lt;/div&gt;
+     &lt;div class=&quot;sp&quot;&gt;
+<span class="del">-      &lt;img src=&quot;speaker-lin.jpg&quot; width=&quot;66&quot; height=&quot;66&quot;&gt;</span>
+<span class="add">+      &lt;img src=&quot;speaker-lin.jpg&quot; width=&quot;66&quot; height=&quot;66&quot; alt=&quot;&quot;&gt;</span>
+       &lt;h3&gt;Wei Lin&lt;/h3&gt;
+       &lt;p&gt;Platform Lead, Northwind&lt;/p&gt;
+<span class="hd">@@ -76,6 +78,6 @@</span>
+     &lt;div class=&quot;chead&quot;&gt;
+       &lt;h2&gt;Chapters&lt;/h2&gt;
+<span class="del">-      &lt;button class=&quot;nav&quot;&gt;&lt;svg width=&quot;11&quot; height=&quot;11&quot; viewBox=&quot;0 0 11 11&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 1L2.5 5.5 7 10&quot; fill=&quot;none&quot; stroke=&quot;#5b6672&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="del">-      &lt;button class=&quot;nav&quot;&gt;&lt;svg width=&quot;11&quot; height=&quot;11&quot; viewBox=&quot;0 0 11 11&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 1l4.5 4.5L4 10&quot; fill=&quot;none&quot; stroke=&quot;#5b6672&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="add">+      &lt;button class=&quot;nav&quot; aria-label=&quot;Previous chapter&quot;&gt;&lt;svg width=&quot;11&quot; height=&quot;11&quot; viewBox=&quot;0 0 11 11&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 1L2.5 5.5 7 10&quot; fill=&quot;none&quot; stroke=&quot;#5b6672&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="add">+      &lt;button class=&quot;nav&quot; aria-label=&quot;Next chapter&quot;&gt;&lt;svg width=&quot;11&quot; height=&quot;11&quot; viewBox=&quot;0 0 11 11&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 1l4.5 4.5L4 10&quot; fill=&quot;none&quot; stroke=&quot;#5b6672&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+     &lt;/div&gt;
+     &lt;div class=&quot;slides&quot;&gt;
+<span class="hd">@@ -89,5 +91,5 @@</span>
+   &lt;p class=&quot;body&quot;&gt;The panel reconvenes in person at the Amsterdam meetup. The venue is below.&lt;/p&gt;
+   &lt;div class=&quot;map&quot;&gt;
+<span class="del">-    &lt;iframe src=&quot;about:blank&quot; width=&quot;100%&quot; height=&quot;230&quot; style=&quot;border:1px solid #e6e8eb;border-radius:9px&quot;&gt;&lt;/iframe&gt;</span>
+<span class="add">+    &lt;iframe src=&quot;about:blank&quot; width=&quot;100%&quot; height=&quot;230&quot; style=&quot;border:1px solid #e6e8eb;border-radius:9px&quot; title=&quot;Map showing the Amsterdam meetup venue&quot;&gt;&lt;/iframe&gt;</span>
+   &lt;/div&gt;
+ &lt;/main&gt;</pre>
+</details>
+</div>
+<div class="case">
+<h2>Usage and billing table <span class="badge ok">shippable</span></h2>
+<p class="sub">Engineer maintaining the account admin area &middot; 18 failing elements &rarr; 0 &middot; 100% resolved</p>
+<h3>Verification</h3><ul class='gates'>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>content_preserved</strong> &mdash; 107.2% of visible words retained (104 of 97)</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>affordances_preserved</strong> &mdash; every link target, media source, form field and control label survived</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>no_new_violations</strong> &mdash; no new rules failing</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>visually_faithful</strong> &mdash; 0.17% pixels changed, height +0.0%</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>made_progress</strong> &mdash; 18 of 18 violation nodes resolved</span></li>
+</ul>
+<div class="shots">
+<figure><img src="08-usage-table/before.png" alt="The page before remediation"><figcaption>Before</figcaption></figure>
+<figure><img src="08-usage-table/after.png" alt="The page after remediation"><figcaption>After</figcaption></figure>
+</div>
+<h3>What was fixed</h3>
+<table><thead><tr><th>Rule</th><th>Requirement</th><th>Success criterion</th><th class="num">Before</th><th class="num">After</th><th>Status</th></tr></thead><tbody><tr><td><code>aria-allowed-attr</code></td><td>Elements must only use supported ARIA attributes</td><td>4.1.2 Name, Role, Value</td><td class="num">3</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>button-name</code></td><td>Buttons must have discernible text</td><td>4.1.2 Name, Role, Value</td><td class="num">3</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>color-contrast</code></td><td>Elements must meet minimum color contrast ratio thresholds</td><td>1.4.3 Contrast (Minimum)</td><td class="num">10</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>label</code></td><td>Form elements must have labels</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>select-name</code></td><td>Select element must have an accessible name</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr></tbody></table>
+<h3>Engineer's note</h3>
+<div class="summary"><p>```html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Usage and billing - Northwind&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#f6f8fa}
+  .wrap{max-width:1060px;margin:0 auto;padding:32px 24px 72px}
+  h1{font-size:24px;margin:0 0 6px}
+  .lede{color:#666;font-size:14px;margin:0 0 24px}
+  .card{background:#fff;border:1px solid #e6e8eb;border-radius:12px;padding:20px}
+  .bar{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+  .search{flex:1;max-width:280px;padding:9px 12px;border:1px solid #d6dade;border-radius:8px;
+          font-size:14px;font-family:inherit}
+  select{padding:9px 12px;border:1px solid #d6dade;border-radius:8px;font-size:14px;font-family:inherit}
+  .export{margin-left:auto;padding:9px 16px;background:#2b71c4;color:#fff;border:0;border-radius:8px;
+          font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #f0f2f4}
+  thead th{font-weight:700;color:#3c4650;border-bottom:2px solid #e6e8eb;background:#fbfcfd}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .sort{border:0;background:transparent;padding:0 0 0 5px;cursor:pointer;vertical-align:middle}
+  .sub{color:#666;font-size:12px;display:block;margin-top:2px}
+  .tag{fo</p></div>
+<details><summary>Review the diff</summary>
+<pre><span class="hd">--- before</span>
+<span class="hd">+++ after</span>
+<span class="hd">@@ -9,5 +9,5 @@</span>
+   .wrap{max-width:1060px;margin:0 auto;padding:32px 24px 72px}
+   h1{font-size:24px;margin:0 0 6px}
+<span class="del">-  .lede{color:#a8a8a8;font-size:14px;margin:0 0 24px}</span>
+<span class="add">+  .lede{color:#666;font-size:14px;margin:0 0 24px}</span>
+   .card{background:#fff;border:1px solid #e6e8eb;border-radius:12px;padding:20px}
+   .bar{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+<span class="hd">@@ -15,16 +15,18 @@</span>
+           font-size:14px;font-family:inherit}
+   select{padding:9px 12px;border:1px solid #d6dade;border-radius:8px;font-size:14px;font-family:inherit}
+<span class="del">-  .export{margin-left:auto;padding:9px 16px;background:#2f7ed8;color:#fff;border:0;border-radius:8px;</span>
+<span class="add">+  .export{margin-left:auto;padding:9px 16px;background:#2b71c4;color:#fff;border:0;border-radius:8px;</span>
+           font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+   table{width:100%;border-collapse:collapse;font-size:14px}
+   th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #f0f2f4}
+<span class="del">-  thead td{font-weight:700;color:#3c4650;border-bottom:2px solid #e6e8eb;background:#fbfcfd}</span>
+<span class="add">+  thead th{font-weight:700;color:#3c4650;border-bottom:2px solid #e6e8eb;background:#fbfcfd}</span>
+   .num{text-align:right;font-variant-numeric:tabular-nums}
+   .sort{border:0;background:transparent;padding:0 0 0 5px;cursor:pointer;vertical-align:middle}
+<span class="del">-  .sub{color:#b0b0b0;font-size:12px;display:block;margin-top:2px}</span>
+<span class="del">-  .tag{font-size:12px;padding:2px 8px;border-radius:20px;background:#eef6ff;color:#8ab6e8}</span>
+<span class="del">-  .tag.over{background:#fff2f2;color:#eda2a2}</span>
+<span class="del">-  tfoot td{font-weight:700;border-top:2px solid #e6e8eb;border-bottom:0}</span>
+<span class="del">-  .note{font-size:13px;color:#b0b0b0;margin:16px 0 0}</span>
+<span class="add">+  .sub{color:#666;font-size:12px;display:block;margin-top:2px}</span>
+<span class="add">+  .tag{font-size:12px;padding:2px 8px;border-radius:20px;background:#eef6ff;color:#1a5fb4}</span>
+<span class="add">+  .tag.over{background:#fff2f2;color:#b3261e}</span>
+<span class="add">+  tfoot td,tfoot th{font-weight:700;border-top:2px solid #e6e8eb;border-bottom:0}</span>
+<span class="add">+  .note{font-size:13px;color:#666;margin:16px 0 0}</span>
+<span class="add">+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;</span>
+<span class="add">+           clip:rect(0,0,0,0);white-space:nowrap;border:0}</span>
+ &lt;/style&gt;
+ &lt;/head&gt;
+<span class="hd">@@ -36,28 +38,29 @@</span>
+   &lt;div class=&quot;card&quot;&gt;
+     &lt;div class=&quot;bar&quot;&gt;
+<span class="del">-      &lt;span style=&quot;font-size:13px;font-weight:600;color:#3c4650&quot;&gt;Filter by workspace&lt;/span&gt;&lt;input type=&quot;text&quot; class=&quot;search&quot; name=&quot;q&quot;&gt;</span>
+<span class="del">-      &lt;select name=&quot;period&quot;&gt;</span>
+<span class="add">+      &lt;label for=&quot;workspace-filter&quot; style=&quot;font-size:13px;font-weight:600;color:#3c4650&quot;&gt;Filter by workspace&lt;/label&gt;&lt;input type=&quot;text&quot; class=&quot;search&quot; name=&quot;q&quot; id=&quot;workspace-filter&quot;&gt;</span>
+<span class="add">+      &lt;select name=&quot;period&quot; id=&quot;period&quot; aria-label=&quot;Billing period&quot;&gt;</span>
+         &lt;option&gt;March 2026&lt;/option&gt;
+         &lt;option&gt;February 2026&lt;/option&gt;
+         &lt;option&gt;January 2026&lt;/option&gt;
+       &lt;/select&gt;
+<span class="del">-      &lt;button class=&quot;export&quot;&gt;Export CSV&lt;/button&gt;</span>
+<span class="add">+      &lt;button class=&quot;export&quot; type=&quot;button&quot;&gt;Export CSV&lt;/button&gt;</span>
+     &lt;/div&gt;
+ 
+     &lt;table&gt;
+<span class="add">+      &lt;caption class=&quot;sr-only&quot;&gt;Usage and billing by workspace, March 2026&lt;/caption&gt;</span>
+       &lt;thead&gt;
+         &lt;tr&gt;
+<span class="del">-          &lt;td aria-sort=&quot;none&quot;&gt;Workspace</span>
+<span class="del">-            &lt;button class=&quot;sort&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4.5 1v7M2 5.5l2.5 2.5L7 5.5&quot; stroke=&quot;#8a949e&quot; stroke-width=&quot;1.3&quot; fill=&quot;none&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="del">-          &lt;/td&gt;</span>
+<span class="del">-          &lt;td&gt;Plan&lt;/td&gt;</span>
+<span class="del">-          &lt;td class=&quot;num&quot;&gt;Builder seats&lt;/td&gt;</span>
+<span class="del">-          &lt;td class=&quot;num&quot; aria-sort=&quot;none&quot;&gt;Queries</span>
+<span class="del">-            &lt;button class=&quot;sort&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4.5 1v7M2 5.5l2.5 2.5L7 5.5&quot; stroke=&quot;#8a949e&quot; stroke-width=&quot;1.3&quot; fill=&quot;none&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="del">-          &lt;/td&gt;</span>
+<span class="del">-          &lt;td class=&quot;num&quot;&gt;Compute hours&lt;/td&gt;</span>
+<span class="del">-          &lt;td class=&quot;num&quot; aria-sort=&quot;none&quot;&gt;Amount</span>
+<span class="del">-            &lt;button class=&quot;sort&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4.5 1v7M2 5.5l2.5 2.5L7 5.5&quot; stroke=&quot;#8a949e&quot; stroke-width=&quot;1.3&quot; fill=&quot;none&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="del">-          &lt;/td&gt;</span>
+<span class="add">+          &lt;th scope=&quot;col&quot; aria-sort=&quot;none&quot;&gt;Workspace</span>
+<span class="add">+            &lt;button class=&quot;sort&quot; type=&quot;button&quot; aria-label=&quot;Sort by Workspace&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4.5 1v7M2 5.5l2.5 2.5L7 5.5&quot; stroke=&quot;#8a949e&quot; stroke-width=&quot;1.3&quot; fill=&quot;none&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="add">+          &lt;/th&gt;</span>
+<span class="add">+          &lt;th scope=&quot;col&quot;&gt;Plan&lt;/th&gt;</span>
+<span class="add">+          &lt;th scope=&quot;col&quot; class=&quot;num&quot;&gt;Builder seats&lt;/th&gt;</span>
+<span class="add">+          &lt;th scope=&quot;col&quot; class=&quot;num&quot; aria-sort=&quot;none&quot;&gt;Queries</span>
+<span class="add">+            &lt;button class=&quot;sort&quot; type=&quot;button&quot; aria-label=&quot;Sort by Queries&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4.5 1v7M2 5.5l2.5 2.5L7 5.5&quot; stroke=&quot;#8a949e&quot; stroke-width=&quot;1.3&quot; fill=&quot;none&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="add">+          &lt;/th&gt;</span>
+<span class="add">+          &lt;th scope=&quot;col&quot; class=&quot;num&quot;&gt;Compute hours&lt;/th&gt;</span>
+<span class="add">+          &lt;th scope=&quot;col&quot; class=&quot;num&quot; aria-sort=&quot;none&quot;&gt;Amount</span>
+<span class="add">+            &lt;button class=&quot;sort&quot; type=&quot;button&quot; aria-label=&quot;Sort by Amount&quot;&gt;&lt;svg width=&quot;9&quot; height=&quot;9&quot; viewBox=&quot;0 0 9 9&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4.5 1v7M2 5.5l2.5 2.5L7 5.5&quot; stroke=&quot;#8a949e&quot; stroke-width=&quot;1.3&quot; fill=&quot;none&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="add">+          &lt;/th&gt;</span>
+         &lt;/tr&gt;
+       &lt;/thead&gt;
+<span class="hd">@@ -106,5 +109,5 @@</span>
+       &lt;tfoot&gt;
+         &lt;tr&gt;
+<span class="del">-          &lt;td&gt;Total&lt;/td&gt;&lt;td&gt;&lt;/td&gt;</span>
+<span class="add">+          &lt;th scope=&quot;row&quot;&gt;Total&lt;/th&gt;&lt;td&gt;&lt;/td&gt;</span>
+           &lt;td class=&quot;num&quot;&gt;39&lt;/td&gt;
+           &lt;td class=&quot;num&quot;&gt;1,657,240&lt;/td&gt;</pre>
+</details>
+</div>
+<div class="case">
+<h2>Sign-in page with SSO options <span class="badge ok">shippable</span></h2>
+<p class="sub">Platform engineer who owns authentication &middot; 18 failing elements &rarr; 0 &middot; 100% resolved</p>
+<h3>Verification</h3><ul class='gates'>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>content_preserved</strong> &mdash; 100.0% of visible words retained (64 of 64)</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>affordances_preserved</strong> &mdash; every link target, media source, form field and control label survived</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>no_new_violations</strong> &mdash; no new rules failing</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>visually_faithful</strong> &mdash; 0.15% pixels changed, height +0.0%</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>made_progress</strong> &mdash; 18 of 18 violation nodes resolved</span></li>
+</ul>
+<div class="shots">
+<figure><img src="09-login-page/before.png" alt="The page before remediation"><figcaption>Before</figcaption></figure>
+<figure><img src="09-login-page/after.png" alt="The page after remediation"><figcaption>After</figcaption></figure>
+</div>
+<h3>What was fixed</h3>
+<table><thead><tr><th>Rule</th><th>Requirement</th><th>Success criterion</th><th class="num">Before</th><th class="num">After</th><th>Status</th></tr></thead><tbody><tr><td><code>autocomplete-valid</code></td><td>autocomplete attribute must be used correctly</td><td>1.3.5 Identify Input Purpose</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>button-name</code></td><td>Buttons must have discernible text</td><td>4.1.2 Name, Role, Value</td><td class="num">4</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>color-contrast</code></td><td>Elements must meet minimum color contrast ratio thresholds</td><td>1.4.3 Contrast (Minimum)</td><td class="num">7</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>image-alt</code></td><td>Images must have alternative text</td><td>1.1.1 Non-text Content</td><td class="num">4</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>label</code></td><td>Form elements must have labels</td><td>4.1.2 Name, Role, Value</td><td class="num">2</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr></tbody></table>
+<h3>Engineer's note</h3>
+<div class="summary"><p>```html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Sign in - Northwind&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box} body{margin:0;background:#fff;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;
+        display:flex;min-height:100vh}
+  .left{flex:1;display:flex;align-items:center;justify-content:center;padding:40px}
+  .right{width:44%;background:#eef4fb;display:flex;align-items:center;justify-content:center;padding:40px}
+  .box{width:100%;max-width:360px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;margin-bottom:30px}
+  h1{font-size:24px;margin:0 0 6px}
+  .lede{color:#707070;font-size:14px;margin:0 0 26px}
+  .row{margin-bottom:15px;position:relative}
+  .lbl{display:block;font-size:13px;font-weight:600;color:#3c4650;margin-bottom:6px}
+  input[type=email],input[type=password]{width:100%;padding:11px 12px;border:1px solid #d6dade;
+        border-radius:8px;font-size:15px;font-family:inherit}
+  .peek{position:absolute;right:9px;top:31px;border:0;background:transparent;padding:5px;cursor:pointer}
+  .alert{background:#fdf1f1;border:1px solid #f7dcdc;border-radius:8px;padding:10px 12px;
+         font-size:13px;color:#b3261e;margin-bottom:16px}
+  .between{display:flex;align-items:center;justify-content:space-between;margin:14px 0 20px;font-size:13px}
+  .between label{display:flex;gap:7px;align-items:center;color:#3c4650}
+  .between a{col</p></div>
+<details><summary>Review the diff</summary>
+<pre><span class="hd">--- before</span>
+<span class="hd">+++ after</span>
+<span class="hd">@@ -13,5 +13,5 @@</span>
+   .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;margin-bottom:30px}
+   h1{font-size:24px;margin:0 0 6px}
+<span class="del">-  .lede{color:#a6a6a6;font-size:14px;margin:0 0 26px}</span>
+<span class="add">+  .lede{color:#707070;font-size:14px;margin:0 0 26px}</span>
+   .row{margin-bottom:15px;position:relative}
+   .lbl{display:block;font-size:13px;font-weight:600;color:#3c4650;margin-bottom:6px}
+<span class="hd">@@ -20,18 +20,18 @@</span>
+   .peek{position:absolute;right:9px;top:31px;border:0;background:transparent;padding:5px;cursor:pointer}
+   .alert{background:#fdf1f1;border:1px solid #f7dcdc;border-radius:8px;padding:10px 12px;
+<span class="del">-         font-size:13px;color:#eb9a9a;margin-bottom:16px}</span>
+<span class="add">+         font-size:13px;color:#b3261e;margin-bottom:16px}</span>
+   .between{display:flex;align-items:center;justify-content:space-between;margin:14px 0 20px;font-size:13px}
+   .between label{display:flex;gap:7px;align-items:center;color:#3c4650}
+<span class="del">-  .between a{color:#9fbfe4;text-decoration:none}</span>
+<span class="del">-  .go{width:100%;padding:12px;background:#2f7ed8;color:#fff;border:0;border-radius:8px;font-size:15px;</span>
+<span class="add">+  .between a{color:#2f6fb0;text-decoration:none}</span>
+<span class="add">+  .go{width:100%;padding:12px;background:#1f6fbf;color:#fff;border:0;border-radius:8px;font-size:15px;</span>
+       font-weight:600;font-family:inherit;cursor:pointer}
+<span class="del">-  .or{display:flex;align-items:center;gap:12px;margin:22px 0;color:#b8b8b8;font-size:12px}</span>
+<span class="add">+  .or{display:flex;align-items:center;gap:12px;margin:22px 0;color:#6b6b6b;font-size:12px}</span>
+   .or:before,.or:after{content:&quot;&quot;;flex:1;height:1px;background:#eceff2}
+   .sso{display:flex;gap:10px}
+   .sso button{flex:1;padding:10px;border:1px solid #e0e4e8;background:#fff;border-radius:8px;cursor:pointer;
+        display:inline-flex;align-items:center;justify-content:center}
+<span class="del">-  .foot{font-size:13px;color:#a6a6a6;margin-top:26px;text-align:center}</span>
+<span class="add">+  .foot{font-size:13px;color:#707070;margin-top:26px;text-align:center}</span>
+   blockquote{max-width:340px;margin:0;font-size:19px;line-height:1.5;color:#2b3138}
+<span class="del">-  .who{font-size:13px;color:#8fa6c0;margin-top:16px}</span>
+<span class="add">+  .who{font-size:13px;color:#3f5b76;margin-top:16px}</span>
+ &lt;/style&gt;
+ &lt;/head&gt;
+<span class="hd">@@ -39,19 +39,19 @@</span>
+ &lt;main class=&quot;left&quot;&gt;
+   &lt;div class=&quot;box&quot;&gt;
+<span class="del">-    &lt;p class=&quot;brand&quot;&gt;&lt;img src=&quot;logo.svg&quot; width=&quot;22&quot; height=&quot;22&quot;&gt; Northwind&lt;/p&gt;</span>
+<span class="add">+    &lt;p class=&quot;brand&quot;&gt;&lt;img src=&quot;logo.svg&quot; width=&quot;22&quot; height=&quot;22&quot; alt=&quot;&quot;&gt; Northwind&lt;/p&gt;</span>
+     &lt;h1&gt;Sign in&lt;/h1&gt;
+     &lt;p class=&quot;lede&quot;&gt;Use the email address your workspace was created with.&lt;/p&gt;
+ 
+<span class="del">-    &lt;div class=&quot;alert&quot;&gt;That password did not match. Two attempts remaining.&lt;/div&gt;</span>
+<span class="add">+    &lt;div class=&quot;alert&quot; id=&quot;pwd-error&quot; role=&quot;alert&quot; aria-atomic=&quot;true&quot;&gt;That password did not match. Two attempts remaining.&lt;/div&gt;</span>
+ 
+     &lt;form action=&quot;#&quot; method=&quot;post&quot;&gt;
+       &lt;div class=&quot;row&quot;&gt;
+<span class="del">-        &lt;span class=&quot;lbl&quot;&gt;Email&lt;/span&gt;</span>
+<span class="del">-        &lt;input type=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;user-name&quot;&gt;</span>
+<span class="add">+        &lt;label class=&quot;lbl&quot; for=&quot;email&quot;&gt;Email&lt;/label&gt;</span>
+<span class="add">+        &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;email&quot;&gt;</span>
+       &lt;/div&gt;
+       &lt;div class=&quot;row&quot;&gt;
+<span class="del">-        &lt;span class=&quot;lbl&quot;&gt;Password&lt;/span&gt;</span>
+<span class="del">-        &lt;input type=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;current-password&quot;&gt;</span>
+<span class="del">-        &lt;button class=&quot;peek&quot;&gt;&lt;svg width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 15 15&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M1 7.5S3.6 3 7.5 3 14 7.5 14 7.5 11.4 12 7.5 12 1 7.5 1 7.5z&quot; fill=&quot;none&quot; stroke=&quot;#8a949e&quot; stroke-width=&quot;1.3&quot;/&gt;&lt;circle cx=&quot;7.5&quot; cy=&quot;7.5&quot; r=&quot;1.9&quot; fill=&quot;#8a949e&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="add">+        &lt;label class=&quot;lbl&quot; for=&quot;password&quot;&gt;Password&lt;/label&gt;</span>
+<span class="add">+        &lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot; autocomplete=&quot;current-password&quot; aria-describedby=&quot;pwd-error&quot; aria-invalid=&quot;true&quot;&gt;</span>
+<span class="add">+        &lt;button type=&quot;button&quot; class=&quot;peek&quot; aria-label=&quot;Show password&quot;&gt;&lt;svg width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 15 15&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M1 7.5S3.6 3 7.5 3 14 7.5 14 7.5 11.4 12 7.5 12 1 7.5 1 7.5z&quot; fill=&quot;none&quot; stroke=&quot;#8a949e&quot; stroke-width=&quot;1.3&quot;/&gt;&lt;circle cx=&quot;7.5&quot; cy=&quot;7.5&quot; r=&quot;1.9&quot; fill=&quot;#8a949e&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+       &lt;/div&gt;
+ 
+<span class="hd">@@ -61,12 +61,12 @@</span>
+       &lt;/div&gt;
+ 
+<span class="del">-      &lt;button class=&quot;go&quot;&gt;Sign in&lt;/button&gt;</span>
+<span class="add">+      &lt;button class=&quot;go&quot; type=&quot;submit&quot;&gt;Sign in&lt;/button&gt;</span>
+     &lt;/form&gt;
+ 
+     &lt;div class=&quot;or&quot;&gt;or continue with&lt;/div&gt;
+     &lt;div class=&quot;sso&quot;&gt;
+<span class="del">-      &lt;button&gt;&lt;img src=&quot;google.svg&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;/button&gt;</span>
+<span class="del">-      &lt;button&gt;&lt;img src=&quot;microsoft.svg&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;/button&gt;</span>
+<span class="del">-      &lt;button&gt;&lt;img src=&quot;okta.svg&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;/button&gt;</span>
+<span class="add">+      &lt;button type=&quot;button&quot; aria-label=&quot;Continue with Google&quot;&gt;&lt;img src=&quot;google.svg&quot; width=&quot;18&quot; height=&quot;18&quot; alt=&quot;&quot;&gt;&lt;/button&gt;</span>
+<span class="add">+      &lt;button type=&quot;button&quot; aria-label=&quot;Continue with Microsoft&quot;&gt;&lt;img src=&quot;microsoft.svg&quot; width=&quot;18&quot; height=&quot;18&quot; alt=&quot;&quot;&gt;&lt;/button&gt;</span>
+<span class="add">+      &lt;button type=&quot;button&quot; aria-label=&quot;Continue with Okta&quot;&gt;&lt;img src=&quot;okta.svg&quot; width=&quot;18&quot; height=&quot;18&quot; alt=&quot;&quot;&gt;&lt;/button&gt;</span>
+     &lt;/div&gt;
+ </pre>
+</details>
+</div>
+<div class="case">
+<h2>Careers listing page <span class="badge ok">shippable</span></h2>
+<p class="sub">Engineer maintaining the company website &middot; 24 failing elements &rarr; 0 &middot; 100% resolved</p>
+<h3>Verification</h3><ul class='gates'>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>content_preserved</strong> &mdash; 102.2% of visible words retained (138 of 135)</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>affordances_preserved</strong> &mdash; every link target, media source, form field and control label survived</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>no_new_violations</strong> &mdash; no new rules failing</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>visually_faithful</strong> &mdash; 0.65% pixels changed, height +0.0%</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>made_progress</strong> &mdash; 24 of 24 violation nodes resolved</span></li>
+</ul>
+<div class="shots">
+<figure><img src="10-careers-list/before.png" alt="The page before remediation"><figcaption>Before</figcaption></figure>
+<figure><img src="10-careers-list/after.png" alt="The page after remediation"><figcaption>After</figcaption></figure>
+</div>
+<h3>What was fixed</h3>
+<table><thead><tr><th>Rule</th><th>Requirement</th><th>Success criterion</th><th class="num">Before</th><th class="num">After</th><th>Status</th></tr></thead><tbody><tr><td><code>color-contrast</code></td><td>Elements must meet minimum color contrast ratio thresholds</td><td>1.4.3 Contrast (Minimum)</td><td class="num">17</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>image-alt</code></td><td>Images must have alternative text</td><td>1.1.1 Non-text Content</td><td class="num">3</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>list</code></td><td>&lt;ul&gt; and &lt;ol&gt; must only directly contain &lt;li&gt;, &lt;script&gt; or &lt;template&gt; elements</td><td>1.3.1 Info and Relationships</td><td class="num">3</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>select-name</code></td><td>Select element must have an accessible name</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr></tbody></table>
+<h3>Engineer's note</h3>
+<div class="summary"><p>```html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Open roles - Northwind Analytics&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+  .wrap{max-width:940px;margin:0 auto;padding:44px 24px 80px}
+  h1{font-size:34px;margin:0 0 10px;letter-spacing:-0.01em}
+  .lede{font-size:17px;color:#5c6570;margin:0 0 28px;line-height:1.6;max-width:640px}
+  .photos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:36px}
+  .photos img{width:100%;height:180px;object-fit:cover;border-radius:10px;background:#eef2f6}
+  .filters{display:flex;gap:10px;align-items:center;margin-bottom:24px;flex-wrap:wrap}
+  .chip{border:1px solid #e0e4e8;background:#fff;border-radius:20px;padding:7px 15px;font-size:13px;
+        font-family:inherit;cursor:pointer;color:#3c4650}
+  .chip.on{background:#1b1f24;color:#fff;border-color:#1b1f24}
+  select{padding:8px 12px;border:1px solid #d6dade;border-radius:8px;font-size:13px;font-family:inherit;margin-left:auto}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .dept{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5c6570;
+        margin:30px 0 10px}
+  .roles{list-style:none;padding:0;margin:0}
+  .role{display:flex;align-items:center;gap:16px;pa</p></div>
+<details><summary>Review the diff</summary>
+<pre><span class="hd">--- before</span>
+<span class="hd">+++ after</span>
+<span class="hd">@@ -9,5 +9,5 @@</span>
+   .wrap{max-width:940px;margin:0 auto;padding:44px 24px 80px}
+   h1{font-size:34px;margin:0 0 10px;letter-spacing:-0.01em}
+<span class="del">-  .lede{font-size:17px;color:#a5a5a5;margin:0 0 28px;line-height:1.6;max-width:640px}</span>
+<span class="add">+  .lede{font-size:17px;color:#5c6570;margin:0 0 28px;line-height:1.6;max-width:640px}</span>
+   .photos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:36px}
+   .photos img{width:100%;height:180px;object-fit:cover;border-radius:10px;background:#eef2f6}
+<span class="hd">@@ -17,14 +17,17 @@</span>
+   .chip.on{background:#1b1f24;color:#fff;border-color:#1b1f24}
+   select{padding:8px 12px;border:1px solid #d6dade;border-radius:8px;font-size:13px;font-family:inherit;margin-left:auto}
+<span class="del">-  .dept{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#b5b5b5;</span>
+<span class="add">+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</span>
+<span class="add">+  .dept{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5c6570;</span>
+         margin:30px 0 10px}
+   .roles{list-style:none;padding:0;margin:0}
+   .role{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid #e6e8eb;
+<span class="del">-        border-radius:11px;margin-bottom:10px;text-decoration:none;color:inherit}</span>
+<span class="del">-  .role h2{font-size:16px;margin:0 0 3px}</span>
+<span class="del">-  .role p{font-size:13px;color:#a5a5a5;margin:0}</span>
+<span class="del">-  .role .apply{margin-left:auto;padding:8px 16px;background:#2f7ed8;color:#fff;border:0;border-radius:7px;</span>
+<span class="del">-        font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}</span>
+<span class="del">-  .note{margin-top:34px;font-size:14px;color:#a5a5a5;line-height:1.6}</span>
+<span class="add">+        border-radius:11px;margin-bottom:10px}</span>
+<span class="add">+  .role h3{font-size:16px;margin:0 0 3px}</span>
+<span class="add">+  .role h3 a{color:inherit;text-decoration:none}</span>
+<span class="add">+  .role h3 a:hover,.role h3 a:focus{text-decoration:underline}</span>
+<span class="add">+  .role p{font-size:13px;color:#5c6570;margin:0}</span>
+<span class="add">+  .role .apply{margin-left:auto;padding:8px 16px;background:#1f6fbf;color:#fff;border:0;border-radius:7px;</span>
+<span class="add">+        font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block}</span>
+<span class="add">+  .note{margin-top:34px;font-size:14px;color:#5c6570;line-height:1.6}</span>
+ &lt;/style&gt;
+ &lt;/head&gt;
+<span class="hd">@@ -36,15 +39,16 @@</span>
+ 
+   &lt;div class=&quot;photos&quot;&gt;
+<span class="del">-    &lt;img src=&quot;office-lisbon.jpg&quot;&gt;</span>
+<span class="del">-    &lt;img src=&quot;team-offsite.jpg&quot;&gt;</span>
+<span class="del">-    &lt;img src=&quot;desk-setup.jpg&quot;&gt;</span>
+<span class="add">+    &lt;img src=&quot;office-lisbon.jpg&quot; alt=&quot;Northwind Analytics office in Lisbon&quot;&gt;</span>
+<span class="add">+    &lt;img src=&quot;team-offsite.jpg&quot; alt=&quot;The Northwind Analytics team at a company offsite&quot;&gt;</span>
+<span class="add">+    &lt;img src=&quot;desk-setup.jpg&quot; alt=&quot;A team member&#x27;s desk setup&quot;&gt;</span>
+   &lt;/div&gt;
+ 
+   &lt;div class=&quot;filters&quot;&gt;
+<span class="del">-    &lt;button class=&quot;chip on&quot;&gt;All teams&lt;/button&gt;</span>
+<span class="del">-    &lt;button class=&quot;chip&quot;&gt;Engineering&lt;/button&gt;</span>
+<span class="del">-    &lt;button class=&quot;chip&quot;&gt;Design&lt;/button&gt;</span>
+<span class="del">-    &lt;button class=&quot;chip&quot;&gt;Go to market&lt;/button&gt;</span>
+<span class="del">-    &lt;select name=&quot;loc&quot;&gt;</span>
+<span class="add">+    &lt;button class=&quot;chip on&quot; aria-pressed=&quot;true&quot;&gt;All teams&lt;/button&gt;</span>
+<span class="add">+    &lt;button class=&quot;chip&quot; aria-pressed=&quot;false&quot;&gt;Engineering&lt;/button&gt;</span>
+<span class="add">+    &lt;button class=&quot;chip&quot; aria-pressed=&quot;false&quot;&gt;Design&lt;/button&gt;</span>
+<span class="add">+    &lt;button class=&quot;chip&quot; aria-pressed=&quot;false&quot;&gt;Go to market&lt;/button&gt;</span>
+<span class="add">+    &lt;label for=&quot;location-filter&quot; class=&quot;sr-only&quot;&gt;Filter by location&lt;/label&gt;</span>
+<span class="add">+    &lt;select name=&quot;loc&quot; id=&quot;location-filter&quot;&gt;</span>
+       &lt;option&gt;Any location&lt;/option&gt;
+       &lt;option&gt;Remote, Europe&lt;/option&gt;
+<span class="hd">@@ -54,38 +58,38 @@</span>
+   &lt;/div&gt;
+ 
+<span class="del">-  &lt;p class=&quot;dept&quot;&gt;Engineering&lt;/p&gt;</span>
+<span class="add">+  &lt;h2 class=&quot;dept&quot;&gt;Engineering&lt;/h2&gt;</span>
+   &lt;ul class=&quot;roles&quot;&gt;
+<span class="del">-    &lt;a class=&quot;role&quot; href=&quot;#r1&quot;&gt;</span>
+<span class="del">-      &lt;div&gt;&lt;h2&gt;Senior Backend Engineer, Query&lt;/h2&gt;&lt;p&gt;Remote, Europe &amp;middot; Full time&lt;/p&gt;&lt;/div&gt;</span>
+<span class="del">-      &lt;button class=&quot;apply&quot;&gt;Apply&lt;/button&gt;</span>
+<span class="del">-    &lt;/a&gt;</span>
+<span class="del">-    &lt;a class=&quot;role&quot; href=&quot;#r2&quot;&gt;</span>
+<span class="del">-      &lt;div&gt;&lt;h2&gt;Front-end Engineer, Embeds&lt;/h2&gt;&lt;p&gt;Lisbon or remote &amp;middot; Full time&lt;/p&gt;&lt;/div&gt;</span>
+<span class="del">-      &lt;button class=&quot;apply&quot;&gt;Apply&lt;/button&gt;</span>
+<span class="del">-    &lt;/a&gt;</span>
+<span class="del">-    &lt;a class=&quot;role&quot; href=&quot;#r3&quot;&gt;</span>
+<span class="del">-      &lt;div&gt;&lt;h2&gt;Site Reliability Engineer&lt;/h2&gt;&lt;p&gt;Remote, Europe &amp;middot; Full time&lt;/p&gt;&lt;/div&gt;</span>
+<span class="del">-      &lt;button class=&quot;apply&quot;&gt;Apply&lt;/button&gt;</span>
+<span class="del">-    &lt;/a&gt;</span>
+<span class="add">+    &lt;li class=&quot;role&quot;&gt;</span>
+<span class="add">+      &lt;div&gt;&lt;h3&gt;&lt;a href=&quot;#r1&quot;&gt;Senior Backend Engineer, Query&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Remote, Europe &amp;middot; Full time&lt;/p&gt;&lt;/div&gt;</span>
+<span class="add">+      &lt;a class=&quot;apply&quot; href=&quot;#r1&quot; aria-label=&quot;Apply to Senior Backend Engineer, Query&quot;&gt;Apply&lt;/a&gt;</span>
+<span class="add">+    &lt;/li&gt;</span>
+<span class="add">+    &lt;li class=&quot;role&quot;&gt;</span>
+<span class="add">+      &lt;div&gt;&lt;h3&gt;&lt;a href=&quot;#r2&quot;&gt;Front-end Engineer, Embeds&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Lisbon or remote &amp;middot; Full time&lt;/p&gt;&lt;/div&gt;</span>
+<span class="add">+      &lt;a class=&quot;apply&quot; href=&quot;#r2&quot; aria-label=&quot;Apply to Front-end Engineer, Embeds&quot;&gt;Apply&lt;/a&gt;</span>
+<span class="add">+    &lt;/li&gt;</span>
+<span class="add">+    &lt;li class=&quot;role&quot;&gt;</span>
+<span class="add">+      &lt;div&gt;&lt;h3&gt;&lt;a href=&quot;#r3&quot;&gt;Site Reliability Engineer&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Remote, Europe &amp;middot; Full time&lt;/p&gt;&lt;/div&gt;</span>
+<span class="add">+      &lt;a class=&quot;apply&quot; href=&quot;#r3&quot; aria-label=&quot;Apply to Site Reliability Engineer&quot;&gt;Apply&lt;/a&gt;</span>
+<span class="add">+    &lt;/li&gt;</span>
+   &lt;/ul&gt;
+ 
+<span class="del">-  &lt;p class=&quot;dept&quot;&gt;Design&lt;/p&gt;</span>
+<span class="add">+  &lt;h2 class=&quot;dept&quot;&gt;Design&lt;/h2&gt;</span>
+   &lt;ul class=&quot;roles&quot;&gt;
+<span class="del">-    &lt;a class=&quot;role&quot; href=&quot;#r4&quot;&gt;</span>
+<span class="del">-      &lt;div&gt;&lt;h2&gt;Product Designer, Dashboards&lt;/h2&gt;&lt;p&gt;Berlin or remote &amp;middot; Full time&lt;/p&gt;&lt;/div&gt;</span>
+<span class="del">-      &lt;button class=&quot;apply&quot;&gt;Apply&lt;/button&gt;</span>
+<span class="del">-    &lt;/a&gt;</span>
+<span class="add">+    &lt;li class=&quot;role&quot;&gt;</span>
+<span class="add">+      &lt;div&gt;&lt;h3&gt;&lt;a href=&quot;#r4&quot;&gt;Product Designer, Dashboards&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Berlin or remote &amp;middot; Full time&lt;/p&gt;&lt;/div&gt;</span>
+<span class="add">+      &lt;a class=&quot;apply&quot; href=&quot;#r4&quot; aria-label=&quot;Apply to Product Designer, Dashboards&quot;&gt;Apply&lt;/a&gt;</span>
+<span class="add">+    &lt;/li&gt;</span>
+   &lt;/ul&gt;
+ 
+<span class="del">-  &lt;p class=&quot;dept&quot;&gt;Go to market&lt;/p&gt;</span>
+<span class="add">+  &lt;h2 class=&quot;dept&quot;&gt;Go to market&lt;/h2&gt;</span>
+   &lt;ul class=&quot;roles&quot;&gt;
+<span class="del">-    &lt;a class=&quot;role&quot; href=&quot;#r5&quot;&gt;</span>
+<span class="del">-      &lt;div&gt;&lt;h2&gt;Solutions Engineer, EMEA&lt;/h2&gt;&lt;p&gt;Remote, Europe &amp;middot; Full time&lt;/p&gt;&lt;/div&gt;</span>
+<span class="del">-      &lt;button class=&quot;apply&quot;&gt;Apply&lt;/button&gt;</span>
+<span class="del">-    &lt;/a&gt;</span>
+<span class="del">-    &lt;a class=&quot;role&quot; href=&quot;#r6&quot;&gt;</span>
+<span class="del">-      &lt;div&gt;&lt;h2&gt;Technical Writer&lt;/h2&gt;&lt;p&gt;Remote, Europe &amp;middot; Contract&lt;/p&gt;&lt;/div&gt;</span>
+<span class="del">-      &lt;button class=&quot;apply&quot;&gt;Apply&lt;/button&gt;</span>
+<span class="del">-    &lt;/a&gt;</span>
+<span class="add">+    &lt;li class=&quot;role&quot;&gt;</span>
+<span class="add">+      &lt;div&gt;&lt;h3&gt;&lt;a href=&quot;#r5&quot;&gt;Solutions Engineer, EMEA&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Remote, Europe &amp;middot; Full time&lt;/p&gt;&lt;/div&gt;</span>
+<span class="add">+      &lt;a class=&quot;apply&quot; href=&quot;#r5&quot; aria-label=&quot;Apply to Solutions Engineer, EMEA&quot;&gt;Apply&lt;/a&gt;</span>
+<span class="add">+    &lt;/li&gt;</span>
+<span class="add">+    &lt;li class=&quot;role&quot;&gt;</span>
+<span class="add">+      &lt;div&gt;&lt;h3&gt;&lt;a href=&quot;#r6&quot;&gt;Technical Writer&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Remote, Europe &amp;middot; Contract&lt;/p&gt;&lt;/div&gt;</span>
+<span class="add">+      &lt;a class=&quot;apply&quot; href=&quot;#r6&quot; aria-label=&quot;Apply to Technical Writer&quot;&gt;Apply&lt;/a&gt;</span>
+<span class="add">+    &lt;/li&gt;</span>
+   &lt;/ul&gt;
+ </pre>
+</details>
+</div>
+<div class="case">
+<h2>Help centre with FAQ accordion <span class="badge ok">shippable</span></h2>
+<p class="sub">Support engineer maintaining the self-serve help centre &middot; 12 failing elements &rarr; 0 &middot; 100% resolved</p>
+<h3>Verification</h3><ul class='gates'>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>content_preserved</strong> &mdash; 104.2% of visible words retained (99 of 95)</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>affordances_preserved</strong> &mdash; every link target, media source, form field and control label survived</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>no_new_violations</strong> &mdash; no new rules failing</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>visually_faithful</strong> &mdash; 0.14% pixels changed, height +0.0%</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>made_progress</strong> &mdash; 12 of 12 violation nodes resolved</span></li>
+</ul>
+<div class="shots">
+<figure><img src="11-support-faq/before.png" alt="The page before remediation"><figcaption>Before</figcaption></figure>
+<figure><img src="11-support-faq/after.png" alt="The page after remediation"><figcaption>After</figcaption></figure>
+</div>
+<h3>What was fixed</h3>
+<table><thead><tr><th>Rule</th><th>Requirement</th><th>Success criterion</th><th class="num">Before</th><th class="num">After</th><th>Status</th></tr></thead><tbody><tr><td><code>aria-allowed-attr</code></td><td>Elements must only use supported ARIA attributes</td><td>4.1.2 Name, Role, Value</td><td class="num">4</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>aria-valid-attr-value</code></td><td>ARIA attributes must conform to valid values</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>button-name</code></td><td>Buttons must have discernible text</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>color-contrast</code></td><td>Elements must meet minimum color contrast ratio thresholds</td><td>1.4.3 Contrast (Minimum)</td><td class="num">6</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr></tbody></table>
+<h3>Engineer's note</h3>
+<div class="summary"><p>```html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Help centre - Northwind Support&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+  .hero{background:#f4f7fa;border-bottom:1px solid #e6e8eb;padding:44px 24px}
+  .hero .in{max-width:760px;margin:0 auto;text-align:center}
+  h1{font-size:30px;margin:0 0 8px}
+  .hero p{color:#5b6570;font-size:15px;margin:0 0 22px}
+  .searchbar{display:flex;gap:8px;max-width:460px;margin:0 auto}
+  .searchbar input{flex:1;padding:11px 14px;border:1px solid #d6dade;border-radius:9px;
+        font-size:15px;font-family:inherit}
+  .searchbar button{padding:11px 14px;background:#2f7ed8;border:0;border-radius:9px;cursor:pointer;
+        display:inline-flex;align-items:center}
+  .wrap{max-width:760px;margin:0 auto;padding:36px 24px 80px}
+  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:38px}
+  .cat{border:1px solid #e6e8eb;border-radius:10px;padding:16px;text-align:center;font-size:14px}
+  .cat span{display:block;font-size:12px;color:#5b6570;margin-top:4px}
+  h2{font-size:20px;margin:0 0 14px}
+  .acc{border:1px solid #e6e8eb;border-radius:11px;overflow:hidden}
+  .q{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;
+     border-bottom:1px solid #f0f2f4;font-size:15px;font-weight:600}
+  button.q{width:100%;background:</p></div>
+<details><summary>Review the diff</summary>
+<pre><span class="hd">--- before</span>
+<span class="hd">+++ after</span>
+<span class="hd">@@ -10,5 +10,5 @@</span>
+   .hero .in{max-width:760px;margin:0 auto;text-align:center}
+   h1{font-size:30px;margin:0 0 8px}
+<span class="del">-  .hero p{color:#a9a9a9;font-size:15px;margin:0 0 22px}</span>
+<span class="add">+  .hero p{color:#5b6570;font-size:15px;margin:0 0 22px}</span>
+   .searchbar{display:flex;gap:8px;max-width:460px;margin:0 auto}
+   .searchbar input{flex:1;padding:11px 14px;border:1px solid #d6dade;border-radius:9px;
+<span class="hd">@@ -19,9 +19,11 @@</span>
+   .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:38px}
+   .cat{border:1px solid #e6e8eb;border-radius:10px;padding:16px;text-align:center;font-size:14px}
+<span class="del">-  .cat span{display:block;font-size:12px;color:#adadad;margin-top:4px}</span>
+<span class="add">+  .cat span{display:block;font-size:12px;color:#5b6570;margin-top:4px}</span>
+   h2{font-size:20px;margin:0 0 14px}
+   .acc{border:1px solid #e6e8eb;border-radius:11px;overflow:hidden}
+   .q{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;
+      border-bottom:1px solid #f0f2f4;font-size:15px;font-weight:600}
+<span class="add">+  button.q{width:100%;background:none;border:0;border-bottom:1px solid #f0f2f4;</span>
+<span class="add">+     margin:0;text-align:left;font-family:inherit;color:inherit}</span>
+   .q span{margin-right:auto}
+   .chev{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;
+<span class="hd">@@ -30,10 +32,12 @@</span>
+   .a.hidden{display:none}
+   .a p{margin:0 0 10px}
+<span class="del">-  .a a{color:#9dc0e6}</span>
+<span class="add">+  .a a{color:#1a5fb4;text-decoration:underline}</span>
+   .foot{margin-top:36px;padding:20px;border:1px solid #e6e8eb;border-radius:11px;display:flex;
+         align-items:center;gap:14px}
+<span class="del">-  .foot p{margin:0;font-size:14px;color:#a9a9a9;margin-right:auto}</span>
+<span class="add">+  .foot p{margin:0;font-size:14px;color:#5b6570;margin-right:auto}</span>
+   .foot button{padding:10px 18px;background:#1b1f24;color:#fff;border:0;border-radius:8px;
+         font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+<span class="add">+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;</span>
+<span class="add">+        clip:rect(0,0,0,0);white-space:nowrap;border:0}</span>
+ &lt;/style&gt;
+ &lt;/head&gt;
+<span class="hd">@@ -43,7 +47,8 @@</span>
+     &lt;h1&gt;How can we help?&lt;/h1&gt;
+     &lt;p&gt;Answers to the questions our support team sees most often.&lt;/p&gt;
+<span class="del">-    &lt;div class=&quot;searchbar&quot;&gt;</span>
+<span class="del">-      &lt;input type=&quot;text&quot; name=&quot;q&quot; placeholder=&quot;Search the help centre&quot;&gt;</span>
+<span class="del">-      &lt;button&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;7&quot; cy=&quot;7&quot; r=&quot;5&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;1.7&quot;/&gt;&lt;path d=&quot;M11 11l4 4&quot; stroke=&quot;#fff&quot; stroke-width=&quot;1.7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+<span class="add">+    &lt;div class=&quot;searchbar&quot; role=&quot;search&quot;&gt;</span>
+<span class="add">+      &lt;label for=&quot;help-search&quot; class=&quot;sr-only&quot;&gt;Search the help centre&lt;/label&gt;</span>
+<span class="add">+      &lt;input type=&quot;text&quot; id=&quot;help-search&quot; name=&quot;q&quot; placeholder=&quot;Search the help centre&quot;&gt;</span>
+<span class="add">+      &lt;button type=&quot;button&quot; aria-label=&quot;Search&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;7&quot; cy=&quot;7&quot; r=&quot;5&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;1.7&quot;/&gt;&lt;path d=&quot;M11 11l4 4&quot; stroke=&quot;#fff&quot; stroke-width=&quot;1.7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</span>
+     &lt;/div&gt;
+   &lt;/div&gt;
+<span class="hd">@@ -59,9 +64,9 @@</span>
+   &lt;h2&gt;Frequently asked&lt;/h2&gt;
+   &lt;div class=&quot;acc&quot;&gt;
+<span class="del">-    &lt;div class=&quot;q&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;a1&quot;&gt;</span>
+<span class="add">+    &lt;button type=&quot;button&quot; class=&quot;q&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;a1&quot;&gt;</span>
+       &lt;span&gt;Which warehouses can Northwind connect to?&lt;/span&gt;
+<span class="del">-      &lt;i class=&quot;chev&quot;&gt;&amp;minus;&lt;/i&gt;</span>
+<span class="del">-    &lt;/div&gt;</span>
+<span class="del">-    &lt;div class=&quot;a&quot; id=&quot;ans-1&quot;&gt;</span>
+<span class="add">+      &lt;i class=&quot;chev&quot; aria-hidden=&quot;true&quot;&gt;&amp;minus;&lt;/i&gt;</span>
+<span class="add">+    &lt;/button&gt;</span>
+<span class="add">+    &lt;div class=&quot;a&quot; id=&quot;a1&quot;&gt;</span>
+       &lt;p&gt;Postgres, MySQL, Snowflake, BigQuery, Redshift and Databricks are supported directly. Anything
+       that speaks the Postgres wire protocol will usually work, though we only test the six above.&lt;/p&gt;
+<span class="hd">@@ -69,27 +74,27 @@</span>
+     &lt;/div&gt;
+ 
+<span class="del">-    &lt;div class=&quot;q&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;a2&quot;&gt;</span>
+<span class="add">+    &lt;button type=&quot;button&quot; class=&quot;q&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;a2&quot;&gt;</span>
+       &lt;span&gt;Do viewers count towards our seat limit?&lt;/span&gt;
+<span class="del">-      &lt;i class=&quot;chev&quot;&gt;+&lt;/i&gt;</span>
+<span class="del">-    &lt;/div&gt;</span>
+<span class="del">-    &lt;div class=&quot;a hidden&quot; id=&quot;ans-2&quot;&gt;</span>
+<span class="add">+      &lt;i class=&quot;chev&quot; aria-hidden=&quot;true&quot;&gt;+&lt;/i&gt;</span>
+<span class="add">+    &lt;/button&gt;</span>
+<span class="add">+    &lt;div class=&quot;a hidden&quot; id=&quot;a2&quot;&gt;</span>
+       &lt;p&gt;No. Only builder seats are counted. Anyone who can view a dashboard but not edit it is free
+       on every plan, including Starter.&lt;/p&gt;
+     &lt;/div&gt;
+ 
+<span class="del">-    &lt;div class=&quot;q&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;a3&quot;&gt;</span>
+<span class="add">+    &lt;button type=&quot;button&quot; class=&quot;q&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;a3&quot;&gt;</span>
+       &lt;span&gt;How is query usage measured?&lt;/span&gt;
+<span class="del">-      &lt;i class=&quot;chev&quot;&gt;+&lt;/i&gt;</span>
+<span class="del">-    &lt;/div&gt;</span>
+<span class="del">-    &lt;div class=&quot;a hidden&quot; id=&quot;ans-3&quot;&gt;</span>
+<span class="add">+      &lt;i class=&quot;chev&quot; aria-hidden=&quot;true&quot;&gt;+&lt;/i&gt;</span>
+<span class="add">+    &lt;/button&gt;</span>
+<span class="add">+    &lt;div class=&quot;a hidden&quot; id=&quot;a3&quot;&gt;</span>
+       &lt;p&gt;Every query that reaches your warehouse counts once. Queries served from the Northwind cache
+       are not counted, which is why cache hit rate is worth watching on the usage page.&lt;/p&gt;
+     &lt;/div&gt;
+ 
+<span class="del">-    &lt;div class=&quot;q&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;a4&quot;&gt;</span>
+<span class="add">+    &lt;button type=&quot;button&quot; class=&quot;q&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;a4&quot;&gt;</span>
+       &lt;span&gt;Can we self-host?&lt;/span&gt;
+<span class="del">-      &lt;i class=&quot;chev&quot;&gt;+&lt;/i&gt;</span>
+<span class="del">-    &lt;/div&gt;</span>
+<span class="del">-    &lt;div class=&quot;a hidden&quot; id=&quot;ans-4&quot;&gt;</span>
+<span class="add">+      &lt;i class=&quot;chev&quot; aria-hidden=&quot;true&quot;&gt;+&lt;/i&gt;</span>
+<span class="add">+    &lt;/button&gt;</span>
+<span class="add">+    &lt;div class=&quot;a hidden&quot; id=&quot;a4&quot;&gt;</span>
+       &lt;p&gt;Self-hosting is available on the Scale plan. You run the query layer inside your own network
+       and we host only the metadata service.&lt;/p&gt;
+<span class="hd">@@ -99,5 +104,5 @@</span>
+   &lt;div class=&quot;foot&quot;&gt;
+     &lt;p&gt;Still stuck? Support replies within one business day.&lt;/p&gt;
+<span class="del">-    &lt;button&gt;Contact support&lt;/button&gt;</span>
+<span class="add">+    &lt;button type=&quot;button&quot;&gt;Contact support&lt;/button&gt;</span>
+   &lt;/div&gt;
+ &lt;/main&gt;</pre>
+</details>
+</div>
+<div class="case">
+<h2>Checkout with order summary <span class="badge ok">shippable</span></h2>
+<p class="sub">E-commerce developer responsible for conversion &middot; 26 failing elements &rarr; 0 &middot; 100% resolved</p>
+<h3>Verification</h3><ul class='gates'>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>content_preserved</strong> &mdash; 102.1% of visible words retained (97 of 95)</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>affordances_preserved</strong> &mdash; every link target, media source, form field and control label survived</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>no_new_violations</strong> &mdash; no new rules failing</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>visually_faithful</strong> &mdash; 0.15% pixels changed, height +0.0%</span></li>
+<li><span class="m ok" style="color:var(--ok)">PASS</span><span><strong>made_progress</strong> &mdash; 26 of 26 violation nodes resolved</span></li>
+</ul>
+<div class="shots">
+<figure><img src="12-checkout-summary/before.png" alt="The page before remediation"><figcaption>Before</figcaption></figure>
+<figure><img src="12-checkout-summary/after.png" alt="The page after remediation"><figcaption>After</figcaption></figure>
+</div>
+<h3>What was fixed</h3>
+<table><thead><tr><th>Rule</th><th>Requirement</th><th>Success criterion</th><th class="num">Before</th><th class="num">After</th><th>Status</th></tr></thead><tbody><tr><td><code>aria-required-attr</code></td><td>Required ARIA attributes must be provided</td><td>4.1.2 Name, Role, Value</td><td class="num">3</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>autocomplete-valid</code></td><td>autocomplete attribute must be used correctly</td><td>1.3.5 Identify Input Purpose</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>color-contrast</code></td><td>Elements must meet minimum color contrast ratio thresholds</td><td>1.4.3 Contrast (Minimum)</td><td class="num">12</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>image-alt</code></td><td>Images must have alternative text</td><td>1.1.1 Non-text Content</td><td class="num">2</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>label</code></td><td>Form elements must have labels</td><td>4.1.2 Name, Role, Value</td><td class="num">7</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr><tr><td><code>select-name</code></td><td>Select element must have an accessible name</td><td>4.1.2 Name, Role, Value</td><td class="num">1</td><td class="num">0</td><td><span class="badge ok">resolved</span></td></tr></tbody></table>
+<h3>Engineer's note</h3>
+<div class="summary"><p>```html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Checkout - Ternwood Supply&lt;/title&gt;
+&lt;style&gt;
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2124;background:#fafaf9}
+  .wrap{max-width:960px;margin:0 auto;padding:32px 24px 72px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+  h1{font-size:24px;margin:0 0 20px;grid-column:1/-1}
+  .panel{background:#fff;border:1px solid #e8e8e6;border-radius:12px;padding:22px;margin-bottom:18px}
+  .panel h2{font-size:15px;margin:0 0 16px}
+  .row{margin-bottom:14px}
+  .lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:10px 12px;border:1px solid #dcdcda;
+        border-radius:7px;font-size:15px;font-family:inherit}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ship{border:1px solid #e8e8e6;border-radius:9px;padding:13px;display:flex;gap:11px;align-items:center;
+        margin-bottom:9px;cursor:pointer}
+  .ship:has(input:checked){border-color:#1f2124}
+  .ship:has(input:focus-visible){outline:2px solid #1f2124;outline-offset:2px}
+  .dot{width:16px;height:16px;border-radius:50%;border:1px solid #c9c9c6;flex-shrink:0}
+  .ship input:checked ~ .dot{border:5px solid #1f2124}
+  .ship b{font-size:14px;display:block}
+  .ship span{font-size:13px;color:#6b6b68}
+  .ship em{margin-left:auto;f</p></div>
+<details><summary>Review the diff</summary>
+<pre><span class="hd">--- before</span>
+<span class="hd">+++ after</span>
+<span class="hd">@@ -13,19 +13,20 @@</span>
+   .row{margin-bottom:14px}
+   .lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+<span class="del">-  input[type=text],input[type=email],select{width:100%;padding:10px 12px;border:1px solid #dcdcda;</span>
+<span class="add">+  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:10px 12px;border:1px solid #dcdcda;</span>
+         border-radius:7px;font-size:15px;font-family:inherit}
+   .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+   .ship{border:1px solid #e8e8e6;border-radius:9px;padding:13px;display:flex;gap:11px;align-items:center;
+         margin-bottom:9px;cursor:pointer}
+<span class="del">-  .ship.on{border-color:#1f2124}</span>
+<span class="del">-  .dot{width:16px;height:16px;border-radius:50%;border:1px solid #c9c9c6}</span>
+<span class="del">-  .ship.on .dot{border:5px solid #1f2124}</span>
+<span class="add">+  .ship:has(input:checked){border-color:#1f2124}</span>
+<span class="add">+  .ship:has(input:focus-visible){outline:2px solid #1f2124;outline-offset:2px}</span>
+<span class="add">+  .dot{width:16px;height:16px;border-radius:50%;border:1px solid #c9c9c6;flex-shrink:0}</span>
+<span class="add">+  .ship input:checked ~ .dot{border:5px solid #1f2124}</span>
+   .ship b{font-size:14px;display:block}
+<span class="del">-  .ship span{font-size:13px;color:#adadaa}</span>
+<span class="add">+  .ship span{font-size:13px;color:#6b6b68}</span>
+   .ship em{margin-left:auto;font-style:normal;font-size:14px;font-weight:600}
+   .item{display:flex;gap:13px;align-items:center;padding:11px 0;border-bottom:1px solid #f2f2f0}
+   .item img{width:52px;height:62px;border-radius:6px;background:#f2f2f0;object-fit:cover}
+   .item h3{font-size:14px;margin:0 0 2px}
+<span class="del">-  .item p{font-size:12px;color:#adadaa;margin:0}</span>
+<span class="add">+  .item p{font-size:12px;color:#6b6b68;margin:0}</span>
+   .item .amt{margin-left:auto;font-size:14px;font-weight:600}
+   .qty{display:flex;align-items:center;gap:6px;margin-top:5px}
+<span class="hd">@@ -35,12 +36,14 @@</span>
+   .tot span{margin-left:auto}
+   .tot.grand{font-size:17px;font-weight:700;border-top:1px solid #e8e8e6;margin-top:9px;padding-top:12px}
+<span class="del">-  .muted{color:#adadaa}</span>
+<span class="add">+  .muted{color:#6b6b68}</span>
+   .pay{width:100%;padding:14px;background:#1f2124;color:#fff;border:0;border-radius:8px;font-size:15px;
+        font-weight:600;font-family:inherit;cursor:pointer;margin-top:14px}
+<span class="del">-  .fine{font-size:12px;color:#b8b8b5;margin:12px 0 0;line-height:1.55}</span>
+<span class="add">+  .fine{font-size:12px;color:#6b6b68;margin:12px 0 0;line-height:1.55}</span>
+   .promo{display:flex;gap:8px;margin-top:12px}
+   .promo input{flex:1}
+   .promo button{padding:10px 14px;border:1px solid #dcdcda;background:#fff;border-radius:7px;
+         font-size:14px;font-family:inherit;cursor:pointer}
+<span class="add">+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;</span>
+<span class="add">+        clip:rect(0,0,0,0);white-space:nowrap;border:0}</span>
+ &lt;/style&gt;
+ &lt;/head&gt;
+<span class="hd">@@ -53,10 +56,10 @@</span>
+       &lt;h2&gt;Contact&lt;/h2&gt;
+       &lt;div class=&quot;row&quot;&gt;
+<span class="del">-        &lt;span class=&quot;lbl&quot;&gt;Email&lt;/span&gt;</span>
+<span class="del">-        &lt;input type=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;email&quot;&gt;</span>
+<span class="add">+        &lt;label class=&quot;lbl&quot; for=&quot;email&quot;&gt;Email&lt;/label&gt;</span>
+<span class="add">+        &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;email&quot;&gt;</span>
+       &lt;/div&gt;
+       &lt;div class=&quot;row&quot;&gt;
+<span class="del">-        &lt;span class=&quot;lbl&quot;&gt;Phone (for delivery updates)&lt;/span&gt;</span>
+<span class="del">-        &lt;input type=&quot;text&quot; name=&quot;phone&quot; autocomplete=&quot;phone-number&quot;&gt;</span>
+<span class="add">+        &lt;label class=&quot;lbl&quot; for=&quot;phone&quot;&gt;Phone (for delivery updates)&lt;/label&gt;</span>
+<span class="add">+        &lt;input type=&quot;tel&quot; id=&quot;phone&quot; name=&quot;phone&quot; autocomplete=&quot;tel&quot;&gt;</span>
+       &lt;/div&gt;
+     &lt;/section&gt;
+<span class="hd">@@ -65,23 +68,34 @@</span>
+       &lt;h2&gt;Shipping address&lt;/h2&gt;
+       &lt;div class=&quot;two&quot;&gt;
+<span class="del">-        &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;First name&lt;/span&gt;&lt;input type=&quot;text&quot; name=&quot;first&quot; autocomplete=&quot;given-name&quot;&gt;&lt;/div&gt;</span>
+<span class="del">-        &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Last name&lt;/span&gt;&lt;input type=&quot;text&quot; name=&quot;last&quot; autocomplete=&quot;family-name&quot;&gt;&lt;/div&gt;</span>
+<span class="add">+        &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;lbl&quot; for=&quot;first&quot;&gt;First name&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;first&quot; name=&quot;first&quot; autocomplete=&quot;given-name&quot;&gt;&lt;/div&gt;</span>
+<span class="add">+        &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;lbl&quot; for=&quot;last&quot;&gt;Last name&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;last&quot; name=&quot;last&quot; autocomplete=&quot;family-name&quot;&gt;&lt;/div&gt;</span>
+       &lt;/div&gt;
+<span class="del">-      &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Address&lt;/span&gt;&lt;input type=&quot;text&quot; name=&quot;addr1&quot; autocomplete=&quot;address-line1&quot;&gt;&lt;/div&gt;</span>
+<span class="add">+      &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;lbl&quot; for=&quot;addr1&quot;&gt;Address&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;addr1&quot; name=&quot;addr1&quot; autocomplete=&quot;address-line1&quot;&gt;&lt;/div&gt;</span>
+       &lt;div class=&quot;two&quot;&gt;
+<span class="del">-        &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;City&lt;/span&gt;&lt;input type=&quot;text&quot; name=&quot;city&quot; autocomplete=&quot;address-level2&quot;&gt;&lt;/div&gt;</span>
+<span class="del">-        &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Postcode&lt;/span&gt;&lt;input type=&quot;text&quot; name=&quot;zip&quot; autocomplete=&quot;postal-code&quot;&gt;&lt;/div&gt;</span>
+<span class="add">+        &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;lbl&quot; for=&quot;city&quot;&gt;City&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;city&quot; name=&quot;city&quot; autocomplete=&quot;address-level2&quot;&gt;&lt;/div&gt;</span>
+<span class="add">+        &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;lbl&quot; for=&quot;zip&quot;&gt;Postcode&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;zip&quot; name=&quot;zip&quot; autocomplete=&quot;postal-code&quot;&gt;&lt;/div&gt;</span>
+       &lt;/div&gt;
+       &lt;div class=&quot;row&quot;&gt;
+<span class="del">-        &lt;span class=&quot;lbl&quot;&gt;Country&lt;/span&gt;</span>
+<span class="del">-        &lt;select name=&quot;country&quot;&gt;&lt;option&gt;Portugal&lt;/option&gt;&lt;option&gt;Spain&lt;/option&gt;&lt;option&gt;France&lt;/option&gt;&lt;option&gt;Germany&lt;/option&gt;&lt;/select&gt;</span>
+<span class="add">+        &lt;label class=&quot;lbl&quot; for=&quot;country&quot;&gt;Country&lt;/label&gt;</span>
+<span class="add">+        &lt;select id=&quot;country&quot; name=&quot;country&quot; autocomplete=&quot;country&quot;&gt;&lt;option&gt;Portugal&lt;/option&gt;&lt;option&gt;Spain&lt;/option&gt;&lt;option&gt;France&lt;/option&gt;&lt;option&gt;Germany&lt;/option&gt;&lt;/select&gt;</span>
+       &lt;/div&gt;
+     &lt;/section&gt;
+ 
+     &lt;section class=&quot;panel&quot;&gt;
+<span class="del">-      &lt;h2&gt;Delivery&lt;/h2&gt;</span>
+<span class="del">-      &lt;div class=&quot;ship on&quot; role=&quot;radio&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span&gt;&lt;b&gt;Standard&lt;/b&gt;&lt;span&gt;3 to 5 working days&lt;/span&gt;&lt;/span&gt;&lt;em&gt;Free&lt;/em&gt;&lt;/div&gt;</span>
+<span class="del">-      &lt;div class=&quot;ship&quot; role=&quot;radio&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span&gt;&lt;b&gt;Express&lt;/b&gt;&lt;span&gt;Next working day&lt;/span&gt;&lt;/span&gt;&lt;em&gt;&amp;euro;12.00&lt;/em&gt;&lt;/div&gt;</span>
+<span class="del">-      &lt;div class=&quot;ship&quot; role=&quot;radio&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span&gt;&lt;b&gt;Collect in store&lt;/b&gt;&lt;span&gt;Ready in 2 hours&lt;/span&gt;&lt;/span&gt;&lt;em&gt;Free&lt;/em&gt;&lt;/div&gt;</span>
+<span class="add">+      &lt;h2 id=&quot;delivery-heading&quot;&gt;Delivery&lt;/h2&gt;</span>
+<span class="add">+      &lt;div role=&quot;radiogroup&quot; aria-labelledby=&quot;delivery-heading&quot;&gt;</span>
+<span class="add">+        &lt;label class=&quot;ship&quot;&gt;</span>
+<span class="add">+          &lt;input type=&quot;radio&quot; name=&quot;delivery&quot; value=&quot;standard&quot; class=&quot;sr-only&quot; checked&gt;</span>
+<span class="add">+          &lt;span class=&quot;dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span&gt;&lt;b&gt;Standard&lt;/b&gt;&lt;span&gt;3 to 5 working days&lt;/span&gt;&lt;/span&gt;&lt;em&gt;Free&lt;/em&gt;</span>
+<span class="add">+        &lt;/label&gt;</span>
+<span class="add">+        &lt;label class=&quot;ship&quot;&gt;</span>
+<span class="add">+          &lt;input type=&quot;radio&quot; name=&quot;delivery&quot; value=&quot;express&quot; class=&quot;sr-only&quot;&gt;</span>
+<span class="add">+          &lt;span class=&quot;dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span&gt;&lt;b&gt;Express&lt;/b&gt;&lt;span&gt;Next working day&lt;/span&gt;&lt;/span&gt;&lt;em&gt;&amp;euro;12.00&lt;/em&gt;</span>
+<span class="add">+        &lt;/label&gt;</span>
+<span class="add">+        &lt;label class=&quot;ship&quot;&gt;</span>
+<span class="add">+          &lt;input type=&quot;radio&quot; name=&quot;delivery&quot; value=&quot;collect&quot; class=&quot;sr-only&quot;&gt;</span>
+<span class="add">+          &lt;span class=&quot;dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span&gt;&lt;b&gt;Collect in store&lt;/b&gt;&lt;span&gt;Ready in 2 hours&lt;/span&gt;&lt;/span&gt;&lt;em&gt;Free&lt;/em&gt;</span>
+<span class="add">+        &lt;/label&gt;</span>
+<span class="add">+      &lt;/div&gt;</span>
+     &lt;/section&gt;
+   &lt;/div&gt;
+<span class="hd">@@ -92,12 +106,12 @@</span>
+ 
+       &lt;div class=&quot;item&quot;&gt;
+<span class="del">-        &lt;img src=&quot;jacket-thumb.jpg&quot;&gt;</span>
+<span class="add">+        &lt;img src=&quot;jacket-thumb.jpg&quot; alt=&quot;&quot;&gt;</span>
+         &lt;div&gt;
+           &lt;h3&gt;Aldergrove Field Jacket&lt;/h3&gt;
+           &lt;p&gt;Olive &amp;middot; Size M&lt;/p&gt;
+<span class="del">-          &lt;div class=&quot;qty&quot;&gt;</span>
+<span class="del">-            &lt;button class=&quot;qbtn&quot;&gt;&amp;minus;&lt;/button&gt;</span>
+<span class="add">+          &lt;div class=&quot;qty&quot; role=&quot;group&quot; aria-label=&quot;Quantity for Aldergrove Field Jacket&quot;&gt;</span>
+<span class="add">+            &lt;button type=&quot;button&quot; class=&quot;qbtn&quot; aria-label=&quot;Decrease quantity&quot;&gt;&amp;minus;&lt;/button&gt;</span>
+             &lt;span style=&quot;font-size:13px&quot;&gt;1&lt;/span&gt;
+<span class="del">-            &lt;button class=&quot;qbtn&quot;&gt;+&lt;/button&gt;</span>
+<span class="add">+            &lt;button type=&quot;button&quot; class=&quot;qbtn&quot; aria-label=&quot;Increase quantity&quot;&gt;+&lt;/button&gt;</span>
+           &lt;/div&gt;
+         &lt;/div&gt;
+<span class="hd">@@ -106,12 +120,12 @@</span>
+ 
+       &lt;div class=&quot;item&quot;&gt;
+<span class="del">-        &lt;img src=&quot;scarf-thumb.jpg&quot;&gt;</span>
+<span class="add">+        &lt;img src=&quot;scarf-thumb.jpg&quot; alt=&quot;&quot;&gt;</span>
+         &lt;div&gt;
+           &lt;h3&gt;Brackley Wool Scarf&lt;/h3&gt;
+           &lt;p&gt;Charcoal&lt;/p&gt;
+<span class="del">-          &lt;div class=&quot;qty&quot;&gt;</span>
+<span class="del">-            &lt;button class=&quot;qbtn&quot;&gt;&amp;minus;&lt;/button&gt;</span>
+<span class="add">+          &lt;div class=&quot;qty&quot; role=&quot;group&quot; aria-label=&quot;Quantity for Brackley Wool Scarf&quot;&gt;</span>
+<span class="add">+            &lt;button type=&quot;button&quot; class=&quot;qbtn&quot; aria-label=&quot;Decrease quantity&quot;&gt;&amp;minus;&lt;/button&gt;</span>
+             &lt;span style=&quot;font-size:13px&quot;&gt;2&lt;/span&gt;
+<span class="del">-            &lt;button class=&quot;qbtn&quot;&gt;+&lt;/button&gt;</span>
+<span class="add">+            &lt;button type=&quot;button&quot; class=&quot;qbtn&quot; aria-label=&quot;Increase quantity&quot;&gt;+&lt;/button&gt;</span>
+           &lt;/div&gt;
+         &lt;/div&gt;
+<span class="hd">@@ -120,6 +134,7 @@</span>
+ 
+       &lt;div class=&quot;promo&quot;&gt;
+<span class="del">-        &lt;input type=&quot;text&quot; name=&quot;promo&quot; placeholder=&quot;Promo code&quot;&gt;</span>
+<span class="del">-        &lt;button&gt;Apply&lt;/button&gt;</span>
+<span class="add">+        &lt;label class=&quot;sr-only&quot; for=&quot;promo&quot;&gt;Promo code&lt;/label&gt;</span>
+<span class="add">+        &lt;input type=&quot;text&quot; id=&quot;promo&quot; name=&quot;promo&quot; placeholder=&quot;Promo code&quot; aria-label=&quot;Promo code&quot;&gt;</span>
+<span class="add">+        &lt;button type=&quot;button&quot; aria-label=&quot;Apply promo code&quot;&gt;Apply&lt;/button&gt;</span>
+       &lt;/div&gt;
+ 
+<span class="hd">@@ -131,5 +146,5 @@</span>
+       &lt;/div&gt;
+ 
+<span class="del">-      &lt;button class=&quot;pay&quot;&gt;Pay now&lt;/button&gt;</span>
+<span class="add">+      &lt;button type=&quot;button&quot; class=&quot;pay&quot;&gt;Pay now&lt;/button&gt;</span>
+       &lt;p class=&quot;fine&quot;&gt;By paying you accept our terms of sale. Returns are free within 30 days for
+       unworn items in original packaging.&lt;/p&gt;</pre>
+</details>
+</div>
+<p class="foot">Every number on this page comes from axe-core run over the rendered document and from a pixel comparison of full-page screenshots taken before and after. Nothing here is the agent's own assessment of its work. Captions, keyboard behaviour and anything else a scanner cannot decide still need a human pass before this ships.</p>
+</div>

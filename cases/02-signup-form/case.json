@@ -1,0 +1,16 @@
+{
+  "id": "02-signup-form",
+  "title": "Account signup form",
+  "persona": "Full-stack developer who owns the growth funnel",
+  "difficulty": "medium",
+  "why_realistic": "Placeholder-as-label is the most common real-world form defect. It passes design review and breaks every screen reader.",
+  "seeded_issues": [
+    "Five fields use placeholders instead of labels and have no accessible name",
+    "Company-size select has no label",
+    "Email field carries an invalid autocomplete token",
+    "Submit input has no value, so it exposes no accessible name",
+    "Newsletter checkbox is captioned by a bare span rather than a label",
+    "Lede, hint and error text all fall under 4.5:1 contrast",
+    "Required and error states are signalled by colour alone"
+  ]
+}

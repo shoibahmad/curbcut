@@ -1,0 +1,54 @@
+{
+  "case_id": "01-saas-landing",
+  "nodes_before": 23,
+  "nodes_after": 0,
+  "weighted_before": 166,
+  "weighted_after": 0,
+  "resolved_nodes": 23,
+  "resolution_rate": 1.0,
+  "weighted_resolution_rate": 1.0,
+  "new_rule_ids": [],
+  "word_retention": 1.0381,
+  "structural_deltas": {
+    "images": 0,
+    "links": 1,
+    "buttons": -3,
+    "inputs": 0,
+    "headings": 0,
+    "tables": 0,
+    "interactive": -2
+  },
+  "lost_affordances": {},
+  "pixel_drift": 2.088,
+  "height_delta": 0.0,
+  "gates": [
+    {
+      "name": "content_preserved",
+      "passed": true,
+      "detail": "103.8% of visible words retained (109 of 105)"
+    },
+    {
+      "name": "affordances_preserved",
+      "passed": true,
+      "detail": "every link target, media source, form field and control label survived"
+    },
+    {
+      "name": "no_new_violations",
+      "passed": true,
+      "detail": "no new rules failing"
+    },
+    {
+      "name": "visually_faithful",
+      "passed": true,
+      "detail": "2.09% pixels changed, height +0.0%"
+    },
+    {
+      "name": "made_progress",
+      "passed": true,
+      "detail": "23 of 23 violation nodes resolved"
+    }
+  ],
+  "safe": true,
+  "usable_fix_rate": 1.0,
+  "error": null
+}

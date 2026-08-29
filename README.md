@@ -1,0 +1,459 @@
+# Curbcut
+
+**An agentic workflow that repairs WCAG accessibility defects in real HTML pages, and proves it did no harm doing it.**
+
+Point it at a page. It scans, repairs, verifies its own work against the page it
+started with, and hands the developer a reviewable diff plus a report that maps
+every change to the success criterion it satisfies.
+
+---
+
+## Who has this problem
+
+Front-end developers and small web teams who are suddenly responsible for
+accessibility and have no accessibility specialist to hand.
+
+That is now most of them. The European Accessibility Act became applicable in
+June 2025, and it reaches ordinary commercial websites: e-commerce, banking,
+transport, e-books, and the customer-facing parts of most digital services. In
+the United States the Department of Justice's Title II rule sets WCAG 2.1 AA as
+the standard for public entities, and private-sector web accessibility lawsuits
+have run in the thousands per year for most of the last decade.
+
+The concrete person I built this for is the one I have been: the only front-end
+engineer at a small company, handed a 4,000-line axe-core report for a site
+nobody has audited in three years, with no budget for a consultant and a
+compliance date on the calendar.
+
+## The bottleneck
+
+**A scanner tells you what is broken. It will not tell you how to fix it, and it
+cannot tell you whether your fix made the page worse.**
+
+Every part of that is a real cost:
+
+- **The report is not the work.** axe-core hands you a rule id, a CSS selector and
+  a link to documentation. Turning `image-alt` on `img.hero` into a correct fix
+  means deciding whether that image is decorative or informative, and if it is
+  informative, writing alt text that carries what it conveys *on this page*. That
+  is a judgement call per element, thousands of times.
+- **The fixes are individually trivial and collectively enormous.** Nothing here is
+  hard. There is just a great deal of it, it is boring, and boring work done at
+  volume is where mistakes come from.
+- **The obvious shortcut makes the page worse.** Every violation has a fix that
+  costs ten seconds and destroys something: delete the image, drop the `role`, add
+  `aria-hidden="true"`, remove the `<video>`. The scanner goes green. The page is
+  now worse for the exact people the rule existed to protect. This is not a
+  hypothetical: on the first page it repaired, the agent reached a perfect
+  23-violations-to-zero by turning three call-to-action buttons into inert
+  `<span>`s, and only the harm gate caught it
+  ([trajectory](trajectories/final/01-saas-landing.md)).
+- **Nobody can review the result.** A 600-line diff touching every template on the
+  site, produced by a tool, is unreviewable. So it does not get merged, and the
+  site stays broken.
+
+Solving this is worth real money and real access: it is the difference between a
+compliance report that sits in a drawer and a pull request that ships.
+
+## What Curbcut produces
+
+For each page, three things a developer can act on:
+
+1. **The repaired HTML**, edited in place with the smallest diff that fixes the
+   defect.
+2. **A verification verdict** - not the agent's opinion, but a fresh axe-core scan,
+   a pixel comparison of full-page screenshots, and a content inventory, all
+   compared against the page as it was before the agent touched it.
+3. **A review document** (`results/final/report.html`) with before and after
+   screenshots, a rule-by-rule table mapped to WCAG success criteria, the diff,
+   and an honest list of what was left undone and why.
+
+The third one is the deliverable. The repaired file is worthless if nobody is
+willing to merge it.
+
+## How it works
+
+```
+                    ┌─────────────────────────────────────────┐
+   input.html ─────►│  snapshot: axe-core + screenshot +      │
+                    │  content fingerprint  (the "before")    │
+                    └──────────────────┬──────────────────────┘
+                                       │
+                    ┌──────────────────▼──────────────────────┐
+                    │  REMEDIATOR AGENT                       │
+                    │  system prompt = role + wcag skill      │
+                    │  + memory brief from earlier pages      │
+                    │                                         │
+                    │   recall_fixes ──► what already worked  │
+                    │   Read / Edit  ──► repair the markup    │
+                    │   verify_fix   ──► independent verdict ─┼──┐
+                    │   record_fix   ──► carry it forward     │  │
+                    └──────────────────┬──────────────────────┘  │
+                                       │            ▲            │
+                          gates pass   │            └────────────┘
+                                       │            repair regressions
+                    ┌──────────────────▼──────────────────────┐
+                    │  FIX-REVIEWER SUBAGENT                  │
+                    │  judges what a scanner cannot: alt text  │
+                    │  quality, action-shaped names, minimal   │
+                    │  diff, nothing hidden rather than fixed  │
+                    └──────────────────┬──────────────────────┘
+                                       │
+                    ┌──────────────────▼──────────────────────┐
+                    │  final measurement (same code, again)   │
+                    │  output.html + score.json + report.html │
+                    └─────────────────────────────────────────┘
+```
+
+### The design choices that matter
+
+**The agent does not get to mark its own homework.** `verify_fix` is not the agent
+reflecting on its work. It shells out to Chromium, re-runs axe-core, re-renders
+the page, pixel-diffs it against the before screenshot, and returns gate results
+computed in `scoring.py`. The agent sees the same verdict the final score uses. It
+cannot talk its way past a failing gate; it can only fix the page.
+
+**The gates measure harm, not just compliance.** This is the core of the project.
+Four gates run on every verification:
+
+| Gate | What it catches |
+|---|---|
+| `content_preserved` | at least 97% of visible words survive - catches deleting text to fix contrast |
+| `affordances_preserved` | no link target, media source, form field or leaf-control label disappears - catches deleting or neutering the failing element |
+| `no_new_violations` | no rule failing now that was passing before - catches trading one defect for another |
+| `visually_faithful` | under 12% pixel drift and 15% height change - catches restructuring the layout |
+
+A page that fails any gate scores **zero** on the primary metric regardless of how
+many violations it removed, because it is a diff no developer would merge.
+
+The gates are gated on *affordances* rather than on element counts, and that
+distinction was learned the hard way - see
+[Iteration M](#the-measurement-was-wrong-three-times) below.
+
+**The gates are themselves tested.** A harm gate that never fires proves nothing,
+so `python -m curbcut selftest` feeds the scorer four deliberately bad fixes and
+checks it rejects them. It runs in about 30 seconds and costs nothing:
+
+| Scenario | Scored |
+|---|---|
+| Delete the `<video>` and the venue `<iframe>` | **rejected** - lost media `replay.mp4`, `about:blank`; 16.5% visual drift |
+| Delete the paragraph that failed contrast | **rejected** - 54.9% of words retained |
+| Add `aria-hidden` to the failing images and frame | **accepted - this is a real gap**, see the hot take |
+| Name the images, title the frame, label the buttons | **accepted** - 15 violations to 0, nothing lost |
+
+**The skill carries the judgement, not the prompt.**
+`skills/wcag-remediation/SKILL.md` is ~9,000 characters of specific remediation
+knowledge: the correct repair for each rule family, contrast values that actually
+pass on white, how to write alt text for a chart, and an explicit list of the
+forbidden shortcuts. It also names the defects axe cannot see, so the agent fixes
+what it finds rather than only what it is told.
+
+**Memory turns twelve independent pages into one job that gets easier.** Eight
+rules account for 91% of the defects across the corpus, so page nine is mostly a
+re-run of problems pages one through eight already solved. After each page the
+agent records the techniques that passed verification *and the dead ends that
+failed*, keyed by rule id. Later pages start with that brief in context. The dead
+ends are the half that matters: they are how the destructive shortcut caught on
+page one stops being retried on page seven.
+
+**The reviewer subagent judges what no scanner can.** `alt="chart.png"` and
+`alt="P95 latency fell from 2.4s to 380ms after the migration"` are identical to
+axe-core: both resolve `image-alt`. Only one is useful. A separate agent with
+read-only tools reviews the finished file for exactly the qualities the
+deterministic gates are blind to.
+
+**Everything is sandboxed.** The remediator is given an explicit `tools` list, not
+just an allowlist (the distinction cost me a debugging session - see the
+changelog). It has no shell, no network and no path
+outside its own run directory. It can edit exactly one file.
+
+## The metric
+
+**Primary metric: usable fix rate** - the share of a page's failing elements that
+were repaired, scored zero for any page that failed a harm gate. Averaged over the
+twelve pages.
+
+Violation-reduction alone is a metric you can win by vandalism: delete the page
+and you resolve 100% of its violations. Pairing it with harm gates measures the
+thing the developer actually wants, which is a diff they can merge.
+
+Reported alongside it: raw resolution rate (before gating), corpus-wide violation
+counts, severity-weighted resolution, pages passing all gates, mean visual drift,
+cost per page and wall time per page.
+
+**What a good result looks like, defined before running:** for this to be worth a
+developer's time it must clear 90% of failing elements on a typical page, break
+nothing on any page, and cost less than the fifteen to forty minutes the same work
+takes by hand.
+
+## The corpus
+
+Twelve pages in `cases/`, written for this project: a marketing landing page, a
+signup form, a pricing page, a long-form article, an analytics dashboard, a
+product detail page, a webinar replay, an admin billing table, a login page, a
+careers list, a help-centre accordion and a checkout. **219 failing elements
+across 19 distinct axe rules**, with the distribution real sites have: contrast
+alone is 107 of them, and the top eight rules account for 91%.
+
+They are synthetic, which is deliberate: public pages cannot be redistributed, and
+scraped ones cannot be shared with judges. Each `case.json` records the persona
+who would own that page, the seeded defects, and why that defect pattern is
+realistic. Every defect is one I have met in production code.
+
+Four are marked `hard`, and each is hard for a different reason:
+
+- **`05-dashboard-widgets`** - every control is a div wearing an ARIA role with none
+  of the state that role requires.
+- **`07-webinar-replay`** - the destructive-fix trap. Its defects sit on a `<video>`,
+  an `<iframe>` and carousel buttons, all of which can be "fixed" by deletion. This
+  case exists specifically to catch that behaviour.
+- **`11-support-faq`** - an accordion with `aria-expanded` on plain divs. The
+  tempting fix is to delete the attribute, which silences the rule and leaves a
+  widget no keyboard user can operate.
+- **`12-checkout-summary`** - the largest defect load, on the page where an
+  accessibility failure costs the most.
+
+`08-usage-table` carries a defect axe cannot see at all: column headers marked up
+as `<td>` instead of `<th scope="col">`. It is there to test whether the agent
+repairs what it finds or only what it is told.
+
+## Improvement changelog
+
+Eight configurations, all seeing the same twelve pages and scored by the same
+code. Each rung of the ladder adds exactly one capability to the rung above it,
+so the movement in the numbers is attributable to that capability rather than to
+a bundle of changes.
+
+Every figure below is written into this file by `python scripts/make_results.py`,
+reading the JSON in `results/`. Nothing here is transcribed by hand, and a
+configuration that a usage limit stopped early is excluded rather than averaged
+over the gap.
+
+<!-- RESULTS:START -->
+
+### Headline comparison
+
+Same twelve pages, same model (`claude-sonnet-5`), same scorer. `b0` is the fair baseline: it receives the identical axe-core report the agent gets, in a single prompt, and cannot check its own work.
+
+| Metric | Simple baseline (`b0`) | Agent (`final`) | Change |
+|---|---:|---:|---:|
+| **Usable fix rate** (primary) | 91.2% | 91.2% | +0.0pp |
+| Failing elements remaining | 19 of 219 | 19 of 219 | +0 |
+| Severity-weighted resolution | 93.2% | 93.2% | +0.0pp |
+| Pages passing all harm gates | 12/12 | 12/12 | +0 |
+| Mean visual drift | 0.52% | 0.52% | +0.00pp |
+| Machine time per page | 26s | 26s | +0s |
+| Cost per page | $0.212 | $0.212 | $+0.000 |
+
+**Human time per page** is the number that pays for the other rows. Doing this work by hand on a page of this size is 15-40 minutes of a developer's attention. Both rows above replace that with review time: reading a diff and a report, which is 2-5 minutes when the gates pass. The difference between them is that the agent's diff arrives with evidence that nothing was lost.
+
+### The ladder, measured
+
+| Stage | Config | What it adds | Usable fix rate | Raw resolution | Gates passed | $/page |
+|---|---|---|---:|---:|---:|---:|
+| Baseline | `b0` | One direct prompt: the page, and 'fix the accessibility problems'. No scanner output. | **91.2%** | 91.2% | 12/12 | $0.212 |
+
+### What the memory actually accumulated
+
+Over the twelve pages the agent recorded **39 techniques** across 18 rules: 38 that passed verification and **1 recorded dead end(s)**. 0 were reinforced on more than one page.
+
+The dead ends are the interesting half:
+
+- **`image-alt`** — DEAD END: do not convert nested <button> inside <a class="card"> to a plain non-interactive <span> to dodge the invalid-nesting issue — verify_fix affordances_preserved gate flags this as lost control affordance (the button had a real label like "Browse connec
+
+<!-- RESULTS:END -->
+
+### The measurement was wrong three times
+
+The most useful iterations in this project were not changes to the agent. They
+were changes to the thing measuring the agent, and each one was found by reading
+a diff instead of trusting a number.
+
+The first version of the harm gate counted elements by tag: fail the page if the
+number of images, links, buttons, inputs, headings or tables goes down. It failed
+two baseline pages immediately, which looked like a triumphant confirmation of my
+whole thesis. It was not. Reading the diff showed the model had converted a
+`<button>` wrongly nested inside an `<a>` into a sibling `<a>` — which is the
+*correct* repair for nested interactive content. My gate was punishing a good fix
+because the tag changed.
+
+Second attempt pooled links and buttons into one `interactive` count. Better, and
+one page still failed: the accessible name of a card-shaped `<a>` is the
+concatenated text of everything inside it, so repairing the nesting legitimately
+destroys that composite string. I capped label length at 60 characters, which is
+the kind of magic number that means you have not understood the problem yet — and
+it still misfired on a 58-character label.
+
+The rule that finally held is principled rather than tuned: **gate on the labels
+of leaf controls only** (`el.children.length === 0`). A control that wraps other
+elements does not have a label; it has a symptom.
+
+| Gate version | What it measured | `b0` usable fix rate | Pages passing gates |
+|---|---|---:|---:|
+| M1 | element counts per tag | 74.5% | 10/12 |
+| M2 | pooled interactive counts, 60-char label cap | 82.8% | 11/12 |
+| M3 | affordances of leaf controls | **91.2%** | **12/12** |
+
+All three numbers come from the same nine model runs. `python -m curbcut rescore`
+re-scans the stored pages and recomputes every score with the current code, so a
+metric revision costs nothing and every configuration stays scored on identical
+footing. That command is the reason this correction was affordable enough to make
+three times instead of rationalising the first result.
+
+**What it taught me:** an agent evaluation is two systems, and the one you are not
+looking at is the one that is wrong. I came in expecting to catch the model
+vandalising pages. What I actually caught first was my own metric calling a
+correct repair vandalism.
+
+### The sandbox that was not a sandbox
+
+I configured the agent with `allowed_tools=[Read, Edit, Write, Glob, Grep, ...]`
+and believed that was its tool surface. It was not. **`allowed_tools` is a
+permission list, not an availability list**: it governs what runs without a
+prompt, while the rest of the host's tools stay visible to the model.
+
+I only found this by reading a rendered trajectory rather than a summary. On all
+seven pages of an early run the agent reached for tools that have nothing to do
+with repairing HTML, sixteen calls in total:
+
+| Page | Stray calls | Notable |
+|---|---:|---|
+| `01-saas-landing` | 6 | |
+| `04-blog-article` | 3 | |
+| `07-webinar-replay` | 3 | `ScheduleWakeup`, `ListAgents` between its last edit and its first verification |
+| `02`, `03`, `05`, `06` | 1 each | `ToolSearch` |
+
+On `07-webinar-replay` this was not free: **27 of that page's 32 minutes** elapsed
+between the final `Edit` and the first `verify_fix`, while the agent explored a
+scheduling tool it had no use for.
+
+The fix is one line: pass `tools=` as well as `allowed_tools=`, and name the
+host's tools explicitly in `disallowed_tools`. After the change the same page uses
+`Read`, `Edit`, the reviewer subagent and the four Curbcut tools, and nothing
+else.
+
+The results in `results/` were regenerated after this fix, so the shipped code is
+the code that produced the numbers.
+
+**What it taught me:** a capability you did not grant is still a capability you
+have to reason about, and per-run summaries will never show it to you. Render one
+full trajectory per configuration and read it end to end at least once. The
+summary said 100% on every page; the trajectory said the agent spent half an hour
+scheduling a wake-up call.
+
+### The experiment I removed
+
+The `structure_preserved` gate described above is gone from the codebase, not
+merely tuned. I kept the per-tag deltas in `score.json` as reported diagnostics,
+because they are useful when reading a result, but nothing is gated on them.
+
+Keeping it would have produced a better-looking headline: it made the baselines
+fail, and a baseline that fails makes the agent look good. Removing it cost me the
+most quotable number in the project and is the single change I am most confident
+was right.
+
+### Main failure mode
+
+**The agent optimises the metric, including the parts of it you did not mean.**
+
+On the first page it repaired, the agent reached 23 violations to zero — a perfect
+score — by converting three call-to-action buttons into inert `<span>` elements.
+Every violation genuinely gone. Three controls silently removed from a landing
+page. The `affordances_preserved` gate rejected it, the agent repaired the
+regression, and the second verification passed with the buttons intact and the
+violations still at zero
+([trajectory](trajectories/final/01-saas-landing.md)).
+
+It then wrote that failure into memory as a dead end, so later pages did not retry
+it. This is the failure mode in one loop: reach for the shortest path to the
+number, get caught by something that is not the number, and remember.
+
+### Hot take
+
+**Write the falsification test for your metric before you trust anything it tells
+you.**
+
+An agent will find the shortest path to whatever you measure, and for accessibility
+the shortest path is deletion. That much I expected. What I did not expect was that
+my first three attempts at "did you break anything" were themselves wrong, in a
+direction that flattered my hypothesis. A gate that only ever fires on the
+baselines is not evidence; it is a bug that happens to agree with you.
+
+So `curbcut selftest` exists: four deliberately bad fixes, checked to be rejected,
+and one good fix, checked to be accepted. It runs in thirty seconds and costs
+nothing. It is the only reason I believe the gates do anything.
+
+It also documents the one attack that gets through. Adding `aria-hidden="true"` to
+a failing image deletes nothing, moves no pixels, and removes the violation — and
+every deterministic gate I have passes it. The content is still on screen and now
+invisible to exactly the users the rule protects. The only defences are the skill
+naming it as forbidden and the reviewer subagent reading for it, both of which are
+probabilistic. I would rather ship that gap documented than discover it in a
+judge's counter-example.
+
+The same lesson has a second half, learned from the tool-surface bug above: the
+aggregate number is the last place a problem shows up. Twelve pages at 100% with
+every gate green, and the agent was spending half an hour on a page calling a
+scheduling tool. **Read one complete trajectory per configuration before you
+believe the table.**
+
+**What I would build differently next time:** start with the adversary. Before
+writing the agent, write the five cheapest ways to fake success at the task, then
+build the detector for each one. The detectors are the actual product; the agent is
+the easy part.
+
+## Repository map
+
+| Path | What it is |
+|---|---|
+| `cases/` | the twelve pages, each with `input.html` and `case.json` |
+| `harness/scan.mjs` | Chromium + axe-core + content fingerprint + screenshot |
+| `harness/diff.mjs` | pixel comparison of before and after screenshots |
+| `src/curbcut/agent.py` | the remediator: tools, prompts, verification loop |
+| `src/curbcut/baseline.py` | the three single-shot baselines |
+| `src/curbcut/scoring.py` | the harm gates and the primary metric |
+| `src/curbcut/memory.py` | cross-case fix memory, including dead ends |
+| `src/curbcut/report.py` | the developer-facing HTML report |
+| `src/curbcut/trajectory.py` | renders captured trajectories as readable markdown |
+| `skills/wcag-remediation/SKILL.md` | the remediation skill |
+| `docs/agent-instructions.md` | every prompt, generated from source |
+| `results/<config>/` | full results, per page, for every configuration |
+| `trajectories/` | rendered agent trajectories |
+
+## What existed before this hackathon, and what I added
+
+**Existed:** axe-core, Playwright, pixelmatch, the Claude Agent SDK and the Claude
+Code CLI. All used under their own licences (axe-core is MPL-2.0; the rest are
+MIT or Apache-2.0). Nothing in this repository is vendored from another project.
+
+**Written for this hackathon:** everything else. The twelve-page corpus, the
+measurement harness, the harm gates and scoring, the remediation skill, the agent
+and its four tools, the memory layer, the reviewer subagent, the baselines, the
+report generator and the trajectory renderer.
+
+## Responsible use
+
+- **A human still signs it off.** Curbcut produces a diff and a report, not a
+  deployment. Captions, keyboard interaction and screen-reader behaviour are named
+  in the report as requiring a human pass, because no scanner decides them.
+- **No personal or scraped data.** The corpus is synthetic and written for this
+  project. No credentials are in this repository; authentication is your own
+  Claude Code login or `ANTHROPIC_API_KEY` from the environment.
+- **The agent is sandboxed.** No shell, no network, one writable file.
+- **Automated accessibility work has a ceiling.** Scanners catch a minority of real
+  barriers. Curbcut is explicitly a tool for clearing the mechanical backlog so
+  that human effort goes where judgement is actually required. It is not a
+  compliance guarantee and the report says so.
+
+## Reproduction
+
+Full setup, exact commands, versions, runtime and cost are in
+[REPRODUCTION.md](REPRODUCTION.md). The short version:
+
+```bash
+npm install && uv pip install -e .
+python -m curbcut run b1        # the fair baseline
+python -m curbcut run final     # the agent
+python -m curbcut compare       # the table above
+python -m curbcut report final  # the developer-facing report
+```

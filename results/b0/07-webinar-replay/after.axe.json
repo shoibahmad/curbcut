@@ -1,0 +1,52 @@
+{
+  "file": "D:\\Micro1 hackathon\\results\\b0\\07-webinar-replay\\output.html",
+  "axeVersion": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "ruleCount": 0,
+  "nodeCount": 0,
+  "weightedSeverity": 0,
+  "impactCounts": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [],
+  "passes": 19,
+  "incomplete": [
+    "bypass"
+  ],
+  "fingerprint": {
+    "visibleText": "WEBINAR REPLAY Warehouse cost control without slowing your analysts down Recorded 4 February 2026 · 47 minutes · 1,240 registered Slides and the query pack are available to registered attendees. Download slides Get the query pack What we covered Three teams walk through the controls they put in place after their warehouse bill tripled in a single quarter. The session is practical rather than theoretical: every control shown is one the panel currently runs in production, including the ones that turned out to be a mistake. Marta Ellis Head of Data, Corva Daniel Okafor Analytics Engineer, Halden Wei Lin Platform Lead, Northwind Chapters 00:00 Why the bill tripled 11:20 Query-level attribution 26:45 The controls that backfired Where we are next The panel reconvenes in person at the Amsterdam meetup. The venue is below.",
+    "wordCount": 133,
+    "affordances": {
+      "hrefs": [],
+      "media": [
+        "about:blank",
+        "replay.mp4",
+        "speaker-ellis.jpg",
+        "speaker-lin.jpg",
+        "speaker-okafor.jpg"
+      ],
+      "formFields": [],
+      "controlLabels": [
+        "download slides",
+        "get the query pack"
+      ]
+    },
+    "counts": {
+      "images": 3,
+      "links": 0,
+      "buttons": 4,
+      "inputs": 0,
+      "headings": 7,
+      "tables": 0
+    },
+    "textHash": "fb7b3c2efb4c"
+  }
+}

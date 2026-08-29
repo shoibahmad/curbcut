@@ -1,0 +1,11 @@
+{
+  "case_id": "12-checkout-summary",
+  "config": "b0",
+  "wall_seconds": 292.3,
+  "returned_document": true,
+  "summary": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Checkout - Ternwood Supply</title>\n<style>\n  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2124;background:#fafaf9}\n  .wrap{max-width:960px;margin:0 auto;padding:32px 24px 72px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px}\n  h1{font-size:24px;margin:0 0 20px;grid-column:1/-1}\n  .panel{background:#fff;border:1px solid #e8e8e6;border-radius:12px;padding:22px;margin-bottom:18px}\n  .panel h2{font-size:15px;margin:0 0 16px}\n  .row{margin-bottom:14px}\n  .lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}\n  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:10px 12px;border:1px solid #dcdcda;\n        border-radius:7px;font-size:15px;font-family:inherit}\n  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n  .ship{border:1px solid #e8e8e6;border-radius:9px;padding:13px;display:flex;gap:11px;align-items:center;\n        margin-bottom:9px;cursor:pointer}\n  .ship:has(input:checked){border-color:#1f2124}\n  .ship:has(input:focus-visible){outline:2px solid #1f2124;outline-offset:2px}\n  .dot{width:16px;height:16px;border-radius:50%;border:1px solid #c9c9c6;flex-shrink:0}\n  .ship input:checked ~ .dot{border:5px solid #1f2124}\n  .ship b{font-size:14px;display:block}\n  .ship span{font-size:13px;color:#6b6b68}\n  .ship em{margin-left:auto;f",
+  "cost_usd": 0.338797,
+  "turns": 1,
+  "error": null,
+  "duration_ms": 284685
+}

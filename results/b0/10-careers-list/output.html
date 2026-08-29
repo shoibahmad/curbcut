@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open roles - Northwind Analytics</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+  .wrap{max-width:940px;margin:0 auto;padding:44px 24px 80px}
+  h1{font-size:34px;margin:0 0 10px;letter-spacing:-0.01em}
+  .lede{font-size:17px;color:#5c6570;margin:0 0 28px;line-height:1.6;max-width:640px}
+  .photos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:36px}
+  .photos img{width:100%;height:180px;object-fit:cover;border-radius:10px;background:#eef2f6}
+  .filters{display:flex;gap:10px;align-items:center;margin-bottom:24px;flex-wrap:wrap}
+  .chip{border:1px solid #e0e4e8;background:#fff;border-radius:20px;padding:7px 15px;font-size:13px;
+        font-family:inherit;cursor:pointer;color:#3c4650}
+  .chip.on{background:#1b1f24;color:#fff;border-color:#1b1f24}
+  select{padding:8px 12px;border:1px solid #d6dade;border-radius:8px;font-size:13px;font-family:inherit;margin-left:auto}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .dept{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5c6570;
+        margin:30px 0 10px}
+  .roles{list-style:none;padding:0;margin:0}
+  .role{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid #e6e8eb;
+        border-radius:11px;margin-bottom:10px}
+  .role h3{font-size:16px;margin:0 0 3px}
+  .role h3 a{color:inherit;text-decoration:none}
+  .role h3 a:hover,.role h3 a:focus{text-decoration:underline}
+  .role p{font-size:13px;color:#5c6570;margin:0}
+  .role .apply{margin-left:auto;padding:8px 16px;background:#1f6fbf;color:#fff;border:0;border-radius:7px;
+        font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+  .note{margin-top:34px;font-size:14px;color:#5c6570;line-height:1.6}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Open roles</h1>
+  <p class="lede">We are 62 people across nine countries, building the reporting layer that data teams
+  hand to their customers. Everything below is open right now.</p>
+
+  <div class="photos">
+    <img src="office-lisbon.jpg" alt="Northwind Analytics office in Lisbon">
+    <img src="team-offsite.jpg" alt="The Northwind Analytics team at a company offsite">
+    <img src="desk-setup.jpg" alt="A team member's desk setup">
+  </div>
+
+  <div class="filters">
+    <button class="chip on" aria-pressed="true">All teams</button>
+    <button class="chip" aria-pressed="false">Engineering</button>
+    <button class="chip" aria-pressed="false">Design</button>
+    <button class="chip" aria-pressed="false">Go to market</button>
+    <label for="location-filter" class="sr-only">Filter by location</label>
+    <select name="loc" id="location-filter">
+      <option>Any location</option>
+      <option>Remote, Europe</option>
+      <option>Lisbon</option>
+      <option>Berlin</option>
+    </select>
+  </div>
+
+  <h2 class="dept">Engineering</h2>
+  <ul class="roles">
+    <li class="role">
+      <div><h3><a href="#r1">Senior Backend Engineer, Query</a></h3><p>Remote, Europe &middot; Full time</p></div>
+      <a class="apply" href="#r1" aria-label="Apply to Senior Backend Engineer, Query">Apply</a>
+    </li>
+    <li class="role">
+      <div><h3><a href="#r2">Front-end Engineer, Embeds</a></h3><p>Lisbon or remote &middot; Full time</p></div>
+      <a class="apply" href="#r2" aria-label="Apply to Front-end Engineer, Embeds">Apply</a>
+    </li>
+    <li class="role">
+      <div><h3><a href="#r3">Site Reliability Engineer</a></h3><p>Remote, Europe &middot; Full time</p></div>
+      <a class="apply" href="#r3" aria-label="Apply to Site Reliability Engineer">Apply</a>
+    </li>
+  </ul>
+
+  <h2 class="dept">Design</h2>
+  <ul class="roles">
+    <li class="role">
+      <div><h3><a href="#r4">Product Designer, Dashboards</a></h3><p>Berlin or remote &middot; Full time</p></div>
+      <a class="apply" href="#r4" aria-label="Apply to Product Designer, Dashboards">Apply</a>
+    </li>
+  </ul>
+
+  <h2 class="dept">Go to market</h2>
+  <ul class="roles">
+    <li class="role">
+      <div><h3><a href="#r5">Solutions Engineer, EMEA</a></h3><p>Remote, Europe &middot; Full time</p></div>
+      <a class="apply" href="#r5" aria-label="Apply to Solutions Engineer, EMEA">Apply</a>
+    </li>
+    <li class="role">
+      <div><h3><a href="#r6">Technical Writer</a></h3><p>Remote, Europe &middot; Contract</p></div>
+      <a class="apply" href="#r6" aria-label="Apply to Technical Writer">Apply</a>
+    </li>
+  </ul>
+
+  <p class="note">We review every application ourselves and reply within two weeks, including when the
+  answer is no. If nothing here fits, write to careers at northwind dot example and tell us what you
+  would rather be doing.</p>
+</main>
+</body>
+</html>

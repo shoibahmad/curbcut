@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your account - Northwind</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;background:#f6f8fa;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24}
+  .shell{max-width:520px;margin:56px auto;background:#fff;border:1px solid #e6e8eb;border-radius:14px;padding:36px}
+  h1{font-size:26px;margin:0 0 6px}
+  .lede{color:#666666;font-size:15px;margin:0 0 28px}
+  .row{margin-bottom:18px}
+  .lbl{display:block;font-size:13px;font-weight:600;color:#3c4650;margin-bottom:6px}
+  input[type=text],input[type=email],input[type=password],select{
+    width:100%;padding:11px 12px;border:1px solid #d6dade;border-radius:8px;font-size:15px;font-family:inherit}
+  .hint{font-size:13px;color:#666666;margin:6px 0 0}
+  .err{font-size:13px;color:#c0392b;margin:6px 0 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  fieldset{border:0;padding:0;margin:0 0 18px}
+  .opt{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px;font-size:14px}
+  .submit{width:100%;padding:12px;background:#2668b2;color:#fff;border:0;border-radius:8px;
+          font-size:15px;font-weight:600;font-family:inherit}
+  .fine{font-size:13px;color:#666666;margin:18px 0 0;text-align:center}
+  .req{color:#c0392b}
+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<main class="shell">
+  <h1>Create your account</h1>
+  <p class="lede">14-day trial, no card required. Fields marked <span class="req" aria-hidden="true">*</span><span class="visually-hidden">asterisk</span> are required.</p>
+
+  <form action="#" method="post">
+    <div class="grid">
+      <div class="row">
+        <label class="lbl" for="first">First name <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span></label>
+        <input type="text" id="first" name="first" autocomplete="given-name" required>
+      </div>
+      <div class="row">
+        <label class="lbl" for="last">Last name <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span></label>
+        <input type="text" id="last" name="last" autocomplete="family-name" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <label class="lbl" for="email">Work email <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-err">
+      <p class="err" id="email-err">Enter a company email address.</p>
+    </div>
+
+    <div class="row">
+      <label class="lbl" for="password">Password <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span></label>
+      <input type="password" id="password" name="password" autocomplete="new-password" required aria-describedby="password-hint">
+      <p class="hint" id="password-hint">At least 12 characters, with one number and one symbol.</p>
+    </div>
+
+    <div class="row">
+      <label class="lbl" for="size">Company size</label>
+      <select name="size" id="size">
+        <option value="">Choose one</option>
+        <option>1-10</option>
+        <option>11-50</option>
+        <option>51-200</option>
+        <option>200+</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label class="lbl" for="source">How did you hear about us?</label>
+      <input type="text" id="source" name="source" placeholder="Optional">
+    </div>
+
+    <fieldset>
+      <legend class="visually-hidden">Terms and communication preferences</legend>
+      <div class="opt"><input type="checkbox" name="tos" id="tos"><label for="tos">I agree to the terms of service and the privacy policy.</label></div>
+      <div class="opt"><input type="checkbox" name="news" id="news"><label for="news">Send me product updates once a month.</label></div>
+    </fieldset>
+
+    <button type="submit" class="submit" aria-label="Create account"><span aria-hidden="true">&rarr;</span></button>
+    <p class="fine">Already have an account? <a href="#login">Log in</a></p>
+  </form>
+</main>
+</body>
+</html>
