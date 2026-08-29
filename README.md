@@ -529,12 +529,39 @@ report generator and the trajectory renderer.
 ## Reproduction
 
 Full setup, exact commands, versions, runtime and cost are in
-[REPRODUCTION.md](REPRODUCTION.md). The short version:
+[REPRODUCTION.md](REPRODUCTION.md).
+
+### Most of this can be checked without any credentials
+
+Every result claimed here is committed: the repaired pages, the raw axe reports,
+the screenshots, the gate verdicts and the full agent trajectories. So the
+evidence can be re-derived on your own machine, with the same scoring code, for
+nothing:
 
 ```bash
 npm install && uv pip install -e .
-python -m curbcut run b1        # the fair baseline
-python -m curbcut run final     # the agent
-python -m curbcut compare       # the table above
-python -m curbcut report final  # the developer-facing report
+
+python -m curbcut selftest            # the harm gates reject deliberate vandalism
+python -m curbcut beyond --originals  # none of the 16 extra checks is vacuous
+python -m curbcut rescore             # re-score every run from stored artefacts
+python -m curbcut compare             # the comparison table above
+python -m curbcut report final        # the developer-facing report
+python -m curbcut trajectory final    # what the agent actually did, step by step
+```
+
+No API key, no account, no spend. The web app's scan feature is free in the same
+way.
+
+### Running the agent yourself
+
+Only generating a *new* remediation needs credentials, and never the author's.
+Set `ANTHROPIC_API_KEY` in your environment, or `claude login` with an existing
+subscription. The `claude-agent-sdk` wheel bundles the CLI binary on supported
+platforms, so on Windows x64 `uv pip install -e .` was sufficient here with no
+separate install; other platforms are covered in
+[REPRODUCTION.md §3](REPRODUCTION.md).
+
+```bash
+python -m curbcut run b1        # the fair baseline, ~6 min, ~$1.70
+python -m curbcut run final     # the agent, ~60 min, ~$5
 ```

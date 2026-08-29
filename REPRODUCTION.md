@@ -21,26 +21,65 @@ Disk: about 400 MB, most of it the Chromium build Playwright downloads.
 Network: needed for installation and for the model. The agent itself has no
 network access.
 
-## 2. Authentication
+## 2. What you can verify with no credentials at all
 
-The agent runs through the Claude Agent SDK, which drives the Claude Code CLI.
-Either of these works, and **no credential is stored in this repository**:
+**Start here.** Every result this project claims is committed to the repository —
+the repaired pages, the axe reports, the screenshots, the gate verdicts and the
+full agent trajectories. So most of the submission can be checked without an API
+key, without an account, and without spending anything:
 
 ```bash
-# Option A - if you already use Claude Code
-claude login
+python -m curbcut selftest            # the harm gates reject deliberate vandalism
+python -m curbcut beyond --originals  # none of the 16 extra checks is vacuous
+python -m curbcut beyond b1           # score a committed run on the second axis
+python -m curbcut rescore             # re-score every run from stored artefacts
+python -m curbcut report final        # rebuild the developer-facing report
+python -m curbcut trajectory final    # render what the agent actually did
+python -m curbcut compare             # the comparison table
+```
 
-# Option B - an API key in the environment
+Those commands re-derive the numbers in the README from the committed evidence,
+using the same scoring code, on your machine. The web app's **scan** feature is
+free in the same way.
+
+Credentials are needed for exactly one thing: **generating a new remediation**
+(`curbcut run …`, or the Repair button in the web app).
+
+## 3. Authentication, when you want to run the agent yourself
+
+The agent runs through the Claude Agent SDK. **No credential is stored in this
+repository**, and you do not need the author's account — any of these works:
+
+```bash
+# Option A - an API key (pay as you go). The SDK reads it from the environment.
 export ANTHROPIC_API_KEY=sk-ant-...        # PowerShell: $env:ANTHROPIC_API_KEY="sk-ant-..."
+
+# Option B - an existing Claude subscription
+claude login
 ```
 
-Verify before running anything expensive:
+### You probably do not need to install the CLI separately
+
+The SDK drives the `claude` binary, but the `claude-agent-sdk` wheel **bundles
+it** on supported platforms — verified here on Windows x64, where
+`uv pip install -e .` alone was sufficient and no separate install was performed.
+
+If your platform's wheel does not bundle it, the SDK raises `CLINotFoundError`
+with the fix printed. For reference:
+
+| Platform | Install |
+|---|---|
+| macOS / Linux | `npm install -g @anthropic-ai/claude-code` |
+| Windows | run the native installer from claude.ai (the SDK refuses npm's `claude.cmd` shim) |
+| Any | point at an existing binary: `ClaudeAgentOptions(cli_path=...)` |
+
+Check it resolves before spending anything:
 
 ```bash
-claude --version
+python -c "import shutil; print(shutil.which('claude') or 'using the SDK bundled binary')"
 ```
 
-## 3. Setup
+## 4. Setup
 
 ```bash
 git clone <this-repo> curbcut
@@ -60,7 +99,7 @@ Linux it is `.venv/bin/python`. Every command below is written with a plain
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 ```
 
-## 4. Check the harness before spending anything
+## 5. Check the harness before spending anything
 
 These run no model and cost nothing. They confirm Chromium, axe-core and the
 scoring pipeline all work:
@@ -84,7 +123,7 @@ Expected: four `[PASS]` lines. Deleting the media and deleting the text are both
 rejected; the `aria-hidden` concealment scenario is accepted and labelled as a
 known gap; the legitimate repair scores 100%. Exit code 0.
 
-## 5. Data
+## 6. Data
 
 No external data and no personal data. The corpus is twelve HTML pages in
 `cases/`, written for this project. They are synthetic but built to mirror the
@@ -92,7 +131,7 @@ defects that occur in real production pages; each `case.json` records the
 persona, the seeded defects and why that pattern is realistic. Nothing in the
 repository needs to be downloaded or licensed.
 
-## 6. Run the baseline
+## 7. Run the baseline
 
 ```bash
 python -m curbcut run b1 --workers 3
@@ -101,7 +140,7 @@ python -m curbcut run b1 --workers 3
 `b1` is the fair baseline: the same model and the same axe-core report as the
 agent, in a single prompt, with no ability to check its own work.
 
-## 7. Run the agent
+## 8. Run the agent
 
 ```bash
 python -m curbcut run final
@@ -110,7 +149,7 @@ python -m curbcut run final
 `final` runs with all four capabilities on. Memory is sequential by design, so
 this configuration ignores `--workers` and processes pages in order.
 
-## 8. Reproduce the whole changelog
+## 9. Reproduce the whole changelog
 
 ```bash
 bash scripts/run_all.sh
@@ -137,7 +176,7 @@ python -m curbcut run final --force    # ignore finished pages and redo everythi
 This is not only a convenience: it is how the run in `results/` was produced,
 across two limit windows.
 
-## 9. Read the results
+## 10. Read the results
 
 ```bash
 python -m curbcut compare              # the summary table
@@ -180,7 +219,7 @@ Per-page artefacts live in `results/<config>/<case-id>/`:
 | `trajectory.jsonl` | every tool call, tool result and retry |
 | `meta.json` | cost, turns, wall time, the agent's own summary |
 
-## 10. Runtime and cost
+## 11. Runtime and cost
 
 Measured on the run recorded in `results/`, model `claude-sonnet-5`:
 
@@ -197,7 +236,7 @@ $9 and about an hour.
 Costs come from `total_cost_usd` reported by the SDK and are recorded per page
 in `meta.json`, so they can be audited rather than taken on trust.
 
-## 11. Expected output
+## 12. Expected output
 
 `python -m curbcut compare` prints one row per configuration. The two rows that
 matter are `b1` and `final`; the headline numbers are in the README's
@@ -209,7 +248,7 @@ If a run is interrupted, re-running the same configuration overwrites that
 configuration's directory cleanly. Results for other configurations are not
 touched.
 
-## 12. The web app
+## 13. The web app
 
 The CLI runs the evaluation. The web app is the product surface: pick or paste a
 page, scan it for free, watch the agent repair it live, and read the verdict.
@@ -259,7 +298,7 @@ real defects during development, all of them mine: `opacity` used to dim text
 (twice) and a status colour used as text rather than as a mark. Both patterns
 drop contrast below 4.5:1.
 
-## 13. Troubleshooting
+## 14. Troubleshooting
 
 **`browserType.launch: spawn EBUSY`** - Playwright is still downloading
 Chromium. Wait for `npm install` to finish and retry.
