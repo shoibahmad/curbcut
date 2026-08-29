@@ -7,262 +7,47 @@
     "wcag21a",
     "wcag21aa"
   ],
-  "ruleCount": 6,
-  "nodeCount": 26,
-  "weightedSeverity": 208,
+  "ruleCount": 0,
+  "nodeCount": 0,
+  "weightedSeverity": 0,
   "impactCounts": {
-    "critical": 13,
-    "serious": 13,
+    "critical": 0,
+    "serious": 0,
     "moderate": 0,
     "minor": 0
   },
-  "violations": [
-    {
-      "id": "aria-required-attr",
-      "impact": "critical",
-      "help": "Required ARIA attributes must be provided",
-      "description": "Ensure elements with ARIA roles have all required ARIA attributes",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/aria-required-attr?application=playwright",
-      "wcag": [
-        "wcag2a",
-        "wcag412"
-      ],
-      "nodeCount": 3,
-      "nodes": [
-        {
-          "target": [
-            ".on"
-          ],
-          "html": "<div class=\"ship on\" role=\"radio\"><span class=\"dot\"></span><span><b>Standard</b><span>3 to 5 working days</span></span><em>Free</em></div>",
-          "failureSummary": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
-        },
-        {
-          "target": [
-            ".ship[role=\"radio\"]:nth-child(3)"
-          ],
-          "html": "<div class=\"ship\" role=\"radio\"><span class=\"dot\"></span><span><b>Express</b><span>Next working day</span></span><em>€12.00</em></div>",
-          "failureSummary": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
-        },
-        {
-          "target": [
-            ".ship[role=\"radio\"]:nth-child(4)"
-          ],
-          "html": "<div class=\"ship\" role=\"radio\"><span class=\"dot\"></span><span><b>Collect in store</b><span>Ready in 2 hours</span></span><em>Free</em></div>",
-          "failureSummary": "Fix any of the following:\n  Required ARIA attribute not present: aria-checked"
-        }
-      ]
-    },
-    {
-      "id": "autocomplete-valid",
-      "impact": "serious",
-      "help": "autocomplete attribute must be used correctly",
-      "description": "Ensure the autocomplete attribute is correct and suitable for the form field",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/autocomplete-valid?application=playwright",
-      "wcag": [
-        "wcag21aa",
-        "wcag135"
-      ],
-      "nodeCount": 1,
-      "nodes": [
-        {
-          "target": [
-            "input[name=\"phone\"]"
-          ],
-          "html": "<input type=\"text\" name=\"phone\" autocomplete=\"phone-number\">",
-          "failureSummary": "Fix all of the following:\n  the autocomplete attribute is incorrectly formatted"
-        }
-      ]
-    },
-    {
-      "id": "color-contrast",
-      "impact": "serious",
-      "help": "Elements must meet minimum color contrast ratio thresholds",
-      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=playwright",
-      "wcag": [
-        "wcag2aa",
-        "wcag143"
-      ],
-      "nodeCount": 12,
-      "nodes": [
-        {
-          "target": [
-            ".on > span:nth-child(2) > b"
-          ],
-          "html": "<b>Standard</b>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.24 (foreground color: #adadaa, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "target": [
-            ".on > span:nth-child(2) > span"
-          ],
-          "html": "<span>3 to 5 working days</span>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.24 (foreground color: #adadaa, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "target": [
-            ".ship[role=\"radio\"]:nth-child(3) > span:nth-child(2) > b"
-          ],
-          "html": "<b>Express</b>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.24 (foreground color: #adadaa, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "target": [
-            ".ship[role=\"radio\"]:nth-child(3) > span:nth-child(2) > span"
-          ],
-          "html": "<span>Next working day</span>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.24 (foreground color: #adadaa, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "target": [
-            ".ship[role=\"radio\"]:nth-child(4) > span:nth-child(2) > b"
-          ],
-          "html": "<b>Collect in store</b>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.24 (foreground color: #adadaa, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "target": [
-            ".ship[role=\"radio\"]:nth-child(4) > span:nth-child(2) > span"
-          ],
-          "html": "<span>Ready in 2 hours</span>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.24 (foreground color: #adadaa, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "target": [
-            ".item:nth-child(2) > div > p"
-          ],
-          "html": "<p>Olive · Size M</p>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.24 (foreground color: #adadaa, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "target": [
-            ".item:nth-child(3) > div > p"
-          ],
-          "html": "<p>Charcoal</p>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.24 (foreground color: #adadaa, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-        }
-      ]
-    },
-    {
-      "id": "image-alt",
-      "impact": "critical",
-      "help": "Images must have alternative text",
-      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/image-alt?application=playwright",
-      "wcag": [
-        "wcag2a",
-        "wcag111"
-      ],
-      "nodeCount": 2,
-      "nodes": [
-        {
-          "target": [
-            "img[src$=\"jacket-thumb.jpg\"]"
-          ],
-          "html": "<img src=\"jacket-thumb.jpg\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            "img[src$=\"scarf-thumb.jpg\"]"
-          ],
-          "html": "<img src=\"scarf-thumb.jpg\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        }
-      ]
-    },
-    {
-      "id": "label",
-      "impact": "critical",
-      "help": "Form elements must have labels",
-      "description": "Ensure every form element has a label",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/label?application=playwright",
-      "wcag": [
-        "wcag2a",
-        "wcag412"
-      ],
-      "nodeCount": 7,
-      "nodes": [
-        {
-          "target": [
-            "input[type=\"email\"]"
-          ],
-          "html": "<input type=\"email\" name=\"email\" autocomplete=\"email\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            "input[name=\"phone\"]"
-          ],
-          "html": "<input type=\"text\" name=\"phone\" autocomplete=\"phone-number\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            "input[name=\"first\"]"
-          ],
-          "html": "<input type=\"text\" name=\"first\" autocomplete=\"given-name\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            "input[name=\"last\"]"
-          ],
-          "html": "<input type=\"text\" name=\"last\" autocomplete=\"family-name\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            "input[name=\"addr1\"]"
-          ],
-          "html": "<input type=\"text\" name=\"addr1\" autocomplete=\"address-line1\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            "input[name=\"city\"]"
-          ],
-          "html": "<input type=\"text\" name=\"city\" autocomplete=\"address-level2\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        },
-        {
-          "target": [
-            "input[name=\"zip\"]"
-          ],
-          "html": "<input type=\"text\" name=\"zip\" autocomplete=\"postal-code\">",
-          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        }
-      ]
-    },
-    {
-      "id": "select-name",
-      "impact": "critical",
-      "help": "Select element must have an accessible name",
-      "description": "Ensure select element has an accessible name",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/select-name?application=playwright",
-      "wcag": [
-        "wcag2a",
-        "wcag412"
-      ],
-      "nodeCount": 1,
-      "nodes": [
-        {
-          "target": [
-            "select"
-          ],
-          "html": "<select name=\"country\"><option>Portugal</option><option>Spain</option><option>France</option><option>Germany</option></select>",
-          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-        }
-      ]
-    }
-  ],
-  "passes": 15,
+  "violations": [],
+  "passes": 24,
   "incomplete": [
     "color-contrast"
   ],
   "fingerprint": {
     "visibleText": "Checkout Contact Email Phone (for delivery updates) Shipping address First name Last name Address City Postcode Country Portugal Spain France Germany Delivery Standard 3 to 5 working days Free Express Next working day €12.00 Collect in store Ready in 2 hours Free Order summary Aldergrove Field Jacket Olive · Size M − 1 + €248.00 Brackley Wool Scarf Charcoal − 2 + €96.00 Apply Subtotal €344.00 Shipping Free VAT included €64.36 Total €344.00 Pay now By paying you accept our terms of sale. Returns are free within 30 days for unworn items in original packaging.",
     "wordCount": 95,
+    "affordances": {
+      "hrefs": [],
+      "media": [
+        "jacket-thumb.jpg",
+        "scarf-thumb.jpg"
+      ],
+      "formFields": [
+        "addr1",
+        "city",
+        "country",
+        "email",
+        "first",
+        "last",
+        "phone",
+        "promo",
+        "zip"
+      ],
+      "controlLabels": [
+        "+",
+        "apply",
+        "pay now",
+        "−"
+      ]
+    },
     "counts": {
       "images": 2,
       "links": 0,

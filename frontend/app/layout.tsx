@@ -38,42 +38,50 @@ export default function RootLayout({
         </a>
 
         <header className="sticky top-0 z-30 border-b border-hairline bg-plane/85 backdrop-blur-sm">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-3.5">
-            <a
-              href="/"
-              className="flex items-center gap-2.5 rounded-md text-ink no-underline"
-            >
-              <span
-                aria-hidden="true"
-                className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-[color:var(--accent-ink)]"
+          <div className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-3 px-5 py-3.5">
+            {/* Left: Logo */}
+            <div className="flex items-center">
+              <a
+                href="/"
+                className="flex items-center gap-2.5 rounded-md text-ink no-underline"
               >
-                <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
-                  <path
-                    d="M3 17.5h18"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M7.5 17.5V10a4.5 4.5 0 0 1 9 0v7.5"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    fill="none"
-                  />
-                </svg>
-              </span>
-              <span className="leading-tight">
-                <span className="block text-[15px] font-semibold tracking-tight">
-                  Curbcut
+                <span
+                  aria-hidden="true"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-[color:var(--accent-ink)]"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+                    <path
+                      d="M3 17.5h18"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M7.5 17.5V10a4.5 4.5 0 0 1 9 0v7.5"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      fill="none"
+                    />
+                  </svg>
                 </span>
-                <span className="block text-[11.5px] text-ink-2">
-                  accessibility remediation, with proof
+                <span className="leading-tight">
+                  <span className="block text-[15px] font-semibold tracking-tight">
+                    Curbcut
+                  </span>
+                  <span className="hidden text-[11.5px] text-ink-2 sm:block">
+                    accessibility remediation, with proof
+                  </span>
                 </span>
-              </span>
-            </a>
+              </a>
+            </div>
 
-            <div className="ml-auto flex items-center gap-2">
+            {/* Center: Navigation — centered on page */}
+            <div className="order-3 flex w-full justify-center md:order-2 md:w-auto md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
               <MainNav />
+            </div>
+
+            {/* Right: Theme toggle */}
+            <div className="order-2 flex items-center md:order-3">
               <ThemeToggle />
             </div>
           </div>

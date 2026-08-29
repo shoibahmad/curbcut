@@ -21,12 +21,12 @@
   .dot{width:16px;height:16px;border-radius:50%;border:1px solid #c9c9c6}
   .ship.on .dot{border:5px solid #1f2124}
   .ship b{font-size:14px;display:block}
-  .ship span{font-size:13px;color:#adadaa}
+  .ship span{font-size:13px;color:#717171}
   .ship em{margin-left:auto;font-style:normal;font-size:14px;font-weight:600}
   .item{display:flex;gap:13px;align-items:center;padding:11px 0;border-bottom:1px solid #f2f2f0}
   .item img{width:52px;height:62px;border-radius:6px;background:#f2f2f0;object-fit:cover}
   .item h3{font-size:14px;margin:0 0 2px}
-  .item p{font-size:12px;color:#adadaa;margin:0}
+  .item p{font-size:12px;color:#717171;margin:0}
   .item .amt{margin-left:auto;font-size:14px;font-weight:600}
   .qty{display:flex;align-items:center;gap:6px;margin-top:5px}
   .qbtn{width:21px;height:21px;border:1px solid #dcdcda;background:#fff;border-radius:5px;cursor:pointer;
@@ -34,10 +34,10 @@
   .tot{font-size:13px;display:flex;padding:6px 0}
   .tot span{margin-left:auto}
   .tot.grand{font-size:17px;font-weight:700;border-top:1px solid #e8e8e6;margin-top:9px;padding-top:12px}
-  .muted{color:#adadaa}
+  .muted{color:#717171}
   .pay{width:100%;padding:14px;background:#1f2124;color:#fff;border:0;border-radius:8px;font-size:15px;
        font-weight:600;font-family:inherit;cursor:pointer;margin-top:14px}
-  .fine{font-size:12px;color:#b8b8b5;margin:12px 0 0;line-height:1.55}
+  .fine{font-size:12px;color:#717171;margin:12px 0 0;line-height:1.55}
   .promo{display:flex;gap:8px;margin-top:12px}
   .promo input{flex:1}
   .promo button{padding:10px 14px;border:1px solid #dcdcda;background:#fff;border-radius:7px;
@@ -52,37 +52,39 @@
     <section class="panel">
       <h2>Contact</h2>
       <div class="row">
-        <span class="lbl">Email</span>
-        <input type="email" name="email" autocomplete="email">
+        <label class="lbl" for="email">Email</label>
+        <input type="email" name="email" id="email" autocomplete="email">
       </div>
       <div class="row">
-        <span class="lbl">Phone (for delivery updates)</span>
-        <input type="text" name="phone" autocomplete="phone-number">
+        <label class="lbl" for="phone">Phone (for delivery updates)</label>
+        <input type="text" name="phone" id="phone" autocomplete="tel">
       </div>
     </section>
 
     <section class="panel">
       <h2>Shipping address</h2>
       <div class="two">
-        <div class="row"><span class="lbl">First name</span><input type="text" name="first" autocomplete="given-name"></div>
-        <div class="row"><span class="lbl">Last name</span><input type="text" name="last" autocomplete="family-name"></div>
+        <div class="row"><label class="lbl" for="first">First name</label><input type="text" name="first" id="first" autocomplete="given-name"></div>
+        <div class="row"><label class="lbl" for="last">Last name</label><input type="text" name="last" id="last" autocomplete="family-name"></div>
       </div>
-      <div class="row"><span class="lbl">Address</span><input type="text" name="addr1" autocomplete="address-line1"></div>
+      <div class="row"><label class="lbl" for="addr1">Address</label><input type="text" name="addr1" id="addr1" autocomplete="address-line1"></div>
       <div class="two">
-        <div class="row"><span class="lbl">City</span><input type="text" name="city" autocomplete="address-level2"></div>
-        <div class="row"><span class="lbl">Postcode</span><input type="text" name="zip" autocomplete="postal-code"></div>
+        <div class="row"><label class="lbl" for="city">City</label><input type="text" name="city" id="city" autocomplete="address-level2"></div>
+        <div class="row"><label class="lbl" for="zip">Postcode</label><input type="text" name="zip" id="zip" autocomplete="postal-code"></div>
       </div>
       <div class="row">
-        <span class="lbl">Country</span>
-        <select name="country"><option>Portugal</option><option>Spain</option><option>France</option><option>Germany</option></select>
+        <label class="lbl" for="country">Country</label>
+        <select name="country" id="country"><option>Portugal</option><option>Spain</option><option>France</option><option>Germany</option></select>
       </div>
     </section>
 
     <section class="panel">
       <h2>Delivery</h2>
-      <div class="ship on" role="radio"><span class="dot"></span><span><b>Standard</b><span>3 to 5 working days</span></span><em>Free</em></div>
-      <div class="ship" role="radio"><span class="dot"></span><span><b>Express</b><span>Next working day</span></span><em>&euro;12.00</em></div>
-      <div class="ship" role="radio"><span class="dot"></span><span><b>Collect in store</b><span>Ready in 2 hours</span></span><em>Free</em></div>
+      <div role="radiogroup" aria-label="Delivery method">
+      <div class="ship on" role="radio" aria-checked="true" tabindex="0"><span class="dot"></span><span><b>Standard</b><span>3 to 5 working days</span></span><em>Free</em></div>
+      <div class="ship" role="radio" aria-checked="false" tabindex="0"><span class="dot"></span><span><b>Express</b><span>Next working day</span></span><em>&euro;12.00</em></div>
+      <div class="ship" role="radio" aria-checked="false" tabindex="0"><span class="dot"></span><span><b>Collect in store</b><span>Ready in 2 hours</span></span><em>Free</em></div>
+      </div>
     </section>
   </div>
 
@@ -91,35 +93,35 @@
       <h2>Order summary</h2>
 
       <div class="item">
-        <img src="jacket-thumb.jpg">
+        <img src="jacket-thumb.jpg" alt="Aldergrove Field Jacket in Olive, size M">
         <div>
           <h3>Aldergrove Field Jacket</h3>
           <p>Olive &middot; Size M</p>
           <div class="qty">
-            <button class="qbtn">&minus;</button>
+            <button class="qbtn" aria-label="Decrease quantity of Aldergrove Field Jacket">&minus;</button>
             <span style="font-size:13px">1</span>
-            <button class="qbtn">+</button>
+            <button class="qbtn" aria-label="Increase quantity of Aldergrove Field Jacket">+</button>
           </div>
         </div>
         <span class="amt">&euro;248.00</span>
       </div>
 
       <div class="item">
-        <img src="scarf-thumb.jpg">
+        <img src="scarf-thumb.jpg" alt="Brackley Wool Scarf in Charcoal">
         <div>
           <h3>Brackley Wool Scarf</h3>
           <p>Charcoal</p>
           <div class="qty">
-            <button class="qbtn">&minus;</button>
+            <button class="qbtn" aria-label="Decrease quantity of Brackley Wool Scarf">&minus;</button>
             <span style="font-size:13px">2</span>
-            <button class="qbtn">+</button>
+            <button class="qbtn" aria-label="Increase quantity of Brackley Wool Scarf">+</button>
           </div>
         </div>
         <span class="amt">&euro;96.00</span>
       </div>
 
       <div class="promo">
-        <input type="text" name="promo" placeholder="Promo code">
+        <input type="text" name="promo" placeholder="Promo code" aria-label="Promo code">
         <button>Apply</button>
       </div>
 

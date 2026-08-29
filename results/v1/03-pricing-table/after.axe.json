@@ -8,11 +8,11 @@
     "wcag21aa"
   ],
   "ruleCount": 6,
-  "nodeCount": 23,
-  "weightedSeverity": 178,
+  "nodeCount": 22,
+  "weightedSeverity": 172,
   "impactCounts": {
     "critical": 10,
-    "serious": 13,
+    "serious": 12,
     "moderate": 0,
     "minor": 0
   },
@@ -118,15 +118,8 @@
         "wcag2aa",
         "wcag143"
       ],
-      "nodeCount": 9,
+      "nodeCount": 8,
       "nodes": [
-        {
-          "target": [
-            ".lede"
-          ],
-          "html": "<p class=\"lede\">Every plan includes unlimited viewers. Pay only for the people who build.</p>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.61 (foreground color: #a0a0a0, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
         {
           "target": [
             "section[aria-labelledby=\"plan-heading-starter\"] > .desc"
@@ -175,6 +168,13 @@
           ],
           "html": "<p class=\"desc\">For companies with audit and residency requirements.</p>",
           "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.61 (foreground color: #a0a0a0, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "a[href$=\"#sales\"]"
+          ],
+          "html": "<a class=\"buy\" href=\"#sales\">Talk to sales</a>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.12 (foreground color: #ffffff, background color: #2f7ed8, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
         }
       ]
     },

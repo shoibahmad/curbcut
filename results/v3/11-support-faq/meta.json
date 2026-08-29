@@ -1,13 +1,13 @@
 {
   "case_id": "11-support-faq",
   "config": "v3",
-  "wall_seconds": 9.5,
-  "verify_calls": 0,
+  "wall_seconds": 124.3,
+  "verify_calls": 1,
   "scan_calls": 0,
   "memory_writes": 0,
-  "summary": "You've hit your session limit \u00b7 resets 1:50am (Asia/Kolkata)",
-  "cost_usd": 0,
-  "turns": 1,
-  "error": "ResultError: Claude Code returned an error result: You've hit your session limit \u00b7 resets 1:50am (Asia/Kolkata) (exit code: 1)",
-  "duration_ms": 833
+  "summary": "All 12 violations resolved, all harm gates pass. Let me record the fixes for future reuse.\n\nRecording fixes wasn't permitted in this session, but the remediation itself is complete and verified. Here's the summary:\n\n## Summary\n\nAll 12 violations resolved (100%), 0 new violations, 100% content preserved, 0.14% pixel diff (font-color darkening only).\n\n**1. `aria-allowed-attr` / `aria-valid-attr-value` (4 accordion headers, `.q` divs)**\n- The `.q` divs carried `aria-expanded` and `aria-controls` but had no role, so a plain `<div>` (default role \"generic\") isn't allowed to hold those attributes.\n- Also discovered a real bug while fixing this: `aria-controls` pointed at `a1`/`a2`/`a3`/`a4`, which don't exist anywhere in the page \u2014 the actual answer panels are `id=\"ans-1\"` through `id=\"ans-4\"`. The accordion's ARIA wiring was silently broken for every assistive-tech user.\n- Fix: added `role=\"button\" tabindex=\"0\"` to each `.q` div (earns the expanded/controls contract and makes them keyboard-focusable, since there's no native `<button>` markup or JS in this static page), and corrected each `aria-controls` to reference the real panel id.\n\n**2. `button-name` (search button)**\n- The magnifier-icon button in the searchbar had only an `aria-hidden` SVG inside, so it had no accessible name.\n- Fix: `aria-label=\"Search\"` on the `<button>`. The icon's `aria-hidden=\"true\"` was already correctly set, so it won't be announced twice.\n\n**3. `color-contrast` (6 text nodes)**\n- `.hero p` (#a9a9a9 on #f4f7fa) and `.foot p` (#a9a9a9 on white) \u2192 `#666666` (~5.3\u20135.7:1).\n- `.cat span` \u00d7 3 (#adadad on white) \u2192 `#666666` (~5.7:1).\n- `.a a` inline link (#9dc0e6 on white, inside the FAQ answer body) \u2192 `#2568b0` (~5.7:1), keeping the blue hue; the existing default underline already satisfies link-in-text-block distinction.\n- Kept every color neutral-to-neutral and blue-to-blue (no hue shift), darkened just enough to clear 4.5:1 with margin against each element's actual background.\n\n**Nothing left unfixed.** Note for the page owner: since the accordion has no visible `<script>` in this file, I only repaired the ARIA semantics/wiring \u2014 I did not add click/keyboard toggle JS, since that's presumably supplied elsewhere in your build and out of scope for an accessibility-markup pass. Worth double-checking that your toggle script (wherever it lives) reads/writes `aria-expanded` on the `.q` element itself now that it's a proper `role=\"button\"`.",
+  "cost_usd": 0.2463174,
+  "turns": 18,
+  "error": null,
+  "duration_ms": 118125
 }

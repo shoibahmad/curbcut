@@ -324,6 +324,7 @@ axe-core saturates on this corpus, so violation count alone stops separating a t
 |---|---|---|---:|---:|---:|---:|
 | Baseline | `b0` | One direct prompt: the page, and 'fix the accessibility problems'. No scanner output. | **91.2%** | 91.2% | 12/12 | $0.212 |
 | Baseline | `b1` | One direct prompt plus the axe-core report pasted in. What a developer does today. | **100.0%** | 100.0% | 12/12 | $0.142 |
+| Iteration 3 | `v3` | Adds `verify_fix`: independent re-scan, screenshot diff and the four harm gates. | **100.0%** | 100.0% | 12/12 | $0.364 |
 | Final | `final` | Adds the `fix-reviewer` subagent for the quality no scanner can judge. | **100.0%** | 100.0% | 12/12 | $0.568 |
 
 ### Every page, baseline against agent

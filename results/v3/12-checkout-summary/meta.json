@@ -1,13 +1,13 @@
 {
   "case_id": "12-checkout-summary",
   "config": "v3",
-  "wall_seconds": 8.4,
-  "verify_calls": 0,
+  "wall_seconds": 155.4,
+  "verify_calls": 1,
   "scan_calls": 0,
   "memory_writes": 0,
-  "summary": "You've hit your session limit \u00b7 resets 1:50am (Asia/Kolkata)",
-  "cost_usd": 0,
-  "turns": 1,
-  "error": "ResultError: Claude Code returned an error result: You've hit your session limit \u00b7 resets 1:50am (Asia/Kolkata) (exit code: 1)",
-  "duration_ms": 667
+  "summary": "All 26 violations resolved, all harm gates pass. Let me record the successful techniques for future reuse.\n\n(Memory recording is not permitted in this session \u2014 skipping, not required for the task.)\n\n## Summary for the page owner\n\nAll 26 reported violations are fixed; verification shows 0 remaining violations, no new issues introduced, 100% of visible text preserved, and only a 0.21% pixel diff (from the darkened grey text, which was required for compliance).\n\n**What changed and why:**\n\n1. **`aria-required-attr` (delivery method radios)** \u2014 Added `aria-checked=\"true\"/\"false\"` to the three `.ship[role=\"radio\"]` divs to reflect which option is selected. Also wrapped them in a `role=\"radiogroup\" aria-label=\"Delivery method\"` container and added `tabindex=\"0\"` to each option so the custom widget is keyboard-focusable (it had no way to receive focus before).\n\n2. **`image-alt`** \u2014 Added descriptive alt text to the two product thumbnails: `\"Aldergrove Field Jacket in Olive, size M\"` and `\"Brackley Wool Scarf in Charcoal\"`, based on the copy already next to each image.\n\n3. **`label` / `select-name`** \u2014 Converted the visible `<span class=\"lbl\">` field captions (Email, Phone, First/Last name, Address, City, Postcode, Country) into real `<label for=\"...\">` elements pointing at matching `id`s added to each input/select. This is visually identical (same class, same text) but now clickable and screen-reader-announced.\n\n4. **`autocomplete-valid`** \u2014 Changed the invalid token `autocomplete=\"phone-number\"` to the correct WHATWG token `autocomplete=\"tel\"`.\n\n5. **`color-contrast`** \u2014 The greys `#adadaa` and `#b8b8b5` used for shipping option labels/descriptions, item variant text, \"muted\" summary labels, and the fine-print footer all failed 4.5:1 against white. Darkened all four to `#717171` (4.87:1), keeping the same neutral hue so the visual hierarchy is preserved, just slightly bolder.\n\n**Small extras beyond the scanner's list** (low-risk, no visual change, so I included them):\n- Added `aria-label=\"Promo code\"` to the promo input, which previously relied on a placeholder alone (placeholders disappear on focus and don't satisfy 3.3.2).\n- Added descriptive `aria-label`s to the quantity `\u2212`/`+` buttons (e.g. \"Decrease quantity of Aldergrove Field Jacket\") since a bare \"\u2212\" character is ambiguous to screen reader users, especially with two identical button pairs on the page.\n\n**Nothing was left unfixed.** No content, controls, or images were removed \u2014 every fix added the missing semantics/contrast rather than hiding or deleting anything.",
+  "cost_usd": 0.3183818,
+  "turns": 21,
+  "error": null,
+  "duration_ms": 151964
 }
