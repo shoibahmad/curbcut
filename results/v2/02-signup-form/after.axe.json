@@ -1,0 +1,211 @@
+{
+  "file": "D:\\Micro1 hackathon\\results\\v2\\02-signup-form\\output.html",
+  "axeVersion": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "ruleCount": 5,
+  "nodeCount": 12,
+  "weightedSeverity": 100,
+  "impactCounts": {
+    "critical": 7,
+    "serious": 5,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [
+    {
+      "id": "autocomplete-valid",
+      "impact": "serious",
+      "help": "autocomplete attribute must be used correctly",
+      "description": "Ensure the autocomplete attribute is correct and suitable for the form field",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/autocomplete-valid?application=playwright",
+      "wcag": [
+        "wcag21aa",
+        "wcag135"
+      ],
+      "nodeCount": 1,
+      "nodes": [
+        {
+          "target": [
+            "input[type=\"email\"]"
+          ],
+          "html": "<input type=\"email\" name=\"email\" autocomplete=\"email address\">",
+          "failureSummary": "Fix all of the following:\n  the autocomplete attribute is incorrectly formatted"
+        }
+      ]
+    },
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "description": "Ensure buttons have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/button-name?application=playwright",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodeCount": 1,
+      "nodes": [
+        {
+          "target": [
+            "button"
+          ],
+          "html": "<button type=\"submit\" class=\"submit\"><span aria-hidden=\"true\">→</span></button>",
+          "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+        }
+      ]
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=playwright",
+      "wcag": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "nodeCount": 4,
+      "nodes": [
+        {
+          "target": [
+            ".lede"
+          ],
+          "html": "<p class=\"lede\">14-day trial, no card required. Fields marked <span class=\"req\">*</span> are required.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.77 (foreground color: #9b9b9b, background color: #ffffff, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".err"
+          ],
+          "html": "<p class=\"err\">Enter a company email address.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.42 (foreground color: #ef8a8a, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".hint"
+          ],
+          "html": "<p class=\"hint\">At least 12 characters, with one number and one symbol.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.46 (foreground color: #a5a5a5, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".fine"
+          ],
+          "html": "<p class=\"fine\">Already have an account? <a href=\"#login\">Log in</a></p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.77 (foreground color: #9b9b9b, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "description": "Ensure every form element has a label",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/label?application=playwright",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodeCount": 5,
+      "nodes": [
+        {
+          "target": [
+            "input[name=\"first\"]"
+          ],
+          "html": "<input type=\"text\" name=\"first\" autocomplete=\"given-name\">",
+          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+        },
+        {
+          "target": [
+            "input[name=\"last\"]"
+          ],
+          "html": "<input type=\"text\" name=\"last\" autocomplete=\"family-name\">",
+          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+        },
+        {
+          "target": [
+            "input[type=\"email\"]"
+          ],
+          "html": "<input type=\"email\" name=\"email\" autocomplete=\"email address\">",
+          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+        },
+        {
+          "target": [
+            "input[type=\"password\"]"
+          ],
+          "html": "<input type=\"password\" name=\"password\" autocomplete=\"new-password\">",
+          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+        },
+        {
+          "target": [
+            "input[name=\"news\"]"
+          ],
+          "html": "<input type=\"checkbox\" name=\"news\">",
+          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+        }
+      ]
+    },
+    {
+      "id": "select-name",
+      "impact": "critical",
+      "help": "Select element must have an accessible name",
+      "description": "Ensure select element has an accessible name",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/select-name?application=playwright",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodeCount": 1,
+      "nodes": [
+        {
+          "target": [
+            "select"
+          ],
+          "html": "<select name=\"size\">\n        <option value=\"\">Choose one</option>\n        <option>1-10</option>\n        <option>11-50</option>\n        <option>51-200</option>\n        <option>200+</option>\n      </select>",
+          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+        }
+      ]
+    }
+  ],
+  "passes": 15,
+  "incomplete": [
+    "color-contrast"
+  ],
+  "fingerprint": {
+    "visibleText": "Create your account 14-day trial, no card required. Fields marked * are required. First name * Last name * Work email * Enter a company email address. Password * At least 12 characters, with one number and one symbol. Company size Choose one 1-10 11-50 51-200 200+ How did you hear about us? I agree to the terms of service and the privacy policy. Send me product updates once a month. → Already have an account? Log in",
+    "wordCount": 78,
+    "affordances": {
+      "hrefs": [
+        "#login"
+      ],
+      "media": [],
+      "formFields": [
+        "email",
+        "first",
+        "last",
+        "news",
+        "password",
+        "size",
+        "source",
+        "tos"
+      ],
+      "controlLabels": [
+        "log in"
+      ]
+    },
+    "counts": {
+      "images": 0,
+      "links": 1,
+      "buttons": 1,
+      "inputs": 8,
+      "headings": 1,
+      "tables": 0
+    },
+    "textHash": "5cbdd68c4cf7"
+  }
+}

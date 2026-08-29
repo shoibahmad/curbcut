@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Northwind</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;background:#fff;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;
+        display:flex;min-height:100vh}
+  .left{flex:1;display:flex;align-items:center;justify-content:center;padding:40px}
+  .right{width:44%;background:#eef4fb;display:flex;align-items:center;justify-content:center;padding:40px}
+  .box{width:100%;max-width:360px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;margin-bottom:30px}
+  h1{font-size:24px;margin:0 0 6px}
+  .lede{color:#a6a6a6;font-size:14px;margin:0 0 26px}
+  .row{margin-bottom:15px;position:relative}
+  .lbl{display:block;font-size:13px;font-weight:600;color:#3c4650;margin-bottom:6px}
+  input[type=email],input[type=password]{width:100%;padding:11px 12px;border:1px solid #d6dade;
+        border-radius:8px;font-size:15px;font-family:inherit}
+  .peek{position:absolute;right:9px;top:31px;border:0;background:transparent;padding:5px;cursor:pointer}
+  .alert{background:#fdf1f1;border:1px solid #f7dcdc;border-radius:8px;padding:10px 12px;
+         font-size:13px;color:#eb9a9a;margin-bottom:16px}
+  .between{display:flex;align-items:center;justify-content:space-between;margin:14px 0 20px;font-size:13px}
+  .between label{display:flex;gap:7px;align-items:center;color:#3c4650}
+  .between a{color:#9fbfe4;text-decoration:none}
+  .go{width:100%;padding:12px;background:#2f7ed8;color:#fff;border:0;border-radius:8px;font-size:15px;
+      font-weight:600;font-family:inherit;cursor:pointer}
+  .or{display:flex;align-items:center;gap:12px;margin:22px 0;color:#b8b8b8;font-size:12px}
+  .or:before,.or:after{content:"";flex:1;height:1px;background:#eceff2}
+  .sso{display:flex;gap:10px}
+  .sso button{flex:1;padding:10px;border:1px solid #e0e4e8;background:#fff;border-radius:8px;cursor:pointer;
+       display:inline-flex;align-items:center;justify-content:center}
+  .foot{font-size:13px;color:#a6a6a6;margin-top:26px;text-align:center}
+  blockquote{max-width:340px;margin:0;font-size:19px;line-height:1.5;color:#2b3138}
+  .who{font-size:13px;color:#8fa6c0;margin-top:16px}
+</style>
+</head>
+<body>
+<main class="left">
+  <div class="box">
+    <p class="brand"><img src="logo.svg" width="22" height="22"> Northwind</p>
+    <h1>Sign in</h1>
+    <p class="lede">Use the email address your workspace was created with.</p>
+
+    <div class="alert">That password did not match. Two attempts remaining.</div>
+
+    <form action="#" method="post">
+      <div class="row">
+        <span class="lbl">Email</span>
+        <input type="email" name="email" autocomplete="user-name">
+      </div>
+      <div class="row">
+        <span class="lbl">Password</span>
+        <input type="password" name="password" autocomplete="current-password">
+        <button class="peek"><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M1 7.5S3.6 3 7.5 3 14 7.5 14 7.5 11.4 12 7.5 12 1 7.5 1 7.5z" fill="none" stroke="#8a949e" stroke-width="1.3"/><circle cx="7.5" cy="7.5" r="1.9" fill="#8a949e"/></svg></button>
+      </div>
+
+      <div class="between">
+        <label><input type="checkbox" name="remember"> Keep me signed in</label>
+        <a href="#reset">Forgot password?</a>
+      </div>
+
+      <button class="go">Sign in</button>
+    </form>
+
+    <div class="or">or continue with</div>
+    <div class="sso">
+      <button><img src="google.svg" width="18" height="18"></button>
+      <button><img src="microsoft.svg" width="18" height="18"></button>
+      <button><img src="okta.svg" width="18" height="18"></button>
+    </div>
+
+    <p class="foot">New here? <a href="#signup">Create an account</a></p>
+  </div>
+</main>
+
+<aside class="right">
+  <div>
+    <blockquote>We replaced four internal reporting tools with Northwind in a fortnight, and the
+    support load went to almost nothing.</blockquote>
+    <p class="who">Marta Ellis, Head of Data at Corva</p>
+  </div>
+</aside>
+</body>
+</html>

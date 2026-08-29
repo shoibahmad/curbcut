@@ -1,0 +1,60 @@
+{
+  "file": "D:\\Micro1 hackathon\\results\\final\\10-careers-list\\output.html",
+  "axeVersion": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "ruleCount": 0,
+  "nodeCount": 0,
+  "weightedSeverity": 0,
+  "impactCounts": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [],
+  "passes": 20,
+  "incomplete": [],
+  "fingerprint": {
+    "visibleText": "Open roles We are 62 people across nine countries, building the reporting layer that data teams hand to their customers. Everything below is open right now. All teams Engineering Design Go to market Any location Remote, Europe Lisbon Berlin ENGINEERING Senior Backend Engineer, Query Remote, Europe · Full time Apply Front-end Engineer, Embeds Lisbon or remote · Full time Apply Site Reliability Engineer Remote, Europe · Full time Apply DESIGN Product Designer, Dashboards Berlin or remote · Full time Apply GO TO MARKET Solutions Engineer, EMEA Remote, Europe · Full time Apply Technical Writer Remote, Europe · Contract Apply We review every application ourselves and reply within two weeks, including when the answer is no. If nothing here fits, write to careers at northwind dot example and tell us what you would rather be doing.",
+    "wordCount": 135,
+    "affordances": {
+      "hrefs": [
+        "#r1",
+        "#r2",
+        "#r3",
+        "#r4",
+        "#r5",
+        "#r6"
+      ],
+      "media": [
+        "desk-setup.jpg",
+        "office-lisbon.jpg",
+        "team-offsite.jpg"
+      ],
+      "formFields": [
+        "loc"
+      ],
+      "controlLabels": [
+        "all teams",
+        "apply",
+        "design",
+        "engineering",
+        "go to market"
+      ]
+    },
+    "counts": {
+      "images": 3,
+      "links": 6,
+      "buttons": 10,
+      "inputs": 1,
+      "headings": 7,
+      "tables": 0
+    },
+    "textHash": "9f9c27e3e957"
+  }
+}

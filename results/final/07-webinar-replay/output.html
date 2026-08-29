@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replay: Warehouse cost control - Northwind</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#fff}
+  .wrap{max-width:900px;margin:0 auto;padding:40px 24px 72px}
+  .kick{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#717171;margin:0 0 10px}
+  h1{font-size:32px;margin:0 0 10px;letter-spacing:-0.01em}
+  .meta{color:#717171;font-size:14px;margin:0 0 26px}
+  video{width:100%;height:420px;background:#12161b;border-radius:10px;display:block}
+  .under{display:flex;gap:12px;align-items:center;margin:14px 0 34px}
+  .under p{margin:0;font-size:14px;color:#717171;margin-right:auto}
+  .pill{border:1px solid #e6e8eb;background:#fff;border-radius:20px;padding:7px 14px;font-size:13px;
+        font-family:inherit;cursor:pointer;color:#3c4650}
+  h2{font-size:20px;margin:34px 0 12px}
+  p.body{font-size:16px;line-height:1.65;margin:0 0 18px;color:#2b3138}
+  .speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0 34px}
+  .sp{border:1px solid #e6e8eb;border-radius:11px;padding:18px;text-align:center}
+  .sp img{width:66px;height:66px;border-radius:50%;background:#eef2f6;margin-bottom:10px}
+  .sp h3{font-size:15px;margin:0 0 3px}
+  .sp p{font-size:13px;color:#717171;margin:0}
+  .carousel{border:1px solid #e6e8eb;border-radius:11px;padding:18px;margin-bottom:34px}
+  .chead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .chead h2{margin:0;font-size:15px;margin-right:auto}
+  .nav{border:1px solid #e6e8eb;background:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;
+       display:inline-flex;align-items:center;justify-content:center}
+  .slides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .slide{border:1px solid #f0f2f4;border-radius:9px;padding:14px;font-size:14px}
+  .slide span{display:block;font-size:12px;color:#717171;margin-bottom:5px}
+  .map{margin-top:12px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kick">Webinar replay</p>
+  <h1>Warehouse cost control without slowing your analysts down</h1>
+  <p class="meta">Recorded 4 February 2026 &middot; 47 minutes &middot; 1,240 registered</p>
+
+  <video controls poster="replay-poster.jpg">
+    <source src="replay.mp4" type="video/mp4">
+  </video>
+
+  <div class="under">
+    <p>Slides and the query pack are available to registered attendees.</p>
+    <button class="pill">Download slides</button>
+    <button class="pill">Get the query pack</button>
+  </div>
+
+  <h2>What we covered</h2>
+  <p class="body">Three teams walk through the controls they put in place after their warehouse bill
+  tripled in a single quarter. The session is practical rather than theoretical: every control shown
+  is one the panel currently runs in production, including the ones that turned out to be a mistake.</p>
+
+  <div class="speakers">
+    <div class="sp">
+      <img src="speaker-ellis.jpg" width="66" height="66" alt="">
+      <h3>Marta Ellis</h3>
+      <p>Head of Data, Corva</p>
+    </div>
+    <div class="sp">
+      <img src="speaker-okafor.jpg" width="66" height="66" alt="">
+      <h3>Daniel Okafor</h3>
+      <p>Analytics Engineer, Halden</p>
+    </div>
+    <div class="sp">
+      <img src="speaker-lin.jpg" width="66" height="66" alt="">
+      <h3>Wei Lin</h3>
+      <p>Platform Lead, Northwind</p>
+    </div>
+  </div>
+
+  <div class="carousel">
+    <div class="chead">
+      <h2>Chapters</h2>
+      <button class="nav" aria-label="Previous chapter"><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M7 1L2.5 5.5 7 10" fill="none" stroke="#5b6672" stroke-width="1.6"/></svg></button>
+      <button class="nav" aria-label="Next chapter"><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M4 1l4.5 4.5L4 10" fill="none" stroke="#5b6672" stroke-width="1.6"/></svg></button>
+    </div>
+    <div class="slides">
+      <div class="slide"><span>00:00</span> Why the bill tripled</div>
+      <div class="slide"><span>11:20</span> Query-level attribution</div>
+      <div class="slide"><span>26:45</span> The controls that backfired</div>
+    </div>
+  </div>
+
+  <h2>Where we are next</h2>
+  <p class="body">The panel reconvenes in person at the Amsterdam meetup. The venue is below.</p>
+  <div class="map">
+    <iframe src="about:blank" width="100%" height="230" style="border:1px solid #e6e8eb;border-radius:9px" title="Amsterdam meetup venue map"></iframe>
+  </div>
+</main>
+</body>
+</html>

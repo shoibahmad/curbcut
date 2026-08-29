@@ -1,0 +1,11 @@
+{
+  "case_id": "04-blog-article",
+  "config": "b2",
+  "wall_seconds": 24.8,
+  "returned_document": false,
+  "summary": "You've hit your session limit \u00b7 resets 1:50am (Asia/Kolkata)",
+  "cost_usd": 0,
+  "turns": 1,
+  "error": "ResultError: Claude Code returned an error result: You've hit your session limit \u00b7 resets 1:50am (Asia/Kolkata) (exit code: 1)",
+  "duration_ms": 623
+}

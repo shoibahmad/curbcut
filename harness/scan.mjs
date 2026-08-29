@@ -29,10 +29,14 @@ function arg(name, fallback = null) {
 }
 
 const htmlPath = arg('html');
-if (!htmlPath) {
-  console.error('scan.mjs: --html <file> is required');
+const targetUrl = arg('url');
+if (!htmlPath && !targetUrl) {
+  console.error('scan.mjs: --html <file> or --url <http://...> is required');
   process.exit(2);
 }
+// A live URL lets us point this scanner at our own web UI. An accessibility
+// tool whose interface is inaccessible is not a tool, it is an argument.
+const target = targetUrl || pathToFileURL(resolve(htmlPath)).href;
 const jsonOut = arg('json');
 const shotOut = arg('shot');
 
@@ -47,7 +51,7 @@ const page = await context.newPage();
 
 let report;
 try {
-  await page.goto(pathToFileURL(resolve(htmlPath)).href, { waitUntil: 'load' });
+  await page.goto(target, { waitUntil: targetUrl ? 'networkidle' : 'load' });
   // Settle any layout/font work so screenshots are byte-stable across runs.
   await page.waitForTimeout(250);
 
@@ -139,7 +143,7 @@ try {
   }
 
   report = {
-    file: htmlPath,
+    file: htmlPath || targetUrl,
     axeVersion: results.testEngine?.version ?? null,
     tags: WCAG_TAGS,
     ruleCount: violations.length,
@@ -155,7 +159,7 @@ try {
     },
   };
 } catch (err) {
-  report = { file: htmlPath, error: String(err && err.message ? err.message : err) };
+  report = { file: htmlPath || targetUrl, error: String(err && err.message ? err.message : err) };
 } finally {
   await browser.close();
 }

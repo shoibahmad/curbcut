@@ -7,7 +7,14 @@ __pycache__/
 # Node
 node_modules/
 
-# Scratch scan output kept out of the repo; real results are committed
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+frontend/.turbo/
+
+# Transient run output. Real evaluation results in results/<config>/ are committed.
+results/_web_jobs/
 results/_probe*
 results/_p*.json
 logs/

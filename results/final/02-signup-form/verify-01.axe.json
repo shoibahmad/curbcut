@@ -1,0 +1,78 @@
+{
+  "file": "D:\\Micro1 hackathon\\results\\final\\02-signup-form\\output.html",
+  "axeVersion": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "ruleCount": 1,
+  "nodeCount": 1,
+  "weightedSeverity": 10,
+  "impactCounts": {
+    "critical": 1,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [
+    {
+      "id": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "description": "Ensure every form element has a label",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/label?application=playwright",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodeCount": 1,
+      "nodes": [
+        {
+          "target": [
+            "input[name=\"news\"]"
+          ],
+          "html": "<input type=\"checkbox\" name=\"news\">",
+          "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+        }
+      ]
+    }
+  ],
+  "passes": 22,
+  "incomplete": [
+    "color-contrast"
+  ],
+  "fingerprint": {
+    "visibleText": "Create your account 14-day trial, no card required. Fields marked * are required. First name * Last name * Work email * Enter a company email address. Password * At least 12 characters, with one number and one symbol. Company size Choose one 1-10 11-50 51-200 200+ How did you hear about us? I agree to the terms of service and the privacy policy. Send me product updates once a month. → Already have an account? Log in",
+    "wordCount": 78,
+    "affordances": {
+      "hrefs": [
+        "#login"
+      ],
+      "media": [],
+      "formFields": [
+        "email",
+        "first",
+        "last",
+        "news",
+        "password",
+        "size",
+        "source",
+        "tos"
+      ],
+      "controlLabels": [
+        "log in"
+      ]
+    },
+    "counts": {
+      "images": 0,
+      "links": 1,
+      "buttons": 1,
+      "inputs": 8,
+      "headings": 1,
+      "tables": 0
+    },
+    "textHash": "5cbdd68c4cf7"
+  }
+}

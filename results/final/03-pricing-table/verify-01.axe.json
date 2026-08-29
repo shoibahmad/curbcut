@@ -1,0 +1,56 @@
+{
+  "file": "D:\\Micro1 hackathon\\results\\final\\03-pricing-table\\output.html",
+  "axeVersion": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "ruleCount": 0,
+  "nodeCount": 0,
+  "weightedSeverity": 0,
+  "impactCounts": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [],
+  "passes": 24,
+  "incomplete": [
+    "color-contrast"
+  ],
+  "fingerprint": {
+    "visibleText": "Simple, predictable pricing Every plan includes unlimited viewers. Pay only for the people who build. Monthly Annual (save 20%) Starter For a single analyst validating an idea. $0 / month Get started ✓ 1 builder seat ✓ 3 dashboards ✓ 7-day history Most popular Team For product teams shipping dashboards to customers. $89 / month Start free trial ✓ 5 builder seats ✓ Unlimited dashboards ✓ Embedded analytics ✓ 12-month history Scale For companies with audit and residency requirements. Custom Talk to sales ✓ Unlimited seats ✓ SSO and SCIM ✓ Regional data residency",
+    "wordCount": 94,
+    "affordances": {
+      "hrefs": [
+        "#sales",
+        "#start",
+        "#team"
+      ],
+      "media": [
+        "amex.svg",
+        "mastercard.svg",
+        "stripe.svg",
+        "visa.svg"
+      ],
+      "formFields": [],
+      "controlLabels": [
+        "get started",
+        "start free trial",
+        "talk to sales"
+      ]
+    },
+    "counts": {
+      "images": 4,
+      "links": 3,
+      "buttons": 5,
+      "inputs": 0,
+      "headings": 4,
+      "tables": 0
+    },
+    "textHash": "d2995b8fde8a"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "10-careers-list",
+  "config": "final",
+  "wall_seconds": 337.0,
+  "verify_calls": 2,
+  "scan_calls": 0,
+  "memory_writes": 0,
+  "summary": "All gates pass and the restructure introduced no regression. Now let's get a fix-reviewer's take on semantic quality.\n\nYou've hit your session limit \u00b7 resets 8:20pm (Asia/Kolkata)",
+  "cost_usd": 0.6090945,
+  "turns": 21,
+  "error": "ResultError: Claude Code returned an error result: You've hit your session limit \u00b7 resets 8:20pm (Asia/Kolkata) (exit code: 1)",
+  "duration_ms": 332175
+}

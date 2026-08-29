@@ -1,0 +1,13 @@
+{
+  "case_id": "05-dashboard-widgets",
+  "config": "v3",
+  "wall_seconds": 148.4,
+  "verify_calls": 0,
+  "scan_calls": 0,
+  "memory_writes": 0,
+  "summary": "Now I'll apply the fixes. Let me start with the ARIA/name fixes, then the color-contrast CSS.\n\nYou've hit your session limit \u00b7 resets 3pm (Asia/Kolkata)",
+  "cost_usd": 0.18953099999999998,
+  "turns": 5,
+  "error": "ResultError: Claude Code returned an error result: You've hit your session limit \u00b7 resets 3pm (Asia/Kolkata) (exit code: 1)",
+  "duration_ms": 140687
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "06-product-detail",
+  "config": "final",
+  "wall_seconds": 204.2,
+  "verify_calls": 2,
+  "scan_calls": 0,
+  "memory_writes": 6,
+  "summary": "All clean. Now recording the fixes used for future runs.\n\n## Summary\n\nAll 17 violations across 6 rules are resolved; verification passed clean twice (0 violations, all harm gates green, 0.43% pixel diff, 100% content retained).\n\n**What changed in `output.html`:**\n\n1. **Wishlist button** (`.wish`) \u2014 added `aria-label=\"Add to wishlist\"`; the inner heart SVG already had `aria-hidden=\"true\"`.\n2. **Gallery images** \u2014 added descriptive alt text to all 5 images: the 4 thumbnails read \"Aldergrove Field Jacket, front/back view\", \"fabric and hardware detail\", \"worn by a model\"; the large hero image (`jacket-hero.jpg`) got the same alt as the front thumbnail. **Flag for you:** nothing in the static markup indicates which view the hero actually shows, so I inferred \"front view\" as the default. If the hero is JS-swapped when a thumbnail is clicked, that alt text will need to update in tandem \u2014 worth a ticket if this page has that behavior.\n3. **Quantity input** and **Size select** \u2014 the existing `<span class=\"lbl\">` labels next to each control were converted to real `<label for=\"...\">` elements pointing at new `id`s (`qty-input`, `size-select`) on the controls. No visual change, and the labels are now clickable.\n4. **Breadcrumb home link** \u2014 added `aria-label=\"Home\"` to the icon-only link (house SVG, no text).\n5. **Color contrast** \u2014 five selectors using light greys below 4.5:1 (`.crumbs`/`.crumbs a`, `.rating`, `.was`, `.srow dt`, at #a8a8a8/#b5b5b5, ~2.0\u20132.4:1) were unified to `#717171` (4.88:1 on white), keeping the same neutral grey hue. Decorative SVG icon strokes were left untouched since axe didn't flag them and they're not text.\n\n**Not changed / out of scope:** the color-swatch `<span class=\"sw\">` elements (the four circular color pickers) have no accessible name or selected-state indication, but they weren't among the 17 flagged violations, so I left them alone per the minimal-diff rule \u2014 worth a follow-up pass if swatch selection is meant to be keyboard/screen-reader operable.\n\nA reviewer subagent independently checked the diff and passed it, flagging only the two points above (hero-alt assumption, and a trivial comma-consistency nit across thumbnail alt strings) \u2014 I fixed the comma inconsistency and re-verified.",
+  "cost_usd": 0.46081040000000006,
+  "turns": 9,
+  "error": null,
+  "duration_ms": 32909
+}

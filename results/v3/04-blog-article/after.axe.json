@@ -1,0 +1,59 @@
+{
+  "file": "D:\\Micro1 hackathon\\results\\v3\\04-blog-article\\output.html",
+  "axeVersion": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "ruleCount": 0,
+  "nodeCount": 0,
+  "weightedSeverity": 0,
+  "impactCounts": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [],
+  "passes": 14,
+  "incomplete": [],
+  "fingerprint": {
+    "visibleText": "ENGINEERING What we learned migrating 400 dashboards to a new query engine Priya Raman · 12 March 2026 · 9 min read Two years ago every dashboard we served ran through a single Postgres read replica. It worked until it did not. This is the story of how we moved 400 customer-facing dashboards onto a columnar engine without a maintenance window, and the three assumptions that turned out to be wrong along the way. P95 query latency before and after the migration, measured across all tenants. Assumption one: the slow queries were the problem We started where everyone starts, with the slow query log. The queries at the top of that list were genuinely awful, and we spent three weeks rewriting them. Latency barely moved. The real cost was in the long tail: forty thousand small queries an hour, each one cheap and each one holding a connection. The dashboard that times out is rarely the dashboard running the expensive query. Once we started measuring connection wait time rather than query time, the picture changed completely. Our instrumentation post covers the exact metrics we added, and why the default pooler dashboards hid this from us for so long. Assumption two: we could migrate tenant by tenant The plan was to move one tenant at a time, smallest first. That works when tenants are independent. Ours were not, because shared reference tables meant a tenant on the new engine still read dimension data written by the old one. We ended up building a dual-write layer, which is described in the follow-up piece. The dual-write topology we ran for six weeks during the cutover. Assumption three: the rollback would be easy It was not. We had tested rollback with a hundred dashboards and a day of data. At four hundred dashboards and six weeks of accumulated writes, the rollback path needed eleven hours. We never used it, but discovering that in a drill rather than an incident was worth every hour we spent. If you are planning something similar, the short version is this: measure the thing your users actually wait on, assume your tenants are coupled until you have proven otherwise, and rehearse the rollback at full scale. Share this article Post LinkedIn Copy link",
+    "wordCount": 374,
+    "affordances": {
+      "hrefs": [
+        "#copy",
+        "#dual-write",
+        "#instrumentation",
+        "#share-in",
+        "#share-x",
+        "#slow-log"
+      ],
+      "media": [
+        "about:blank",
+        "architecture.png",
+        "query-latency.png"
+      ],
+      "formFields": [],
+      "controlLabels": [
+        "copy link",
+        "instrumentation post",
+        "linkedin",
+        "post",
+        "slow query log",
+        "the follow-up piece"
+      ]
+    },
+    "counts": {
+      "images": 2,
+      "links": 6,
+      "buttons": 0,
+      "inputs": 0,
+      "headings": 4,
+      "tables": 0
+    },
+    "textHash": "48ec4ed8011c"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "08-usage-table",
+  "config": "final",
+  "wall_seconds": 221.1,
+  "verify_calls": 2,
+  "scan_calls": 0,
+  "memory_writes": 5,
+  "summary": "All clean. Now recording the techniques used.\n\n## Summary\n\nFixed all 18 violations on the usage/billing table. Verified clean on the first pass (18/18 resolved, 0 new violations, 100% content and affordances preserved, 0.16% pixel diff), and confirmed again by an independent fix-reviewer pass with no findings.\n\n**What changed:**\n\n1. **`aria-allowed-attr` (3)** \u2014 The `<thead>` row was built from `<td>` elements carrying `aria-sort=\"none\"`, which isn't a valid attribute on `<td>` (it requires role columnheader/rowheader). Converted all 6 header cells to `<th scope=\"col\">`, keeping `aria-sort=\"none\"` on the 3 sortable ones. Updated the `thead td` CSS rule to `thead th` so styling is unchanged. This also happens to be the correct general fix for \"headers marked up as td\" \u2014 not just a patch for the ARIA error.\n\n2. **`button-name` (3)** \u2014 The icon-only sort buttons (chevron SVGs, already `aria-hidden`) got `aria-label=\"Sort by Workspace\"`, `\"Sort by Queries\"`, `\"Sort by Amount\"`, grounded by the header text each sits beside.\n\n3. **`label` (1)** \u2014 The workspace filter input had a styled `<span>` acting as a visual label but never wired up. Converted it to `<label for=\"workspace-search\">` and added `id=\"workspace-search\"` to the input \u2014 no visual change.\n\n4. **`select-name` (1)** \u2014 The billing-period `<select>` had no adjacent label text of its own (it sits between the search box and Export CSV). Added `aria-label=\"Billing period\"`, grounded in the page's own lede text (\"Billing period 1 - 31 March 2026...\").\n\n5. **`color-contrast` (10)** \u2014 Darkened six colors while keeping each one's original hue: lede text `#a8a8a8`\u2192`#595959` (page background is `#f6f8fa`, not pure white, so I went a step darker than my usual grey anchor to stay clear of the 4.5:1 cliff); Export button background `#2f7ed8`\u2192`#286ebe` (kept white text); workspace-subtitle spans and the billing note `#b0b0b0`\u2192`#717171`; the \"Within limit\" and \"Over limit\" status pills kept their light tinted backgrounds and only had their text darkened (`#8ab6e8`\u2192`#1a5fa8` blue, `#eda2a2`\u2192`#b23b3b` red) to preserve the status color coding.\n\nNothing was deleted, hidden, or restructured beyond what each rule required. All techniques recorded to shared memory for reuse on later pages.",
+  "cost_usd": 0.4738286,
+  "turns": 19,
+  "error": null,
+  "duration_ms": 216298
+}

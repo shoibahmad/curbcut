@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Northwind Analytics - Ship dashboards in minutes</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid #e6e8eb;padding:16px 0}
+  nav{display:flex;align-items:center;gap:28px}
+  nav a{color:#3c4650;text-decoration:none;font-size:15px}
+  .logo{display:flex;align-items:center;gap:9px;margin-right:auto;font-weight:700}
+  .hero{padding:72px 0 56px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+  h1{font-size:44px;line-height:1.12;margin:0 0 16px;letter-spacing:-0.02em}
+  .sub{font-size:18px;color:#9a9a9a;margin:0 0 28px;line-height:1.55}
+  .cta{display:inline-block;background:#6db3f2;color:#ffffff;padding:13px 26px;border-radius:7px;
+       text-decoration:none;font-weight:600;font-size:16px;border:0;font-family:inherit}
+  .cta.ghost{background:#fff;color:#6db3f2;border:1px solid #cfe4f7;margin-left:10px}
+  .shot{width:100%;border-radius:12px;border:1px solid #e6e8eb;background:#eef2f6}
+  .logos{padding:40px 0;border-top:1px solid #f0f2f4}
+  .logos p{font-size:13px;color:#a3a3a3;letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px}
+  .logos div{display:flex;gap:40px;align-items:center;opacity:.75}
+  .feature{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:56px 0}
+  .card{border:1px solid #e6e8eb;border-radius:11px;padding:22px;text-decoration:none;color:inherit;display:block}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0 0 16px;color:#8e8e8e;font-size:14px;line-height:1.5}
+  .demo{padding:16px 0 64px}
+  footer{border-top:1px solid #e6e8eb;padding:28px 0}
+  .frow{display:flex;align-items:center;gap:14px;width:100%}
+  .frow small{color:#9a9a9a;margin-right:auto}
+  .soc{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;
+       border-radius:50%;background:#f0f2f4}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <span class="logo"><img src="logo.svg" width="24" height="24"> Northwind</span>
+      <a href="#product">Product</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#docs">Docs</a>
+      <a href="#login">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Ship customer-facing dashboards in an afternoon</h1>
+      <p class="sub">Connect your warehouse, drag in a chart, publish a link. No front-end team required and no infrastructure to babysit.</p>
+      <a class="cta" href="#trial">Start free trial</a>
+      <a class="cta ghost" href="#demo">Book a demo</a>
+    </div>
+    <img class="shot" src="dashboard.png" width="480" height="320">
+  </div>
+
+  <div class="wrap logos">
+    <p>Trusted by data teams at</p>
+    <div>
+      <img src="acme.svg" width="88" height="26">
+      <img src="globex.svg" width="88" height="26">
+      <img src="initech.svg" width="88" height="26">
+      <img src="umbrella.svg" width="88" height="26">
+    </div>
+  </div>
+
+  <div class="wrap feature" id="product">
+    <a class="card" href="#connect">
+      <h3>Connect in one step</h3>
+      <p>Point Northwind at Postgres, Snowflake or BigQuery and we introspect the schema for you.</p>
+      <button class="cta">Browse connectors</button>
+    </a>
+    <a class="card" href="#build">
+      <h3>Build without code</h3>
+      <p>Charts, filters and drill-downs assembled from the models your analysts already maintain.</p>
+      <button class="cta">See the builder</button>
+    </a>
+    <a class="card" href="#embed">
+      <h3>Embed anywhere</h3>
+      <p>Drop a signed iframe into your product and hand every customer their own live data.</p>
+      <button class="cta">Read the guide</button>
+    </a>
+  </div>
+
+  <div class="wrap demo">
+    <iframe src="about:blank" width="100%" height="240" style="border:1px solid #e6e8eb;border-radius:10px"></iframe>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <small>&copy; 2026 Northwind Analytics, Inc.</small>
+    <a class="soc" href="#twitter"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#5b6672"/></svg></a>
+    <a class="soc" href="#github"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="3" fill="#5b6672"/></svg></a>
+    <a class="soc" href="#linkedin"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 2h10v10H2z" fill="#5b6672"/></svg></a>
+  </div>
+</footer>
+</body>
+</html>

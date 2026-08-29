@@ -7,6 +7,15 @@ dependencies = [
   "claude-agent-sdk>=0.1.0",
 ]
 
+# The web app is optional: the CLI, the harness and the whole evaluation run
+# without it. Install with `uv pip install -e ".[web]"`.
+[project.optional-dependencies]
+web = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "sse-starlette>=2.1",
+]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

@@ -430,6 +430,55 @@ writing the agent, write the five cheapest ways to fake success at the task, the
 build the detector for each one. The detectors are the actual product; the agent is
 the easy part.
 
+## The web app
+
+The CLI runs the evaluation. The web app is the product surface for the developer
+who has one broken page rather than a corpus:
+
+```bash
+uv pip install -e ".[web]" && python -m curbcut serve   # API on :8000
+cd frontend && npm install && npm run dev               # UI on :3000
+```
+
+- **Python / FastAPI** backend, sharing the same harness, scorer and agent as the
+  CLI — the web run is not a reimplementation, it calls `remediate_case` directly.
+- **Next.js 16 / React 19 / TypeScript / Tailwind 4** frontend.
+- **Scanning is free and calls no model**, so the whole interface can be explored
+  before spending anything. Only the repair button starts a paid run.
+- **The run streams.** Every tool call, verification round and gate verdict
+  arrives live over server-sent events — the same events that make up the
+  submitted trajectory, delivered as they happen rather than as a summary.
+
+### The interface is audited by the tool it exposes
+
+An accessibility tool with an inaccessible interface is an argument, not a tool.
+Both routes are checked with the same harness that scores the corpus:
+
+```bash
+node harness/scan.mjs --url http://127.0.0.1:3000/          # 0 violations
+node harness/scan.mjs --url http://127.0.0.1:3000/evidence  # 0 violations
+node harness/uiflow.mjs   # drives select → scan → results, then re-audits
+```
+
+`uiflow.mjs` matters more than the static scan: it clicks through a real scan and
+re-runs axe on the **populated** page, which has far more markup to get wrong than
+an empty state. It caught three real defects during development, all of them mine:
+
+| Defect | Measured | Fix |
+|---|---|---|
+| `opacity-75` on button meta text | 3.79:1 | remove the opacity |
+| `opacity-60` on incomplete table rows | 14 nodes failing | tint the row background instead |
+| status red used as the "hard" chip's text | 4.25:1 on the selected card | make the status colour a dot, keep the word in ink |
+
+All three are the same underlying error — **dimming text is a contrast bug** — and
+it is the error this tool exists to catch. Finding it in my own UI, with my own
+scanner, was the most persuasive test the harness got.
+
+One more thing the static scan could not see: an early screenshot showed a
+completely unstyled page that nonetheless passed with zero violations, because a
+stale server was serving a dead CSS reference. A scanner cannot tell "accessible"
+from "no styles loaded". Look at the render.
+
 ## Repository map
 
 | Path | What it is |
@@ -443,6 +492,10 @@ the easy part.
 | `src/curbcut/memory.py` | cross-case fix memory, including dead ends |
 | `src/curbcut/report.py` | the developer-facing HTML report |
 | `src/curbcut/trajectory.py` | renders captured trajectories as readable markdown |
+| `src/curbcut/server.py` | FastAPI backend for the web app |
+| `frontend/` | Next.js 16 + TypeScript + Tailwind 4 UI |
+| `harness/beyond.mjs` | the 16 checks for defects axe cannot detect |
+| `harness/uiflow.mjs` | drives the web UI and re-audits the populated page |
 | `skills/wcag-remediation/SKILL.md` | the remediation skill |
 | `docs/agent-instructions.md` | every prompt, generated from source |
 | `results/<config>/` | full results, per page, for every configuration |

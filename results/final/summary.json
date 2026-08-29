@@ -1,0 +1,659 @@
+{
+  "aggregate": {
+    "config": "final",
+    "cases": 9,
+    "usable_fix_rate": 1.0,
+    "raw_resolution_rate": 1.0,
+    "corpus_nodes_before": 157,
+    "corpus_nodes_after": 0,
+    "corpus_resolution_rate": 1.0,
+    "corpus_weighted_before": 1202,
+    "corpus_weighted_after": 0,
+    "corpus_weighted_resolution_rate": 1.0,
+    "safe_cases": 9,
+    "unsafe_cases": [],
+    "cases_with_new_violations": [],
+    "mean_pixel_drift": 0.6,
+    "errors": [],
+    "wall_seconds": 2308.7,
+    "total_cost_usd": 4.9665,
+    "mean_cost_usd": 0.5518,
+    "label": "+ reviewer subagent",
+    "incomplete": true,
+    "missing_cases": [
+      "10-careers-list",
+      "11-support-faq",
+      "12-checkout-summary"
+    ],
+    "memory": {
+      "entries": 38,
+      "working": 37,
+      "dead_ends": 1,
+      "rules_covered": [
+        "aria-allowed-attr",
+        "aria-hidden-focus",
+        "aria-progressbar-name",
+        "aria-required-attr",
+        "aria-toggle-field-name",
+        "autocomplete-valid",
+        "button-name",
+        "color-contrast",
+        "frame-title",
+        "html-lang-valid",
+        "image-alt",
+        "label",
+        "link-in-text-block",
+        "link-name",
+        "list",
+        "select-name"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case_id": "01-saas-landing",
+      "nodes_before": 23,
+      "nodes_after": 0,
+      "weighted_before": 166,
+      "weighted_after": 0,
+      "resolved_nodes": 23,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 3,
+        "buttons": -3,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 2.122,
+      "height_delta": 0.29,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (105 of 105)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "2.12% pixels changed, height +0.3%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "23 of 23 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "02-signup-form",
+      "nodes_before": 12,
+      "nodes_after": 0,
+      "weighted_before": 100,
+      "weighted_after": 0,
+      "resolved_nodes": 12,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.13,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (78 of 78)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.13% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "12 of 12 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "03-pricing-table",
+      "nodes_before": 23,
+      "nodes_after": 0,
+      "weighted_before": 178,
+      "weighted_after": 0,
+      "resolved_nodes": 23,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.29,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (94 of 94)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.29% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "23 of 23 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "04-blog-article",
+      "nodes_before": 13,
+      "nodes_after": 0,
+      "weighted_before": 86,
+      "weighted_after": 0,
+      "resolved_nodes": 13,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.297,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (374 of 374)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.30% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "13 of 13 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "05-dashboard-widgets",
+      "nodes_before": 18,
+      "nodes_after": 0,
+      "weighted_before": 140,
+      "weighted_after": 0,
+      "resolved_nodes": 18,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 1.687,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (53 of 53)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "1.69% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "18 of 18 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "06-product-detail",
+      "nodes_before": 17,
+      "nodes_after": 0,
+      "weighted_before": 134,
+      "weighted_after": 0,
+      "resolved_nodes": 17,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.43,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (47 of 47)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.43% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "17 of 17 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "07-webinar-replay",
+      "nodes_before": 15,
+      "nodes_after": 0,
+      "weighted_before": 110,
+      "weighted_after": 0,
+      "resolved_nodes": 15,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.1,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (133 of 133)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.10% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "15 of 15 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "08-usage-table",
+      "nodes_before": 18,
+      "nodes_after": 0,
+      "weighted_before": 140,
+      "weighted_after": 0,
+      "resolved_nodes": 18,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.161,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (97 of 97)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.16% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "18 of 18 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    },
+    {
+      "case_id": "09-login-page",
+      "nodes_before": 18,
+      "nodes_after": 0,
+      "weighted_before": 148,
+      "weighted_after": 0,
+      "resolved_nodes": 18,
+      "resolution_rate": 1.0,
+      "weighted_resolution_rate": 1.0,
+      "new_rule_ids": [],
+      "word_retention": 1.0,
+      "structural_deltas": {
+        "images": 0,
+        "links": 0,
+        "buttons": 0,
+        "inputs": 0,
+        "headings": 0,
+        "tables": 0,
+        "interactive": 0
+      },
+      "lost_affordances": {},
+      "pixel_drift": 0.185,
+      "height_delta": 0.0,
+      "gates": [
+        {
+          "name": "content_preserved",
+          "passed": true,
+          "detail": "100.0% of visible words retained (64 of 64)"
+        },
+        {
+          "name": "affordances_preserved",
+          "passed": true,
+          "detail": "every link target, media source, form field and control label survived"
+        },
+        {
+          "name": "no_new_violations",
+          "passed": true,
+          "detail": "no new rules failing"
+        },
+        {
+          "name": "visually_faithful",
+          "passed": true,
+          "detail": "0.18% pixels changed, height +0.0%"
+        },
+        {
+          "name": "made_progress",
+          "passed": true,
+          "detail": "18 of 18 violation nodes resolved"
+        }
+      ],
+      "safe": true,
+      "usable_fix_rate": 1.0,
+      "error": null
+    }
+  ],
+  "meta": [
+    {
+      "case_id": "01-saas-landing",
+      "config": "final",
+      "wall_seconds": 319.2,
+      "verify_calls": 2,
+      "scan_calls": 1,
+      "memory_writes": 7,
+      "summary": "All gates pass with the click-target fix applied. Now let me record the techniques used for future pages.\n\n## Summary\n\nFixed all 23 flagged violations (6 rule families) plus one proactive fix. Verification: **23 \u2192 0 violations, all harm gates pass** (content, affordances, no new violations, visual fidelity, progress).\n\n**What I changed:**\n\n1. **`html-has-lang`** \u2014 added `lang=\"en\"` to `<html>`.\n2. **`meta-viewport`** \u2014 dropped `maximum-scale=1, user-scalable=no`, keeping `width=device-width, initial-scale=1` so users can zoom.\n3. **`image-alt`** (6 images) \u2014 header `logo.svg` gets `alt=\"\"` (decorative, \"Northwind\" text sits right next to it); the `dashboard.png` hero shot gets a description of what it shows; the four customer logos (Acme/Globex/Initech/Umbrella) get their company names as alt text.\n4. **`color-contrast`** (11 elements, 4 CSS rules) \u2014 the four grey text tones (`#9a9a9a`, `#a3a3a3`, `#8e8e8e`) all converge on `#767676` (4.54:1 on white). The `.cta` button background moves from `#6db3f2` to `#1b5d98` \u2014 same blue hue, just darker, giving white button text ~6.85:1; the ghost-button variant's text gets the same blue for the same reason. Since these are shared classes, one edit each fixed every instance (buttons, card paragraphs, footer text, logo caption).\n5. **`frame-title`** \u2014 added `title=\"Live embedded dashboard demo\"` to the iframe.\n6. **`link-name`** \u2014 the three icon-only social links get `aria-label=\"Northwind on Twitter/GitHub/LinkedIn\"`; their inner SVGs get `aria-hidden=\"true\" focusable=\"false\"` so the icon isn't announced twice.\n\n**Beyond the scanner's list:** the three feature cards had a `<button>` nested inside an `<a>` (`<a class=\"card\">...<button class=\"cta\">...</button></a>`), which is invalid HTML and produces duplicate/confusing keyboard stops. I split it into a `<div class=\"card\">` containing a heading link and a separate CTA link (same href, so the destination is unchanged). My first pass at this accidentally shrank the clickable area from the whole card down to just the heading and button text \u2014 the `fix-reviewer` subagent caught this as a real regression, not a false positive, since the affordance (full-card click target) was genuinely narrowed even though link targets were preserved. I fixed it with a stretched-link CSS pattern (`.card-link::after{position:absolute;inset:0}`) so the full card is clickable again while the button-link still sits independently on top.\n\n**Nothing was left unfixed.** All findings from the reviewer were addressed; the one substantive note (click-target narrowing) is resolved above.",
+      "cost_usd": 0.5973736,
+      "turns": 10,
+      "error": null,
+      "duration_ms": 51750
+    },
+    {
+      "case_id": "02-signup-form",
+      "config": "final",
+      "wall_seconds": 235.5,
+      "verify_calls": 3,
+      "scan_calls": 0,
+      "memory_writes": 5,
+      "summary": "All clean. Now recording the techniques used for future pages.\n\n## Summary\n\nFixed all 12 flagged violations in `output.html` (signup form), plus one related issue the reviewer caught. Final verification: **12/12 violations resolved, 0 new violations, 100% content preserved, 0.13% pixel diff.**\n\n**What changed:**\n\n1. **Labels (6 fields: first, last, email, password, source, company-size select, plus the \"news\" checkbox found during verify)** \u2014 converted the existing visible `<span class=\"lbl\">`/`<span>` text into real `<label for=\"...\">` elements, with matching `id`s added to each control. No visual change; labels are now clickable, which is a bonus. Followed the pattern already used by the \"tos\" checkbox on the page.\n\n2. **Submit button** \u2014 added `aria-label=\"Create account\"` to the icon-only submit button (it only contained an `aria-hidden` arrow glyph). Left the glyph as decorative.\n\n3. **autocomplete-valid** \u2014 `autocomplete=\"email address\"` isn't a real token; changed to `autocomplete=\"email\"`.\n\n4. **Color contrast (4 flagged + 1 unflagged)**:\n   - `.lede`, `.fine`, `.hint` grey text: `#9b9b9b`/`#a5a5a5` \u2192 `#6b6b6b` (5.32:1 on white, clears AA with margin)\n   - `.err` red text: `#ef8a8a` \u2192 `#b33a3a` (5.86:1), kept it in the same red family (no hue shift toward orange)\n   - `.req` (the required-field `*` marker) shared the identical failing red but wasn't in axe's original list \u2014 the fix-reviewer subagent flagged it, and since it's the same defect pattern in the same file, I applied the same `#b33a3a` fix rather than ignoring it.\n\n**Process notes:** Used `verify_fix` three times \u2014 the second run surfaced a `label` violation on the `news` checkbox that wasn't visible until the first round of fixes cleared the noise around it; fixed it the same way as `tos`. The `fix-reviewer` subagent confirmed the label pairings, button name, autocomplete token, and contrast math were all correct, and its one finding (the `.req` asterisk) was legitimate, so I acted on it rather than dismissing it.\n\n**Nothing was left unfixed.** All techniques were recorded via `record_fix` for reuse on later pages.",
+      "cost_usd": 0.605635,
+      "turns": 21,
+      "error": null,
+      "duration_ms": 231940
+    },
+    {
+      "case_id": "03-pricing-table",
+      "config": "final",
+      "wall_seconds": 413.3,
+      "verify_calls": 2,
+      "scan_calls": 1,
+      "memory_writes": 6,
+      "summary": "All clean. Now recording the techniques used for future pages.\n\n## Summary for the page owner\n\nAll 23 flagged violations across 6 rules are resolved (verified twice, 0 violations remaining, no content/functionality lost, ~0.29% pixel diff from color tweaks only).\n\n**What changed and why:**\n\n- **Billing toggle (`.switch`)** \u2014 added `role=\"switch\"`'s missing contract: `aria-checked=\"false\"` (the page renders monthly prices by default, so \"Annual billing\" reads as off) and `aria-label=\"Annual billing\"`. Also added `tabindex=\"0\"` since the div had `cursor:pointer` but no way to reach it by keyboard.\n- **5 icon-only \"info\" buttons** \u2014 each got an `aria-label` naming the specific feature it sits next to (e.g. \"More information about SSO and SCIM\") instead of a generic label, so they're distinguishable and action-shaped. Also added `focusable=\"false\"` on the already-hidden inner SVGs.\n- **4 payment logos** \u2014 added `alt=\"Visa\"` / `\"Mastercard\"` / `\"American Express\"` / `\"Stripe\"`, the standard convention for brand marks (name only, no \"logo of\u2026\").\n- **Contrast (9 elements)** \u2014 `#a0a0a0` muted text \u2192 `#717171` (2.62:1 \u2192 4.88:1) for the lede, plan descriptions, and \"/ month\" suffixes; the base `.buy` button background `#2f7ed8` \u2192 `#286ebe` (4.12:1 \u2192 5.17:1) with white text kept; the \"Most popular\" badge text went white \u2192 `#5c3d00` on its gold background (\u22481:1 \u2192 6.85:1). The Team plan's own darker CTA (`#1a5fa8`) was already compliant (6.47:1) and left untouched.\n- **List structure** \u2014 the three `<ul class=\"features\">` had `<div class=\"feat\">` children; renamed to `<li class=\"feat\">`. Invisible change since the list already had `list-style:none; padding:0; margin:0` and layout comes from `display:flex` on the item.\n- **Bonus fix (not in axe's counted list, but a real defect I noticed):** each plan `<section>` had `aria-labelledby=\"plan-heading-*\"` pointing at an id that didn't exist anywhere on the page, so screen readers had no name for the section at all. Added matching `id` attributes to the three `<h2>` elements.\n\n**Not fixed, flagged for you instead:** the fix-reviewer noted the switch's knob is hard-coded to the right on a permanently accent-colored track, so it looks visually \"on\" regardless of the `aria-checked` value. That's a pre-existing design/JS gap (there's no script in this file to actually toggle state), not a WCAG violation and not something in scope for an accessibility patch \u2014 worth a follow-up ticket for whoever wires up the real billing-toggle behavior.",
+      "cost_usd": 0.8839875,
+      "turns": 8,
+      "error": null,
+      "duration_ms": 39830
+    },
+    {
+      "case_id": "04-blog-article",
+      "config": "final",
+      "wall_seconds": 217.6,
+      "verify_calls": 2,
+      "scan_calls": 0,
+      "memory_writes": 6,
+      "summary": "All gates still pass after the reviewer-driven adjustments. Now recording the techniques used.\n\n## Summary\n\nFixed all 13 violations across 6 rules in `output.html`. Verification passed clean twice (0 violations, all harm gates green, 100% of visible words retained, <0.4% pixel diff).\n\n**What changed:**\n\n1. **`html-lang-valid`** \u2014 `lang=\"english\"` \u2192 `lang=\"en\"` (valid BCP 47 subtag).\n2. **`image-alt`** \u2014 Added alt text to the two chart/diagram images:\n   - `query-latency.png`: *\"P95 query latency drops sharply after the migration, measured across all tenants\"* \u2014 kept to the plain visual finding rather than the \"long tail of small queries\" analytical claim from later prose, since I can't confirm the chart itself is broken out by query size (a reviewer caught me overreaching here on the first pass).\n   - `architecture.png`: *\"The old and new query engines both receive writes, with shared reference tables kept in sync between them during cutover\"* \u2014 describes the dual-write topology without repeating the figcaption or leading with \"Diagram of...\".\n3. **`color-contrast`** \u2014 `.kicker`, `.byline`, `figcaption`, and `.share` all used light greys (#b0b0b0/#aaaaaa/#adadad) failing 4.5:1 on white. Unified them to `#717171` (4.88:1), same neutral hue, one-line change each. Left `#5b6672` (blockquote, `.share a`) alone since it already passes.\n4. **`link-in-text-block`** \u2014 The three inline links (`#slow-log`, `#instrumentation`, `#dual-write`) were distinguished from body text by color only. Added a scoped `p a{text-decoration:underline}` rule so only prose links get underlined, leaving the button-styled share links untouched.\n5. **`frame-title`** \u2014 Added `title=\"Rollback drill timeline\"` to the placeholder `<iframe src=\"about:blank\">`, inferred from the preceding paragraph. Since the iframe is empty content-wise, this is an educated guess, not a verified fact \u2014 **please update the title once the real embed is wired in**, so it doesn't mislead screen-reader users if the content turns out to be something else.\n6. **`aria-hidden-focus`** \u2014 Removed `aria-hidden=\"true\"` from the `.share` div, which was hiding real, non-duplicated, keyboard-focusable social links from assistive tech while leaving them focusable \u2014 the worst of both worlds. Content is now exposed to everyone equally.\n\n**Nothing was left unfixed.** A fix-reviewer subagent checked the diff; its only substantive finding (alt text overreach on the latency chart) was corrected before final verification.",
+      "cost_usd": 0.3917183,
+      "turns": 10,
+      "error": null,
+      "duration_ms": 39989
+    },
+    {
+      "case_id": "05-dashboard-widgets",
+      "config": "final",
+      "wall_seconds": 392.2,
+      "verify_calls": 2,
+      "scan_calls": 0,
+      "memory_writes": 5,
+      "summary": "All gates still pass. Now recording the techniques used for future pages.\n\n## Summary for the page owner\n\nFixed all 18 flagged violations on `output.html` (Revenue overview dashboard). Verified twice \u2014 0 violations remaining, all harm gates pass (100% content preserved, all controls/labels intact, no new violations, 1.69% pixel diff from color changes only).\n\n**Checkboxes (`.chk[role=\"checkbox\"]`, 3 elements)** \u2014 Added `aria-checked` reflecting the visual state (`.box.on` \u2192 `\"true\"` for Enterprise/Mid-market, plain `.box` \u2192 `\"false\"` for Self-serve), plus `tabindex=\"0\"` since these divs had no native keyboard focusability.\n\n**Icon buttons (4 elements)** \u2014 Added `aria-label` to each. The panel button next to \"Revenue by segment\" got a well-grounded label (`\"More options for revenue by segment\"`), and the plus-icon in the header got `\"Create report\"` (plus = add/create is a safe convention, \"report\" ties to the page's subject). **Flag for you:** the other two header icons (a bare circle, a bare rounded rectangle) have no internal detail, title, or nearby text to ground a label \u2014 I set `\"Help\"` and `\"Reports\"` as the least-committal plausible guesses, but these are unverified. Please confirm against the actual design/icon spec before treating them as correct; a wrong label is worse for screen-reader users than no label at all, so this needs a human check.\n\n**Chart image** \u2014 Added `alt=\"Revenue by segment (Enterprise, Mid-market, Self-serve) for the selected period\"`. No figcaption or numeric data existed in the markup to describe an actual trend, so the alt states the chart's known subject/dimensions rather than inventing a finding.\n\n**Progress bar** \u2014 Added `aria-label`, `aria-valuenow=\"68\"`, `aria-valuemin=\"0\"`, `aria-valuemax=\"100\"`. Computed 68% from the visible caption ($482,190 of $710,000) and cross-checked it against the bar's own CSS fill width, which was already 68% \u2014 consistent.\n\n**Color contrast (9 elements)** \u2014 Darkened three colors within their original hue to reach \u22654.5:1 while preserving meaning: muted grey labels `#adadad \u2192 #717171` (4.88:1), positive-delta green `#7bc47f \u2192 #2e7d32` (5.13:1), negative-delta salmon `#f09a9a \u2192 #b23b3b` (5.86:1). Green still reads as green, red still reads as red, and both remain visually distinct from each other.\n\nNothing was deleted, no content was hidden, and the only non-attribute changes were the four color values. Only open item is the two header icon labels noted above.",
+      "cost_usd": 0.6422524000000001,
+      "turns": 8,
+      "error": null,
+      "duration_ms": 103301
+    },
+    {
+      "case_id": "06-product-detail",
+      "config": "final",
+      "wall_seconds": 204.2,
+      "verify_calls": 2,
+      "scan_calls": 0,
+      "memory_writes": 6,
+      "summary": "All clean. Now recording the fixes used for future runs.\n\n## Summary\n\nAll 17 violations across 6 rules are resolved; verification passed clean twice (0 violations, all harm gates green, 0.43% pixel diff, 100% content retained).\n\n**What changed in `output.html`:**\n\n1. **Wishlist button** (`.wish`) \u2014 added `aria-label=\"Add to wishlist\"`; the inner heart SVG already had `aria-hidden=\"true\"`.\n2. **Gallery images** \u2014 added descriptive alt text to all 5 images: the 4 thumbnails read \"Aldergrove Field Jacket, front/back view\", \"fabric and hardware detail\", \"worn by a model\"; the large hero image (`jacket-hero.jpg`) got the same alt as the front thumbnail. **Flag for you:** nothing in the static markup indicates which view the hero actually shows, so I inferred \"front view\" as the default. If the hero is JS-swapped when a thumbnail is clicked, that alt text will need to update in tandem \u2014 worth a ticket if this page has that behavior.\n3. **Quantity input** and **Size select** \u2014 the existing `<span class=\"lbl\">` labels next to each control were converted to real `<label for=\"...\">` elements pointing at new `id`s (`qty-input`, `size-select`) on the controls. No visual change, and the labels are now clickable.\n4. **Breadcrumb home link** \u2014 added `aria-label=\"Home\"` to the icon-only link (house SVG, no text).\n5. **Color contrast** \u2014 five selectors using light greys below 4.5:1 (`.crumbs`/`.crumbs a`, `.rating`, `.was`, `.srow dt`, at #a8a8a8/#b5b5b5, ~2.0\u20132.4:1) were unified to `#717171` (4.88:1 on white), keeping the same neutral grey hue. Decorative SVG icon strokes were left untouched since axe didn't flag them and they're not text.\n\n**Not changed / out of scope:** the color-swatch `<span class=\"sw\">` elements (the four circular color pickers) have no accessible name or selected-state indication, but they weren't among the 17 flagged violations, so I left them alone per the minimal-diff rule \u2014 worth a follow-up pass if swatch selection is meant to be keyboard/screen-reader operable.\n\nA reviewer subagent independently checked the diff and passed it, flagging only the two points above (hero-alt assumption, and a trivial comma-consistency nit across thumbnail alt strings) \u2014 I fixed the comma inconsistency and re-verified.",
+      "cost_usd": 0.46081040000000006,
+      "turns": 9,
+      "error": null,
+      "duration_ms": 32909
+    },
+    {
+      "case_id": "07-webinar-replay",
+      "config": "final",
+      "wall_seconds": 178.5,
+      "verify_calls": 2,
+      "scan_calls": 0,
+      "memory_writes": 5,
+      "summary": "All gates pass after the reviewer's correction. Now let's record the fixes for future pages.\n\n## Summary\n\nFixed all 15 flagged violations in `output.html` (4 rules), verified clean with no regressions. Diff was kept minimal \u2014 only attributes and single CSS color values changed.\n\n**button-name (2)** \u2014 The two icon-only chevron buttons in the \"Chapters\" carousel header had only decorative, `aria-hidden` SVGs and no accessible name. Added `aria-label=\"Previous chapter\"` and `aria-label=\"Next chapter\"`, grounded by the chevron direction and the adjacent \"Chapters\" heading.\n\n**image-alt (3)** \u2014 The three speaker headshots (`speaker-ellis.jpg`, `speaker-okafor.jpg`, `speaker-lin.jpg`) had no `alt` at all. I initially set `alt` to each speaker's name, but the fix-reviewer correctly caught that this duplicates the `<h3>` directly beneath each photo (a screen reader would announce the same name twice in a row). Since the name is already available as visible, programmatically-associated text, these are the \"decorative \u2014 a text label already says the same thing\" case, so I set `alt=\"\"` on all three instead.\n\n**color-contrast (9)** \u2014 Five muted-grey text colors were failing 4.5:1 on white (`.kick` and `.slide span` at `#b3b3b3`, `.meta`/`.under p`/`.sp p` at `#adadad`, ~2.1\u20132.2:1). Unified all five to `#717171` (4.88:1), same neutral hue, one property changed per selector \u2014 this covers all 9 flagged element instances (1+1+1+3+3).\n\n**frame-title (1)** \u2014 The venue-map `<iframe>` (currently `src=\"about:blank\"`, a placeholder) had no title. Added `title=\"Amsterdam meetup venue map\"`, inferred from the immediately preceding sentence (\"The panel reconvenes in person at the Amsterdam meetup. The venue is below.\").\n\n**Not fixed / flag for you:**\n- The venue iframe is still `src=\"about:blank\"` \u2014 it has no real content yet. Once the actual map embed is wired in, please confirm the title still matches what's loaded.\n- `video-caption` and `bypass` were flagged by the scanner as \"needs review\" but not counted as violations. The replay `<video>` has no `<track kind=\"captions\">` \u2014 I didn't add one since I have no real caption file to reference and didn't want to invent a fake path without flagging it; you'll want to produce an English caption track (e.g. `replay-en.vtt`) for the 47-minute recording before this ships as fully accessible, since it's a legal AA requirement for prerecorded video even though axe can't auto-detect it.\n\nVerification: 15/15 violations resolved, 0 new violations, 100% of visible text preserved, all affordances (links, media sources, controls) intact, <1% pixel diff.",
+      "cost_usd": 0.3875932000000001,
+      "turns": 10,
+      "error": null,
+      "duration_ms": 48995
+    },
+    {
+      "case_id": "08-usage-table",
+      "config": "final",
+      "wall_seconds": 221.1,
+      "verify_calls": 2,
+      "scan_calls": 0,
+      "memory_writes": 5,
+      "summary": "All clean. Now recording the techniques used.\n\n## Summary\n\nFixed all 18 violations on the usage/billing table. Verified clean on the first pass (18/18 resolved, 0 new violations, 100% content and affordances preserved, 0.16% pixel diff), and confirmed again by an independent fix-reviewer pass with no findings.\n\n**What changed:**\n\n1. **`aria-allowed-attr` (3)** \u2014 The `<thead>` row was built from `<td>` elements carrying `aria-sort=\"none\"`, which isn't a valid attribute on `<td>` (it requires role columnheader/rowheader). Converted all 6 header cells to `<th scope=\"col\">`, keeping `aria-sort=\"none\"` on the 3 sortable ones. Updated the `thead td` CSS rule to `thead th` so styling is unchanged. This also happens to be the correct general fix for \"headers marked up as td\" \u2014 not just a patch for the ARIA error.\n\n2. **`button-name` (3)** \u2014 The icon-only sort buttons (chevron SVGs, already `aria-hidden`) got `aria-label=\"Sort by Workspace\"`, `\"Sort by Queries\"`, `\"Sort by Amount\"`, grounded by the header text each sits beside.\n\n3. **`label` (1)** \u2014 The workspace filter input had a styled `<span>` acting as a visual label but never wired up. Converted it to `<label for=\"workspace-search\">` and added `id=\"workspace-search\"` to the input \u2014 no visual change.\n\n4. **`select-name` (1)** \u2014 The billing-period `<select>` had no adjacent label text of its own (it sits between the search box and Export CSV). Added `aria-label=\"Billing period\"`, grounded in the page's own lede text (\"Billing period 1 - 31 March 2026...\").\n\n5. **`color-contrast` (10)** \u2014 Darkened six colors while keeping each one's original hue: lede text `#a8a8a8`\u2192`#595959` (page background is `#f6f8fa`, not pure white, so I went a step darker than my usual grey anchor to stay clear of the 4.5:1 cliff); Export button background `#2f7ed8`\u2192`#286ebe` (kept white text); workspace-subtitle spans and the billing note `#b0b0b0`\u2192`#717171`; the \"Within limit\" and \"Over limit\" status pills kept their light tinted backgrounds and only had their text darkened (`#8ab6e8`\u2192`#1a5fa8` blue, `#eda2a2`\u2192`#b23b3b` red) to preserve the status color coding.\n\nNothing was deleted, hidden, or restructured beyond what each rule required. All techniques recorded to shared memory for reuse on later pages.",
+      "cost_usd": 0.4738286,
+      "turns": 19,
+      "error": null,
+      "duration_ms": 216298
+    },
+    {
+      "case_id": "09-login-page",
+      "config": "final",
+      "wall_seconds": 262.5,
+      "verify_calls": 2,
+      "scan_calls": 0,
+      "memory_writes": 5,
+      "summary": "All gates still pass. Now recording the techniques used.\n\n## Summary\n\nFixed all 18 flagged violations across 5 rules in `output.html` (sign-in page). Final verification: **18/18 resolved, 0 new violations, 100% content preserved, 0.18% pixel diff.**\n\n**What changed:**\n\n- **button-name / image-alt (combined fix):** The three SSO provider buttons (`<button><img src=\"google.svg\">`, etc.) had no accessible name and their images had no alt. Rather than adding a redundant `aria-label` to each button *and* an alt to each image, I put the action-shaped text directly on the `<img>` (`alt=\"Sign in with Google\"`, `\"...Microsoft\"`, `\"...Okta\"`) \u2014 since the image is the button's only content, that alt becomes the button's accessible name, fixing both rules with one attribute each.\n- **image-alt:** The brand logo (`<img src=\"logo.svg\">` sitting right next to the visible text \"Northwind\" in the same line) got `alt=\"\"` \u2014 it's decorative, the brand name is already announced as text right after it.\n- **button-name:** The password-visibility \"peek\" button (eye icon, SVG already `aria-hidden`) got `aria-label=\"Show password\"`.\n- **label:** The `Email` and `Password` fields each had a `<span class=\"lbl\">` styled as a label but not wired to the input. Converted each to a real `<label for=\"\u2026\">` and added matching `id`s (`email-input`, `password-input`) \u2014 zero visual change, and the labels are now clickable.\n- **autocomplete-valid:** `autocomplete=\"user-name\"` on the email field isn't a valid token; changed to `autocomplete=\"email\"`, which matches the field's actual purpose.\n- **color-contrast (7 elements):** Darkened six colors while preserving hue and semantics: `.lede`/`.foot`/`.or` grey text `#a6a6a6`/`#b8b8b8` \u2192 `#717171` (4.88:1); `.alert` error text `#eb9a9a` on its pink background \u2192 `#b23b3b` (~5.3:1, stays \"warning red\"); \"Forgot password?\" link `#9fbfe4` \u2192 `#1a5fa8` (~6.5:1, stays blue); `.go` Sign-in button background `#2f7ed8` \u2192 `#286ebe` (~5.2:1) with white text kept; the testimonial byline `.who` `#8fa6c0` on its light-blue panel background \u2192 `#4a6483` (~5.5:1, darkened extra to account for the tinted, non-white background).\n\n**Extra fix beyond the scanner's list:** The fix-reviewer subagent (which approved everything else as correct and minimal) caught that the `.peek` button had no `type` attribute, so inside the `<form>` it defaulted to `type=\"submit\"` \u2014 clicking \"show password\" would have submitted the login form. I added `type=\"button\"` since it's a one-line, same-line fix directly adjacent to what I'd just edited. Re-verified after this change; all gates still pass.\n\n**Not fixed / flagged for you:** The reviewer noted the \"Forgot password?\" link is distinguished from surrounding UI only by color (no underline). That's a separate SC (1.4.1, use of color) that predates this diff and wasn't in the scanner's findings \u2014 worth a follow-up but I left it alone to keep this diff scoped to the reported violations. Also worth noting for whoever wires up JS on the password-peek button: once toggling is implemented, the `aria-label` should flip between \"Show password\" and \"Hide password\" to match state.",
+      "cost_usd": 0.5232742,
+      "turns": 18,
+      "error": null,
+      "duration_ms": 258355
+    }
+  ]
+}

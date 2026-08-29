@@ -1,0 +1,13 @@
+{
+  "case_id": "02-signup-form",
+  "config": "v3",
+  "wall_seconds": 121.6,
+  "verify_calls": 2,
+  "scan_calls": 0,
+  "memory_writes": 0,
+  "summary": "One more label to fix \u2014 the newsletter checkbox uses a plain `<span>` instead of a connected `<label>`:\n\nAll 12 violations resolved, all harm gates pass. Summary for the developer:\n\n## What I changed\n\n**Labels (6 fields, `label` + `select-name`)**\nEvery field's visible label was a plain `<span class=\"lbl\">` with no programmatic connection to its input. I converted each to a real `<label for=\"...\">` and added a matching `id` on the control: `first`, `last`, `email`, `password`, `size`, `source`, and the \"news\" checkbox. No visual change \u2014 `.lbl` styling still applies since it's just a selector on the class, and labels now also make the text clickable for the checkboxes, which is a small usability bonus.\n\n**Submit button (`button-name`)**\nThe submit button only contained an `aria-hidden` arrow glyph, so it had no accessible name. Added `aria-label=\"Create account\"` describing the action, and left the visible arrow as-is.\n\n**Autocomplete token (`autocomplete-valid`)**\n`autocomplete=\"email address\"` isn't a valid token \u2014 changed to `autocomplete=\"email\"`.\n\n**Color contrast (`color-contrast`, 4 elements)**\n- `.lede`, `.hint`, `.fine`: `#9b9b9b` / `#a5a5a5` \u2192 `#767676` (4.54:1 on white), same neutral grey hue, just darkened enough to pass AA for the 13\u201315px body copy.\n- `.err`: `#ef8a8a` \u2192 `#c0392b` (~5.4:1). Kept it in the red family since it's an error message; the pastel salmon simply can't reach 4.5:1 on white at any reasonable saturation, so it's a deeper red rather than pink.\n\n## Not changed, and why\n- `.req` (the required-field asterisk, same `#ef8a8a` color) \u2014 axe did not flag it as a violation (likely too small/isolated a glyph for the check), so I left it untouched per the \"smallest edit\" rule. If you want it consistent with the new `.err` red, that's a one-line follow-up (`color:#c0392b`), but it's not currently a defect.\n- No content, links, or fields were removed \u2014 verification confirms 100% of visible text and every form control/label survived, with only 0.10% pixel diff (from the darker text/label swap), and no new violations introduced.",
+  "cost_usd": 0.46132039999999996,
+  "turns": 13,
+  "error": null,
+  "duration_ms": 114059
+}

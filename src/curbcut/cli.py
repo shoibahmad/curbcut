@@ -362,6 +362,11 @@ def main(argv: list[str] | None = None) -> None:
 
     sub.add_parser("compare", help="print and write the comparison table")
 
+    p_serve = sub.add_parser("serve", help="run the HTTP API for the web app")
+    p_serve.add_argument("--host", default="127.0.0.1")
+    p_serve.add_argument("--port", type=int, default=8000)
+    p_serve.add_argument("--reload", action="store_true")
+
     sub.add_parser(
         "selftest", help="prove the harm gates fire on deliberately bad fixes"
     )
@@ -407,6 +412,16 @@ def main(argv: list[str] | None = None) -> None:
         from .selftest import run_selftest
 
         raise SystemExit(1 if run_selftest() else 0)
+    elif args.command == "serve":
+        try:
+            from .server import serve
+        except ImportError as exc:
+            raise SystemExit(
+                "The web API needs the optional web extra. Install it with: "
+                'uv pip install -e ".[web]" '
+                f"({exc})"
+            ) from exc
+        serve(host=args.host, port=args.port, reload=args.reload)
     elif args.command == "beyond":
         from .beyond import score_config, score_originals
 

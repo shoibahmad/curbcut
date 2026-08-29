@@ -209,7 +209,57 @@ If a run is interrupted, re-running the same configuration overwrites that
 configuration's directory cleanly. Results for other configurations are not
 touched.
 
-## 12. Troubleshooting
+## 12. The web app
+
+The CLI runs the evaluation. The web app is the product surface: pick or paste a
+page, scan it for free, watch the agent repair it live, and read the verdict.
+
+It is two processes — a Python API and a Next.js frontend.
+
+```bash
+# terminal 1: the API (FastAPI + uvicorn)
+uv pip install -e ".[web]"
+python -m curbcut serve                 # http://127.0.0.1:8000
+
+# terminal 2: the frontend (Next.js 16, React 19, TypeScript, Tailwind 4)
+cd frontend
+npm install
+npm run dev                             # http://localhost:3000
+```
+
+Open <http://localhost:3000>. Scanning costs nothing and calls no model, so the
+whole interface can be explored before spending anything; only the **Repair with
+the agent** button starts a paid run (~$0.50, 3-7 minutes), and it streams every
+tool call and gate verdict as it happens.
+
+For a production build instead of dev mode:
+
+```bash
+cd frontend && npm run build && npm start
+```
+
+The frontend talks to the API directly rather than through a proxy, because a
+proxy hop buffers server-sent events and the live run stream is the point. If you
+host the API elsewhere, set `NEXT_PUBLIC_API_BASE`.
+
+### The UI is checked with the same scanner it exposes
+
+An accessibility tool with an inaccessible interface is an argument, not a tool,
+so the app is audited by its own harness:
+
+```bash
+node harness/scan.mjs --url http://127.0.0.1:3000/          # 0 violations
+node harness/scan.mjs --url http://127.0.0.1:3000/evidence  # 0 violations
+node harness/uiflow.mjs                                     # drives select -> scan -> results
+```
+
+`uiflow.mjs` clicks through a real scan and then re-runs axe on the *populated*
+page, which has far more markup to get wrong than the empty state. It found three
+real defects during development, all of them mine: `opacity` used to dim text
+(twice) and a status colour used as text rather than as a mark. Both patterns
+drop contrast below 4.5:1.
+
+## 13. Troubleshooting
 
 **`browserType.launch: spawn EBUSY`** - Playwright is still downloading
 Chromium. Wait for `npm install` to finish and retry.

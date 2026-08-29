@@ -1,0 +1,13 @@
+{
+  "case_id": "01-saas-landing",
+  "config": "v4",
+  "wall_seconds": 4.3,
+  "verify_calls": 0,
+  "scan_calls": 0,
+  "memory_writes": 0,
+  "summary": "You've hit your session limit \u00b7 resets 3pm (Asia/Kolkata)",
+  "cost_usd": 0,
+  "turns": 1,
+  "error": "ResultError: Claude Code returned an error result: You've hit your session limit \u00b7 resets 3pm (Asia/Kolkata) (exit code: 1)",
+  "duration_ms": 604
+}

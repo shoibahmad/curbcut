@@ -24,6 +24,7 @@ import shutil
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+from collections.abc import Callable
 from typing import Any
 
 from claude_agent_sdk import (
@@ -353,13 +354,22 @@ def _task_prompt(config: AgentConfig, case_meta: dict, digest: str) -> str:
 class TrajectoryWriter:
     """Captures everything the agent did, for the submission's trajectory artefacts."""
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, sink: Callable[[dict], None] | None = None):
         self.path = path
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.events: list[dict] = []
+        # The sink is how the web UI watches a run: the same events that make up
+        # the submitted trajectory, delivered live instead of at the end.
+        self.sink = sink
 
     def add(self, kind: str, **payload) -> None:
-        self.events.append({"t": round(time.time(), 3), "kind": kind, **payload})
+        event = {"t": round(time.time(), 3), "kind": kind, **payload}
+        self.events.append(event)
+        if self.sink is not None:
+            try:
+                self.sink(event)
+            except Exception:  # noqa: BLE001 - a broken listener must not kill a run
+                pass
 
     def flush(self) -> None:
         with self.path.open("w", encoding="utf-8") as fh:
@@ -372,6 +382,7 @@ async def remediate_case(
     run_dir: Path,
     config: AgentConfig,
     memory: FixMemory,
+    on_event: Callable[[dict], None] | None = None,
 ) -> tuple[CaseScore, dict]:
     """Run the agent over one case and score the result."""
     case_meta = json.loads((case_dir / "case.json").read_text(encoding="utf-8"))
@@ -381,7 +392,7 @@ async def remediate_case(
     work_file = run_dir / "output.html"
     shutil.copyfile(case_dir / "input.html", work_file)
 
-    traj = TrajectoryWriter(run_dir / "trajectory.jsonl")
+    traj = TrajectoryWriter(run_dir / "trajectory.jsonl", sink=on_event)
     traj.add("config", config=config.describe(), model=config.model, case=case_id)
 
     # Snapshot the untouched page. Every later claim is measured against this.

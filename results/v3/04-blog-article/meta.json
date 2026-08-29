@@ -1,0 +1,13 @@
+{
+  "case_id": "04-blog-article",
+  "config": "v3",
+  "wall_seconds": 60.5,
+  "verify_calls": 1,
+  "scan_calls": 1,
+  "memory_writes": 0,
+  "summary": "Now let's run the scan and verification.\n\nAll 13 violations resolved, all harm gates pass, and 100% of the original content is retained.\n\n## Summary for the page owner\n\n**Fixed (13 elements, 6 rules):**\n\n- **`html-lang-valid`** \u2014 `lang=\"english\"` \u2192 `lang=\"en\"` (valid BCP 47 subtag).\n- **`image-alt`** (2 images) \u2014 Added descriptive alt text for `query-latency.png` and `architecture.png`, written to convey the *finding* (what the chart/diagram shows), complementing rather than repeating the existing figcaptions.\n- **`frame-title`** \u2014 Added `title=\"Interactive latency dashboard demo\"` to the embedded `<iframe>`.\n- **`aria-hidden-focus`** \u2014 Removed `aria-hidden=\"true\"` from `.share`. The div contains three real links (\"Post\", \"LinkedIn\", \"Copy link\") that were being hidden from assistive tech while remaining keyboard-focusable \u2014 a broken, disorienting experience. The content isn't duplicated elsewhere on the page, so unhiding it was the correct fix rather than adding `tabindex=\"-1\"`.\n- **`color-contrast`** (5 elements) \u2014 Darkened four low-contrast greys to `#767676` (4.54:1 on white, passes AA): `.kicker`, `.byline`, `figcaption`, and `.share`'s text color. Kept the same warm-neutral hue family, just adjusted lightness.\n- **`link-in-text-block`** (3 links) \u2014 Added `text-decoration: underline` for links inside paragraphs (`p a`), scoped so it doesn't affect the pill-styled `.share` links. The three inline links (`#slow-log`, `#instrumentation`, `#dual-write`) are now distinguishable without relying on color alone.\n\n**Nothing was removed** \u2014 no images, links, iframes, or text were deleted; only attributes and colors were adjusted.\n\n**Nothing left unfixed.** A final scan confirms 0 violations, and the visual diff is 0.33% of pixels (from the underlines and color shifts) with no layout or content changes.",
+  "cost_usd": 0.15348759999999997,
+  "turns": 12,
+  "error": null,
+  "duration_ms": 57430
+}

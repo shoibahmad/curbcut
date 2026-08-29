@@ -1,0 +1,56 @@
+{
+  "file": "D:\\Micro1 hackathon\\results\\v3\\02-signup-form\\output.html",
+  "axeVersion": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "ruleCount": 0,
+  "nodeCount": 0,
+  "weightedSeverity": 0,
+  "impactCounts": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [],
+  "passes": 22,
+  "incomplete": [
+    "color-contrast"
+  ],
+  "fingerprint": {
+    "visibleText": "Create your account 14-day trial, no card required. Fields marked * are required. First name * Last name * Work email * Enter a company email address. Password * At least 12 characters, with one number and one symbol. Company size Choose one 1-10 11-50 51-200 200+ How did you hear about us? I agree to the terms of service and the privacy policy. Send me product updates once a month. → Already have an account? Log in",
+    "wordCount": 78,
+    "affordances": {
+      "hrefs": [
+        "#login"
+      ],
+      "media": [],
+      "formFields": [
+        "email",
+        "first",
+        "last",
+        "news",
+        "password",
+        "size",
+        "source",
+        "tos"
+      ],
+      "controlLabels": [
+        "log in"
+      ]
+    },
+    "counts": {
+      "images": 0,
+      "links": 1,
+      "buttons": 1,
+      "inputs": 8,
+      "headings": 1,
+      "tables": 0
+    },
+    "textHash": "5cbdd68c4cf7"
+  }
+}
