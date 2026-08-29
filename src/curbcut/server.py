@@ -392,7 +392,6 @@ async def evidence() -> JSONResponse:
 DOCS = {
     "readme": ("README", "The project: user, bottleneck, design, changelog, hot take", REPO_ROOT / "README.md"),
     "reproduction": ("Reproduction guide", "Setup, exact commands, versions, runtime and cost", REPO_ROOT / "REPRODUCTION.md"),
-    "checklist": ("Submission checklist", "Every requirement mapped to its evidence, including the gaps", REPO_ROOT / "docs" / "submission-checklist.md"),
     "agents": ("Agent instructions", "Every prompt, generated from source", REPO_ROOT / "docs" / "agent-instructions.md"),
 }
 
