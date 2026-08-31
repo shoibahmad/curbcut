@@ -393,7 +393,7 @@ export function Workbench() {
                   {mm}:{ss}
                 </span>
               </div>
-              <ActivityStream events={events} />
+              <ActivityStream events={events} running={running} />
             </div>
           )}
           {error && running === false && jobId ? (

@@ -110,27 +110,33 @@ function toRows(events: TrajectoryEvent[]): Row[] {
 }
 
 function Dot({ row }: { row: Row }) {
-  if (row.kind === "verify") {
-    return (
-      <span
-        className={
-          row.passed
-            ? "mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[color:var(--good)]"
-            : "mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[color:var(--critical)]"
-        }
-        aria-hidden="true"
-      />
-    );
-  }
+  // Every row in this list is a step that has already finished — the event only
+  // exists because the tool returned. So a completed step reads as done (filled
+  // green), a failed gate reads as failed (red), and only the trailing
+  // in-progress marker is hollow.
+  const tone =
+    row.kind === "verify" && row.passed === false
+      ? "bg-[color:var(--critical)]"
+      : "bg-[color:var(--good)]";
+  return <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${tone}`} aria-hidden="true" />;
+}
+
+function PendingDot() {
   return (
     <span
-      className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full border-2 border-[color:var(--rule)]"
+      className="spin mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full border-2 border-accent border-t-transparent"
       aria-hidden="true"
     />
   );
 }
 
-export function ActivityStream({ events }: { events: TrajectoryEvent[] }) {
+export function ActivityStream({
+  events,
+  running = false,
+}: {
+  events: TrajectoryEvent[];
+  running?: boolean;
+}) {
   const rows = toRows(events);
 
   if (rows.length === 0) {
@@ -154,7 +160,7 @@ export function ActivityStream({ events }: { events: TrajectoryEvent[] }) {
         <li key={row.key} className="rise flex gap-3 py-2">
           <div className="flex flex-col items-center">
             <Dot row={row} />
-            {index < rows.length - 1 ? (
+            {index < rows.length - 1 || running ? (
               <span
                 aria-hidden="true"
                 className="mt-1 w-px flex-1 bg-[color:var(--grid)]"
@@ -179,6 +185,15 @@ export function ActivityStream({ events }: { events: TrajectoryEvent[] }) {
           </div>
         </li>
       ))}
+
+      {running ? (
+        <li className="flex gap-3 py-2">
+          <div className="flex flex-col items-center">
+            <PendingDot />
+          </div>
+          <p className="text-[13.5px] text-ink-2">Working…</p>
+        </li>
+      ) : null}
     </ol>
   );
 }

@@ -38,9 +38,17 @@ export default function RootLayout({
         </a>
 
         <header className="sticky top-0 z-30 border-b border-hairline bg-plane/85 backdrop-blur-sm">
-          <div className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-3 px-5 py-3.5">
-            {/* Left: Logo */}
-            <div className="flex items-center">
+          {/*
+            Three tracks: the outer two are equal (1fr) and the nav is `auto`, so
+            the navigation sits at the true centre of the header and stays there
+            as the brand text or the button count changes. A grid rather than
+            absolute positioning, so the nav can never overlap the brand at an
+            awkward width — it simply compresses the outer tracks.
+            Below `md` the row stacks and every element centres instead.
+          */}
+          <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-5 py-3.5 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6">
+            {/* Left: brand */}
+            <div className="flex items-center md:justify-self-start">
               <a
                 href="/"
                 className="flex items-center gap-2.5 rounded-md text-ink no-underline"
@@ -75,13 +83,13 @@ export default function RootLayout({
               </a>
             </div>
 
-            {/* Center: Navigation — centered on page */}
-            <div className="order-3 flex w-full justify-center md:order-2 md:w-auto md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
+            {/* Centre: navigation */}
+            <div className="flex justify-center md:justify-self-center">
               <MainNav />
             </div>
 
-            {/* Right: Theme toggle */}
-            <div className="order-2 flex items-center md:order-3">
+            {/* Right: theme toggle */}
+            <div className="flex items-center md:justify-self-end">
               <ThemeToggle />
             </div>
           </div>

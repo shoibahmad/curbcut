@@ -152,7 +152,7 @@ this configuration ignores `--workers` and processes pages in order.
 ## 9. Reproduce the whole changelog
 
 ```bash
-bash scripts/run_all.sh
+bash scripts/run_eval.sh
 ```
 
 This runs all eight configurations in ladder order and prints the comparison

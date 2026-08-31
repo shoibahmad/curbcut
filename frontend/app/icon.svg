@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Curbcut">
+  <rect width="32" height="32" rx="7" fill="#256abf"/>
+  <path d="M5 23.5h22" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M10.5 23.5V14a5.5 5.5 0 0 1 11 0v9.5" stroke="#ffffff" stroke-width="3" fill="none"/>
+</svg>
