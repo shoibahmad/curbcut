@@ -721,7 +721,7 @@ evidence can be re-derived on your own machine, with the same scoring code, for
 nothing:
 
 ```bash
-npm install && uv pip install -e .
+bash setup.sh          # macOS / Linux   (Windows: powershell -File setup.ps1)
 
 python -m curbcut selftest            # the harm gates reject deliberate vandalism
 python -m curbcut beyond --originals  # none of the 16 extra checks is vacuous

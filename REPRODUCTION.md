@@ -81,6 +81,23 @@ python -c "import shutil; print(shutil.which('claude') or 'using the SDK bundled
 
 ## 4. Setup
 
+### One command
+
+From the unzipped folder (or a fresh clone):
+
+```bash
+bash setup.sh          # macOS / Linux
+```
+```powershell
+powershell -ExecutionPolicy Bypass -File setup.ps1    # Windows
+```
+
+That installs the harness, the Python package, and the web interface, then runs
+the free verification so you know immediately whether the install worked. It
+needs no API key and charges nothing.
+
+### Or step by step
+
 ```bash
 git clone <this-repo> curbcut
 cd curbcut
