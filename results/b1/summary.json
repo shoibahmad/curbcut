@@ -15,7 +15,7 @@
     "cases_with_new_violations": [],
     "mean_pixel_drift": 0.522,
     "errors": [],
-    "wall_seconds": 0.0,
+    "wall_seconds": 0.2,
     "total_cost_usd": 1.7053,
     "mean_cost_usd": 0.1421,
     "label": "b1 [with axe report, basic instructions]",
