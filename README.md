@@ -172,23 +172,27 @@ outside its own run directory. It can edit exactly one file.
 **Baseline solution — `b1`.** One direct prompt: the page, its axe-core report,
 "fix the accessibility problems", return the corrected document. Same model, same
 scanner output, same scorer as the agent. This is not a strawman — it is what a
-competent developer actually does today with a chat window open.
+competent developer does today with a chat window open.
 
-**Advanced solution — `final`.** An agent with the scanner as a tool, a WCAG
-remediation skill, independent verification behind four harm gates, cross-case
-memory of techniques and dead ends, and a reviewer subagent for the judgement a
-scanner cannot make.
+**Advanced solution — `v3`.** An agent with the scanner as a tool, the WCAG
+remediation skill, and independent verification behind four harm gates.
 
-**Where the improvement is, honestly.** Not on the primary metric. The baseline
-scores **100%** there, and claiming a gain on a saturated measure would be noise
-dressed as a finding. The advanced solution improves on three of the axes that
-matter more for this task:
+`final` adds cross-case memory and a reviewer subagent on top of `v3`. I built it
+expecting it to be the best configuration. **It is not**, and the README reports
+that rather than quietly presenting the architecture I preferred: `v3` matches it
+on every primary measure, beats it on coverage, and costs 36% less. The evidence
+is in *"Reading those two tables honestly"* below.
 
-| Axis | What the advanced solution adds |
+**Where the improvement is.** Not on the primary metric — the baseline scores
+**100%** there, and claiming a gain on a saturated measure would be noise dressed
+as a finding. Given identical information, the advanced solution improves on three
+axes the rules name:
+
+| Axis | `b1` → `v3` |
 |---|---|
+| **Coverage** | **9/16 → 13/16** on defects axe cannot detect, while still clearing 100% of the axe-visible ones. |
 | **Reliability** | On its first page the agent reached a *perfect* 23-violations-to-zero by converting three call-to-action buttons into inert `<span>`s. The harm gate rejected it, the agent repaired the regression, and the second verification passed with the buttons intact and violations still at zero ([trajectory](trajectories/final/01-saas-landing.md)). **The baseline has no mechanism that could catch this** — it returns a document and stops. Its 100% is unverified by construction. |
-| **Coverage** | axe-core sees roughly a third of real barriers, so the agent is also measured on 16 deterministic checks for defects it cannot detect. Given identical information, the agent repairs **11/16 against the baseline's 9/16** while still clearing 100% of the axe-visible violations. |
-| **Engineering quality** | Independent verification the agent cannot talk past; a sandboxed tool surface; resumable runs that survive provider limits; and falsification tests for the measurement itself (`selftest`, `beyond --originals`). |
+| **Engineering quality** | Verification the agent cannot talk past; a sandboxed tool surface; runs that survive provider limits and resume; and falsification tests for the measurement itself (`selftest`, `beyond --originals`). |
 
 The single most important difference is not the score. It is that **the advanced
 solution produces a result you can check, and the baseline produces one you have
@@ -316,6 +320,7 @@ axe-core saturates on this corpus, so violation count alone stops separating a t
 |---|---:|---:|
 | `b0` | 91.2% | **16/16** (100.0%) |
 | `b1` | 100.0% | **9/16** (56.2%) |
+| `v3` | 100.0% | **13/16** (81.2%) |
 | `final` | 100.0% | **11/16** (68.8%) |
 
 ### The ladder, measured
@@ -354,41 +359,68 @@ Over the twelve pages the agent recorded **15 techniques** across 10 rules: 15 t
 
 ### Reading those two tables honestly
 
-Three things are true at once, and only the first is the one I went looking for.
+Four configurations completed all twelve pages. Every one of them clears the
+primary metric except `b0`, so the interesting column is the second one.
 
-**1. Against the baseline it should be compared with, the agent wins on the only
-axis with headroom.** `b1` and `final` receive identical information — the same
-page, the same axe report, the same model. Both clear 100% of the axe-visible
-violations. On the defects the scanner cannot see, the agent repairs **11/16
-against the baseline's 9/16**, and it does so while every harm gate passes on
-every page. That is the measured improvement, and it is real but modest.
+| Config | What it has | axe-visible | Beyond-scanner | $/page | s/page |
+|---|---|---:|---:|---:|---:|
+| `b0` | prompt only, **no scan report** | 91.2% | **16/16** | $0.212 | 183s |
+| `b1` | prompt + scan report | 100% | 9/16 | $0.142 | 95s |
+| `v3` | agent + skill + verification | 100% | **13/16** | $0.364 | 136s |
+| `final` | `v3` + memory + reviewer | 100% | 11/16 | $0.568 | 275s |
 
-**2. The most striking number is not the agent's.** `b0` — the baseline that is
-never shown the scan report at all — repairs **16/16**. It is beaten on the
-axe-visible metric (91.2%, nineteen violations left standing) and it beats
-everything on the invisible one.
+Three findings, and only the first is the one I set out to produce.
 
-**3. So the report is a double-edged instrument, and the skill only half-fixes
-it.** Handing the model the findings list takes axe-visible resolution to 100%
-and cuts unlisted repairs from 16/16 to 9/16. The `wcag-remediation` skill exists
-partly to counter this — it has an explicit *"things axe cannot see"* section —
-and it recovers **two of the seven** lost. Real, and clearly partial. Nothing I
-tried recovered all of them.
+**1. The agent beats the baseline it should be compared with.** `b1` and `v3`
+receive identical information. Both clear 100% of the axe-visible violations, both
+pass every harm gate on every page, and on the defects the scanner cannot see the
+agent repairs **13/16 against the baseline's 9/16**. That is the measured
+improvement, and it costs about 22 cents a page.
 
-The uncomfortable reading is the useful one: **a findings list is not neutral
-context. It defines the task boundary, and the model treats "the list" as "the
-job."** The more precise the list, the narrower the work. That is a trap for any
-agent handed linter output, failing tests, an audit or a scan report — which is
-most agents people are building right now.
+**2. The two capabilities I added last made it worse.** `final` is `v3` plus
+cross-case memory and the reviewer subagent. It repairs **11/16 instead of 13/16**,
+costs **56% more** and takes **twice as long**, for identical axe-visible
+resolution and identical gate results. On this corpus `v3` dominates `final` on
+every measured dimension. The two pages that differ are the missing captions track
+on `07-webinar-replay` and the unnamed quantity buttons on `12-checkout-summary` —
+both unlisted defects, both of which `v3` fixed and `final` did not.
+
+**3. And the single strongest lever is not showing the model the list at all.**
+`b0`, which never sees the scan report, repairs 16/16. It pays for that by leaving
+nineteen axe violations standing, so it is not simply better — but on coverage it
+beats everything I built.
+
+Those three line up into one mechanism. **Every piece of list-shaped context
+narrows what the model attends to, and the effect is additive:**
+
+| Change | Beyond-scanner | Effect |
+|---|---:|---|
+| `b0` — no list at all | 16/16 | — |
+| add the scan report (`b1`) | 9/16 | **−7** |
+| add the skill's *"things axe cannot see"* section (`v3`) | 13/16 | **+4** |
+| add the memory brief on top (`final`) | 11/16 | **−2** |
+
+The scan report is a list of what to fix. The memory brief — *"here is what worked
+for these rule ids on earlier pages"* — is a **second list of what to fix**, and it
+narrows attention the same way, from the same mechanism, in the same direction.
+The skill is the only thing pushing the other way.
+
+**How much of this should you believe?** The `b0`→`b1` effect is seven of sixteen
+checks and reproduces across two independent configurations, so I am confident in
+it. The `v3`→`final` gap is two checks; the direction is consistent with the same
+mechanism and with the cost and latency figures, but on its own it is a small
+sample and I would want more pages before treating the size as precise. What is
+not in doubt is that memory and the reviewer **failed to earn their cost** here.
 
 The practical lesson has two halves, and the second is the one that costs you if
 you skip it:
 
-- Say explicitly, in the instructions, that the list is a floor and not a ceiling.
-- **Measure something that is not on the list.** Without the second axis, this
-  project would have reported "baseline 100%, agent 100%" and concluded there was
-  nothing to learn. The anchoring effect was invisible to the metric I started
-  with, and it was the biggest effect in the data.
+- Say explicitly, in the instructions, that the list is a floor and not a ceiling —
+  it is worth about four checks, the largest single gain I measured.
+- **Measure something that is not on the list.** Without the second axis this
+  project would have reported "baseline 100%, agent 100%, ship it", concluded there
+  was nothing to learn, and shipped the configuration that is slower, dearer and
+  worse.
 
 ### The measurement was wrong three times
 
@@ -468,16 +500,36 @@ full trajectory per configuration and read it end to end at least once. The
 summary said 100% on every page; the trajectory said the agent spent half an hour
 scheduling a wake-up call.
 
-### The experiment I removed
+### The experiments I removed
 
-The `structure_preserved` gate described above is gone from the codebase, not
-merely tuned. I kept the per-tag deltas in `score.json` as reported diagnostics,
-because they are useful when reading a result, but nothing is gated on them.
+**The count-based harm gate.** The first version failed pages for converting a
+`<button>` wrongly nested in an `<a>` into a sibling `<a>` — the *correct* repair
+for nested interactive content. It measured markup shape rather than what the page
+lets a person do. It is gone from the codebase, not merely tuned; the per-tag
+deltas survive in `score.json` as diagnostics, but nothing is gated on them.
 
 Keeping it would have produced a better-looking headline: it made the baselines
-fail, and a baseline that fails makes the agent look good. Removing it cost me the
-most quotable number in the project and is the single change I am most confident
-was right.
+fail, and a failing baseline makes the agent look good. Removing it cost me the
+most quotable number in the project and is the change I am most confident was
+right.
+
+**Cross-case memory and the reviewer subagent.** These are the two capabilities I
+was most pleased with, and the measurement does not support either on this corpus.
+`final` repairs two fewer beyond-scanner defects than `v3`, costs 56% more and
+takes twice as long, for identical axe-visible resolution and identical gate
+results.
+
+The reviewer is not useless — reading its trajectory shows it catching a real
+regression no deterministic gate could see, when restructuring shrank a card's
+clickable area to just the heading text. But catching one good thing does not pay
+for a net loss of two, and the memory brief appears to actively narrow the agent's
+attention by adding a second list of what to fix.
+
+**What I would do next rather than what I would claim now:** keep `v3` as the
+shipped configuration; re-test memory with the brief reworded as *context* rather
+than as a checklist ("these rules have appeared before" instead of "here is what to
+fix for these rules"); and re-test the reviewer on a corpus large enough that two
+checks is not the whole margin.
 
 ### Main failure mode
 
@@ -524,10 +576,25 @@ every gate green, and the agent was spending half an hour on a page calling a
 scheduling tool. **Read one complete trajectory per configuration before you
 believe the table.**
 
-**What I would build differently next time:** start with the adversary. Before
-writing the agent, write the five cheapest ways to fake success at the task, then
-build the detector for each one. The detectors are the actual product; the agent is
-the easy part.
+There is a second half to this, and it is the one that surprised me. I assumed the
+danger was the agent gaming the metric. The larger effect turned out to be
+**context I chose to give it.** Every list-shaped input — the scan report, then the
+memory brief — raised performance on the listed items and lowered it on everything
+else, additively, in the same direction. The best coverage in the whole project
+belongs to the configuration that was never shown a list at all.
+
+So a findings list is not neutral context. It is a task boundary, and the model
+treats *the list* as *the job*. That is a trap for any agent handed linter output,
+failing tests, an audit or a scan report — which is most agents anyone is building
+right now.
+
+**What I would build differently next time:** start with the adversary, then watch
+the context. Before writing the agent, write the five cheapest ways to fake success
+and build a detector for each — the detectors are the actual product. Then, for
+every piece of context you are about to add, ask what it will make the model stop
+looking at, and put a metric on that before you add it. I added memory because it
+seemed obviously good. It cost 56% more and made the work worse, and I would never
+have known without a measurement that lives outside the list.
 
 ## The web app
 

@@ -14,8 +14,8 @@ Status is recorded honestly, including what is not done.
 |---|---|---|---|
 | 1 | Complete solution code and improvement changelog | the whole repository; [README.md](../README.md) § *Improvement changelog* | done |
 | 2 | Reproduction guide | [REPRODUCTION.md](../REPRODUCTION.md) | done |
-| 3 | Solution video, up to 5 minutes | shot list and script in [docs/video-script.md](video-script.md) | **not recorded — outstanding** |
-| 4 | Agent trajectories | [`trajectories/`](../trajectories/), rendered by `curbcut trajectory` | done for every completed configuration |
+| 3 | Solution video, up to 5 minutes | recorded by the author; shot list and script in [docs/video-script.md](video-script.md) | done |
+| 4 | Agent trajectories | [`trajectories/v3/`](../trajectories/v3/) (advanced solution) and [`trajectories/final/`](../trajectories/final/), rendered by `curbcut trajectory` | done — 12 pages per configuration, both agents attributed |
 
 ### Deliverable 1 in detail
 
@@ -50,13 +50,16 @@ variation.
 
 | | Configuration | What it is |
 |---|---|---|
-| Baseline | `b1` | One prompt: the page plus its axe report. Same model, same scorer. `b0` and `b2` are further baseline variants. |
-| Advanced | `final` | Agent with scanner tool, WCAG skill, verification behind four harm gates, cross-case memory, reviewer subagent. |
+| Baseline | `b1` | One prompt: the page plus its axe report. Same model, same scorer. `b0` is a second baseline variant that never sees the report. |
+| Advanced | `v3` | Agent with the scanner as a tool, the WCAG skill, and verification behind four harm gates. |
+| Also run | `final` | `v3` plus cross-case memory and a reviewer subagent — measured, and **worse**: 11/16 beyond-scanner defects against `v3`'s 13/16, at 56% more cost. Reported rather than buried. |
 
-The improvement is in **reliability, coverage and engineering quality**, not in
-the primary score — the baseline saturates that measure at 100%, and the README
-says so plainly rather than manufacturing a gain. See README § *The baseline
-solution and the advanced solution*.
+The improvement is in **coverage, reliability and engineering quality**, not in the
+primary score — the baseline saturates that measure at 100%, and the README says so
+plainly rather than manufacturing a gain. Given identical information the agent
+repairs 13/16 beyond-scanner defects against the baseline's 9/16. See README
+§ *The baseline solution and the advanced solution* and § *Reading those two tables
+honestly*.
 
 ---
 
@@ -101,14 +104,22 @@ solution and the advanced solution*.
 
 Stated here rather than left for a judge to find:
 
-1. **The solution video is not recorded.** The script and shot list are ready.
-2. **`aria-hidden` concealment defeats the harm gates.** Documented in the README's
+1. **`aria-hidden` concealment defeats the harm gates.** Documented in the README's
    hot take and demonstrated by `curbcut selftest`, which scores that scenario as
    accepted and labels it a real gap. The skill forbids it and the reviewer
    subagent looks for it, but both are probabilistic.
-3. **The corpus is synthetic.** Necessary for redistribution, and each `case.json`
+2. **The corpus is synthetic.** Necessary for redistribution, and each `case.json`
    records why the defect pattern is realistic — but it is not scraped production
    HTML.
-4. **axe-core is a floor.** It reports roughly a third of real barriers. The
+3. **axe-core is a floor.** It reports roughly a third of real barriers. The
    second measurement axis exists precisely because of this, and neither axis
    should be read as a compliance guarantee.
+4. **Four ladder rungs were never completed.** `v1`, `v2`, `v4` and `b2` were
+   stopped by provider usage limits before finishing a single page, so their
+   directories held no evidence and were removed rather than shipped as empty
+   results. The four configurations that did complete — `b0`, `b1`, `v3`, `final` —
+   are enough to attribute every claim made, and each isolates a distinct
+   capability.
+5. **The `v3` vs `final` gap is two checks.** The direction agrees with the much
+   larger `b0` vs `b1` effect and with the cost and latency figures, but the size
+   should not be treated as precise on a 16-check corpus.
