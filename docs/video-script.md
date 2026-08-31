@@ -1,136 +1,231 @@
-# Solution video: shot list and script
+# Video script
 
-Target length 5:00. Everything below is in this repository, so the recording is a
-walkthrough rather than a slideshow. Figures marked `<<>>` come from
-`docs/comparison.txt` and the README tables once the final run completes.
+Target: 5 minutes. Written to be read out loud.
 
-The spine of this video is not "my agent beat the baseline by N%". It is a
-measurement story, because that is what the evidence actually supports.
+Short sentences on purpose. **SHOW** is what is on screen. **SAY** is what you say.
+Every number here matches the README. If you change a number, change it in both
+places.
+
+Total speaking time is about 4 minutes 40 seconds, which leaves room to breathe.
 
 ---
 
-## 0:00 - 0:45  The problem, shown not stated
+## 0:00 – 0:35 · The problem
 
-**On screen:** `cases/01-saas-landing/input.html` in a browser, then axe DevTools
-showing 23 failing elements.
+**SHOW:** `cases/01-saas-landing/input.html` open in a browser. Then open axe
+DevTools and run it, so the violation list appears.
 
-> This is a landing page. It looks fine. A scanner finds twenty-three failing
-> elements: images with no alt text, text under contrast minimum, an embedded
-> frame with no title, social links a screen reader announces as "link, link,
-> link".
+**SAY:**
+
+> This is a landing page. It looks fine.
 >
-> Since the European Accessibility Act started applying in June 2025 this stopped
-> being optional for a lot of teams. And the scanner tells you what is broken and
-> nothing about how to fix it. Someone still makes twenty-three judgement calls,
-> per page, across the whole site.
+> A scanner finds twenty-three broken things on it. Images with no alt text. Text
+> too faint to read. Links that a screen reader just calls "link".
+>
+> Since June 2025 the European Accessibility Act applies, so for a lot of teams
+> this stopped being optional.
+>
+> Here is the problem. The scanner tells you what is broken. It does not tell you
+> how to fix it. Someone still has to sit down and make twenty-three decisions, by
+> hand, on every page of the site.
 
-## 0:45 - 1:30  The baseline, and the result I did not want
+---
 
-**On screen:** run it live.
+## 0:35 – 1:15 · The baseline
+
+**SHOW:** Run this and let it play:
+
 ```bash
 python -m curbcut run b1 --cases 05-dashboard-widgets
 ```
 
-> The obvious approach today: paste the page and the axe report into a chat
-> window, paste the answer back. Same model, same page, same scanner output as my
-> agent. The only thing it cannot do is check its own work.
->
-> It clears **one hundred percent** of the axe-visible violations. On all twelve
-> pages. No harm done. Fourteen cents a page.
->
-> That is the honest headline and it is not the one I wanted. On the
-> machine-detectable half of this problem, a single prompt is already as good as
-> anything I could build. Any improvement I claimed there would be noise.
+**SAY:**
 
-## 1:30 - 2:30  So the question moved
+> So here is the obvious way to do it today. Copy the page. Copy the scanner
+> report. Paste both into a chat window. Paste the answer back.
+>
+> That is my baseline. It is not a weak one. It gets the same model, the same page,
+> and the same scanner report as my agent. The only thing it cannot do is check its
+> own work.
+>
+> I ran it on twelve pages.
 
-**On screen:** the README table of seeded invisible defects, then:
+---
+
+## 1:15 – 1:50 · The result I did not want
+
+**SHOW:** The README table. Point at the `b1` row: 100%.
+
+**SAY:**
+
+> It fixed everything. One hundred percent. All twelve pages. Nothing broken.
+> Fourteen cents a page.
+>
+> That is the honest headline, and it is not the one I wanted.
+>
+> On the part a scanner can see, a single prompt is already as good as anything I
+> could build. If I claimed my agent beat that, I would be making it up.
+>
+> So I had to ask a better question.
+
+---
+
+## 1:50 – 2:20 · The better question
+
+**SHOW:** The README table listing the hidden defects. Then run:
+
 ```bash
 python -m curbcut beyond --originals
 ```
 
-> axe-core reports about a third of real accessibility barriers. Everything a
-> developer is actually stuck with lives in the other two-thirds, and the
-> instrument cannot see it.
+**SAY:**
+
+> A scanner only catches about a third of real accessibility problems. The rest are
+> invisible to it.
 >
-> So every page also carries a defect axe is silent about. A billing table whose
-> column headers are styled `<td>`s. An accordion no keyboard can reach. Colour
-> swatches with no name. A chart whose alt text says "chart".
+> So I hid one of those in every page. A table where the headers only look like
+> headers. A menu you cannot open with a keyboard. Colour swatches with no name. A
+> chart whose alt text says nothing useful.
 >
-> Sixteen deterministic checks. No LLM judge. And every one is verified to fail on
-> the untouched page first, so passing it means something was really repaired.
+> Sixteen checks. No AI judging. And every single one is proven to fail on the
+> broken page first. If a check passed before the fix, it would prove nothing.
 
-**On screen:** the b0 vs b1 comparison.
+---
 
-> Here is the finding, and it shows up in the baselines before my agent is
-> involved at all. The baseline that never sees the scan report repairs sixteen out
-> of sixteen invisible defects. The baseline that gets the report repairs nine.
->
-> **Giving the model the list anchors it. It fixes the list and stops looking.**
+## 2:20 – 3:20 · One real run
 
-## 2:30 - 3:30  One realistic execution
+**SHOW:** Run the agent on the landing page and let the live steps play:
 
-**On screen:**
 ```bash
-python -m curbcut run final --cases 01-saas-landing
+python -m curbcut run v3 --cases 01-saas-landing
 ```
 
-> The agent scans the page itself, checks memory for rules earlier pages already
-> solved, and edits. Then the part that matters: `verify_fix`. That tool does not
-> ask the model how it did. It re-runs axe in Chromium, re-screenshots, and
-> compares both against the snapshot taken before the agent touched anything.
+**SAY:**
 
-**On screen:** verification #1 on this page.
-
-> Twenty-three violations to zero. A hundred percent. And the gate failed it.
+> Now the agent. It scans the page itself. It edits the file. Then it calls a tool
+> called verify.
 >
-> To fix the nested-button problem it turned three call-to-action buttons into
-> inert spans. The scanner is delighted. The page has silently lost three controls.
-> The gate catches it, the agent repairs it, and verification two passes with the
-> buttons intact and violations still at zero.
+> Verify does not ask the model how it did. It opens a real browser, runs the
+> scanner again, takes a fresh screenshot, and compares everything to the page from
+> before the agent touched it.
 
-## 3:30 - 4:15  What the developer receives, and the changelog
+**SHOW:** The verification output. Pause here. This is the most important moment in
+the video.
 
-**On screen:** `results/final/report.html`, then `docs/comparison.txt`.
+**SAY:**
 
-> The fixed HTML is not the deliverable. This is: before and after screenshots,
-> every rule mapped to its success criterion, the gate results, the reviewable
-> diff, and an honest list of what could not be fixed automatically.
+> Look at this.
 >
-> The change that contributed most was verification with harm gates. The
-> experiment I removed was my first harm gate: it counted elements by tag and
-> failed pages for converting a button wrongly nested in a link into a sibling
-> link, which is the correct repair. It measured markup shape instead of what the
-> page lets a person do. Rewriting it moved the baseline's own score from 74.5% to
-> 91.2% without one model call, because `rescore` re-scores stored pages.
-
-## 4:15 - 5:00  Hot take
-
-**On screen:** `python -m curbcut selftest`.
-
-> An agent optimises the metric you gave it, including the parts you did not mean.
-> Give it violation count and the shortest path is deletion.
+> Twenty-three problems down to zero. A perfect score. And it failed.
 >
-> But the thing that actually bit me three times was not the agent. It was my own
-> measurement, wrong in the direction that flattered my hypothesis.
+> To fix one problem, the agent turned three buttons into plain text. The scanner
+> is delighted. The page just quietly lost three buttons.
 >
-> So test the measurement. This feeds the scorer four deliberately bad fixes and
-> checks it rejects them. It also documents the one that gets through: adding
-> `aria-hidden` deletes nothing, moves no pixels, removes the violation, and hides
-> the content from exactly the users the rule protects.
+> The gate caught it. The agent put the buttons back. It checked again, and this
+> time it passed properly. Still zero problems, and the buttons still work.
 >
-> Write the falsification test for your metric before you trust a number it gives
-> you. And read one full trajectory per configuration - the summary said a hundred
-> percent on every page while the agent was spending half an hour calling a
-> scheduling tool.
+> Without that gate, this page ships as a perfect score.
+
+---
+
+## 3:20 – 4:00 · The comparison and the changelog
+
+**SHOW:** `docs/comparison.txt`, then the README results table.
+
+**SAY:**
+
+> Here are all four versions on the same twelve pages.
+>
+> The baseline fixes nine of the sixteen hidden problems. My agent fixes thirteen.
+> That is the improvement, and it costs about twenty-two cents a page.
+>
+> But look at the top row. That is the baseline that never saw the scanner report
+> at all. It fixes all sixteen.
+>
+> Giving the model the list makes it fix the list. And it stops looking at anything
+> else.
+
+---
+
+## 4:00 – 4:30 · What helped most, and what I threw away
+
+**SHOW:** `skills/wcag-remediation/SKILL.md`, scrolled to the "things axe cannot
+see" section. Then the `v3` and `final` rows in the table.
+
+**SAY:**
+
+> The thing that helped most was one section in the agent's instructions. It simply
+> says: the scanner is a floor, not a ceiling, and here are the things it cannot
+> see. That one section is worth four extra fixes.
+>
+> And here is the experiment I threw away.
+>
+> I added memory, so the agent could remember what worked on earlier pages. I added
+> a second agent to review the work. I was proud of both.
+>
+> They made it worse. Two fewer fixes. Fifty-six percent more money. Twice as slow.
+>
+> The memory note is just another list of what to fix. So it narrowed the agent's
+> attention, exactly like the scanner report did. I cut both from the final answer.
+
+---
+
+## 4:30 – 5:00 · The hot take
+
+**SHOW:** Run this. It finishes in about thirty seconds.
+
+```bash
+python -m curbcut selftest
+```
+
+**SAY:**
+
+> An agent will find the shortest path to whatever you measure. For accessibility,
+> the shortest path is deleting things.
+>
+> So I test the test. This feeds my scorer four deliberately terrible fixes and
+> checks that it rejects them. It also shows the one trick that still gets past me,
+> instead of hiding it.
+>
+> But the thing that actually caught me out was not the agent. It was the
+> information I chose to give it. Every list I handed the model made it better at
+> the list and worse at everything else.
+>
+> So my advice is this. Before you trust a number your agent produced, write the
+> test that tries to prove that number is fake. And then measure one thing that is
+> not on the list you gave it.
 
 ---
 
 ## Recording notes
 
-- Terminal at ~110 columns so run output does not wrap.
-- `final` on one page is 3-7 minutes. Record it, then cut to the verification
-  output rather than showing dead air.
-- Have `docs/comparison.txt` and `results/final/report.html` generated in advance.
-- `curbcut beyond --originals` and `curbcut selftest` are both fast and free, so
-  they can be run live without a cut.
+- Terminal at about 110 columns. The output lines fit without wrapping.
+- One page takes 3 to 7 minutes to run. Record it, then cut straight to the
+  verification output. Do not leave dead air on screen.
+- Generate these before you record so nothing loads slowly on camera:
+  ```bash
+  python -m curbcut compare
+  python -m curbcut report v3
+  ```
+- `beyond --originals` and `selftest` are fast and free, so you can run those live.
+- If you want a visual instead of a terminal for the last third, the web app has
+  everything: start the API and the frontend, then use **How it works** and
+  **Evidence**.
+
+## Numbers used in this script
+
+Check these against the README before recording. If the README says something
+different, the README is right.
+
+| Claim in the script | Value |
+|---|---|
+| Violations on the landing page | 23 |
+| Baseline `b1`, scanner-visible | 100%, twelve pages |
+| Baseline `b1`, cost per page | about 14 cents |
+| Hidden checks in total | 16 |
+| Baseline `b1`, hidden problems fixed | 9 of 16 |
+| Agent `v3`, hidden problems fixed | 13 of 16 |
+| Agent `v3`, cost per page | about 36 cents |
+| `b0`, never shown the report | 16 of 16 |
+| The skill section is worth | 4 extra fixes |
+| Memory and reviewer (`final`) | 11 of 16, 56% dearer, twice as slow |
