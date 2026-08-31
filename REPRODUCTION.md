@@ -33,8 +33,8 @@ python -m curbcut selftest            # the harm gates reject deliberate vandali
 python -m curbcut beyond --originals  # none of the 16 extra checks is vacuous
 python -m curbcut beyond b1           # score a committed run on the second axis
 python -m curbcut rescore             # re-score every run from stored artefacts
-python -m curbcut report final        # rebuild the developer-facing report
-python -m curbcut trajectory final    # render what the agent actually did
+python -m curbcut report v3           # rebuild the developer-facing report
+python -m curbcut trajectory v3       # render what the agent actually did
 python -m curbcut compare             # the comparison table
 ```
 
@@ -159,12 +159,21 @@ agent, in a single prompt, with no ability to check its own work.
 
 ## 8. Run the agent
 
+`v3` is the **advanced solution** — the agent with the scanner as a tool, the
+WCAG remediation skill, and verification behind the four harm gates:
+
+```bash
+python -m curbcut run v3 --workers 3
+```
+
+`final` is `v3` plus cross-case memory and a reviewer subagent. It was measured
+and it scored **worse** (11/16 beyond-scanner defects against `v3`'s 13/16, at
+56% more cost), so it is reported in the changelog rather than presented as the
+solution. Memory is sequential by design, so it ignores `--workers`:
+
 ```bash
 python -m curbcut run final
 ```
-
-`final` runs with all four capabilities on. Memory is sequential by design, so
-this configuration ignores `--workers` and processes pages in order.
 
 ## 9. Reproduce the whole changelog
 
@@ -186,8 +195,8 @@ Re-run exactly the same command once the limit resets. Pages that finished are
 reused, so nothing is paid for twice:
 
 ```bash
-python -m curbcut run final            # picks up where it stopped
-python -m curbcut run final --force    # ignore finished pages and redo everything
+python -m curbcut run v3               # picks up where it stopped
+python -m curbcut run v3 --force       # ignore finished pages and redo everything
 ```
 
 This is not only a convenience: it is how the run in `results/` was produced,
@@ -197,8 +206,8 @@ across two limit windows.
 
 ```bash
 python -m curbcut compare              # the summary table
-python -m curbcut report final         # writes results/final/report.html
-python -m curbcut trajectory final     # renders trajectories/final/*.md
+python -m curbcut report v3            # writes results/v3/report.html
+python -m curbcut trajectory v3        # renders trajectories/v3/*.md
 python -m curbcut prompts              # regenerates docs/agent-instructions.md
 python scripts/make_results.py         # regenerates the README evidence tables
 ```
@@ -220,7 +229,7 @@ current scoring code. It is how the three harm-gate corrections described in the
 README's changelog were evaluated over the same model runs, and it is worth
 running once after cloning so every configuration is scored by identical code.
 
-Open `results/final/report.html` in a browser. That file is the deliverable a
+Open `results/v3/report.html` in a browser. That file is the deliverable a
 developer would actually receive: per-page verification, before and after
 screenshots, a rule-by-rule table mapped to WCAG success criteria, and the
 reviewable diff.
